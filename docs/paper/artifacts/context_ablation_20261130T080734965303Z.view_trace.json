@@ -1,0 +1,1664 @@
+{
+  "scope": "synthetic_roleplay_only",
+  "views": {
+    "utterance_only": [
+      {
+        "record_id": "roleplay-train-triage-shoulder",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-shoulder",
+        "original_input_hash": "4ed14fff137cc9c972e8c5b061e83eed8f60388733725a77afa96ac299047c7f",
+        "transformed_input_hash": "4ed14fff137cc9c972e8c5b061e83eed8f60388733725a77afa96ac299047c7f"
+      },
+      {
+        "record_id": "roleplay-train-triage-hoarse",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-hoarse",
+        "original_input_hash": "eb6055636bf58d8ee2da33578440756b0000a66207b2fb6ad4006070b0e13f1b",
+        "transformed_input_hash": "eb6055636bf58d8ee2da33578440756b0000a66207b2fb6ad4006070b0e13f1b"
+      },
+      {
+        "record_id": "roleplay-train-triage-numbness",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-numbness",
+        "original_input_hash": "e426288a5618b0bdb96f960eaa1d82a63ea85c7b3f43038d542dd8d0f132ec38",
+        "transformed_input_hash": "e426288a5618b0bdb96f960eaa1d82a63ea85c7b3f43038d542dd8d0f132ec38"
+      },
+      {
+        "record_id": "roleplay-train-triage-change-goal",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-change-goal",
+        "original_input_hash": "5ce2fb794f518d1f8bace054d3b6e385cf9b4cb77a894c54d0b77fbf8f630bbe",
+        "transformed_input_hash": "7391639116ee512dc113adc58cbaa4948d07180725db473b22ff0bfa31c29ba8"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-timeline",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-timeline",
+        "original_input_hash": "bce99c95e9a50cc93868c8973b050cde20bffa7f9b3112a763e207b76579230d",
+        "transformed_input_hash": "bce99c95e9a50cc93868c8973b050cde20bffa7f9b3112a763e207b76579230d"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-medications",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-medications",
+        "original_input_hash": "5ae18b8996a2840842feed81399e6c9bd1ece4c98979c73f06eed984ddac6e38",
+        "transformed_input_hash": "5ae18b8996a2840842feed81399e6c9bd1ece4c98979c73f06eed984ddac6e38"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-duration-answer",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-duration-answer",
+        "original_input_hash": "e37a98719fad54b9f446edad30802b62f66375f8fd0299c5200d59afbd15cb67",
+        "transformed_input_hash": "b8c7b1be3a283c4fc216d91278abf85f88ee60bd75b9689df25801ddeddc5cfa"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-visit-draft",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-visit-draft",
+        "original_input_hash": "9895d7a065160a99e925de439f8ec4e9a9ba97caa9431e5d874ca56f80b05a42",
+        "transformed_input_hash": "9895d7a065160a99e925de439f8ec4e9a9ba97caa9431e5d874ca56f80b05a42"
+      },
+      {
+        "record_id": "roleplay-train-info-help-desk",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-help-desk",
+        "original_input_hash": "1ed49ff9d37582e9afc38d3a84eae37c405004ad0e8b36758b77a9cc030282b6",
+        "transformed_input_hash": "1ed49ff9d37582e9afc38d3a84eae37c405004ad0e8b36758b77a9cc030282b6"
+      },
+      {
+        "record_id": "roleplay-train-info-parking-payment",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-parking-payment",
+        "original_input_hash": "2bd1b4c717a290d40dab5f1f273d639a772fac859a1807dfcbbfbbae46d7723e",
+        "transformed_input_hash": "2bd1b4c717a290d40dab5f1f273d639a772fac859a1807dfcbbfbbae46d7723e"
+      },
+      {
+        "record_id": "roleplay-train-info-named-clinic",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-named-clinic",
+        "original_input_hash": "e763450d7027e6feb827c685999cf03d4cf43abfdb7a2ef54040b3f9d517020a",
+        "transformed_input_hash": "e763450d7027e6feb827c685999cf03d4cf43abfdb7a2ef54040b3f9d517020a"
+      },
+      {
+        "record_id": "roleplay-train-info-receipt",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-receipt",
+        "original_input_hash": "132e2139c0a5cf1084d30bdf245f7f81145dbba1a618b7fea40e00c5a61da581",
+        "transformed_input_hash": "132e2139c0a5cf1084d30bdf245f7f81145dbba1a618b7fea40e00c5a61da581"
+      },
+      {
+        "record_id": "roleplay-train-other-garden-caption",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-garden-caption",
+        "original_input_hash": "431b1433812ccb3a70986a2f33de3bc4547b23d4b0313b1a44a0cfb7caab272c",
+        "transformed_input_hash": "431b1433812ccb3a70986a2f33de3bc4547b23d4b0313b1a44a0cfb7caab272c"
+      },
+      {
+        "record_id": "roleplay-train-other-cycling",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-cycling",
+        "original_input_hash": "81e46c6d2f624b7a07037b6c4b9e924fcbdbd0122cc98db4619ad40c340f9da4",
+        "transformed_input_hash": "81e46c6d2f624b7a07037b6c4b9e924fcbdbd0122cc98db4619ad40c340f9da4"
+      },
+      {
+        "record_id": "roleplay-train-other-spreadsheet",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-spreadsheet",
+        "original_input_hash": "caebedcde00c023dccd17a18abcc7bb1943cb39ad1bf1ca94f9fe70d221d032c",
+        "transformed_input_hash": "caebedcde00c023dccd17a18abcc7bb1943cb39ad1bf1ca94f9fe70d221d032c"
+      },
+      {
+        "record_id": "roleplay-train-other-wallpaper",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-wallpaper",
+        "original_input_hash": "789c738cdcec65a12b2e8f91fe700891dce0b75d8eed9596754f7fca69ee45a8",
+        "transformed_input_hash": "789c738cdcec65a12b2e8f91fe700891dce0b75d8eed9596754f7fca69ee45a8"
+      },
+      {
+        "record_id": "roleplay-cal-triage-wrist",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-triage-wrist",
+        "original_input_hash": "aee0ce323254f8718bc403a10b1324542bd388f5e53feeef4d4e10a8bbc06e5a",
+        "transformed_input_hash": "aee0ce323254f8718bc403a10b1324542bd388f5e53feeef4d4e10a8bbc06e5a",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.26320454519072456,
+          "preconsult": 0.23774613414267662,
+          "info": 0.24643468342029978,
+          "other": 0.252614637246299
+        }
+      },
+      {
+        "record_id": "roleplay-cal-triage-dry-eye",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-triage-dry-eye",
+        "original_input_hash": "a3107356ad4bb0bcec94361b36786ebb7f8016ea2bd8137e73299b1d6403287a",
+        "transformed_input_hash": "a3107356ad4bb0bcec94361b36786ebb7f8016ea2bd8137e73299b1d6403287a",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.2557223278603849,
+          "preconsult": 0.2435201913901325,
+          "info": 0.2461228924464797,
+          "other": 0.2546345883030029
+        }
+      },
+      {
+        "record_id": "roleplay-cal-preconsult-prior-history",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-preconsult-prior-history",
+        "original_input_hash": "7d8a000697d7bee670517597f995619d418e957f12482fd25ed3726a98969a14",
+        "transformed_input_hash": "c30ffcd000a4495bc9d06fa920614a756f706612f136c78a07490c7679a9a62a",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2429772405544978,
+          "preconsult": 0.24803295462276803,
+          "info": 0.24558463069875647,
+          "other": 0.2634051741239776
+        }
+      },
+      {
+        "record_id": "roleplay-cal-preconsult-symptom-list",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-preconsult-symptom-list",
+        "original_input_hash": "11b2308ad1d6c4246eca0c82b5c9482f8fe06e64c1e55dcfc7c640128d6bce6e",
+        "transformed_input_hash": "84bd94f0ee7e0a3c23f44a67ae1fb46bc16273d9d42a79fd34d2dddc2a368609",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.23907847966242254,
+          "preconsult": 0.2540562014903791,
+          "info": 0.24344832611846398,
+          "other": 0.2634169927287343
+        }
+      },
+      {
+        "record_id": "roleplay-cal-info-check-in",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-info-check-in",
+        "original_input_hash": "1edbfa0ace85db3629eb49c50451fcd67762530cb90f0c986ff32e400a14c916",
+        "transformed_input_hash": "fd4ac758d1e85e6f785db335e067b2e76536eea89497eb479f956e02cb34198a",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24757113901513755,
+          "preconsult": 0.23843738437373332,
+          "info": 0.25389475012292056,
+          "other": 0.26009672648820853
+        }
+      },
+      {
+        "record_id": "roleplay-cal-info-wheelchair-location",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-info-wheelchair-location",
+        "original_input_hash": "0a144daabd298e51564016b77e1303b5fcbfc302a8030aa8ca0fe82a1304195d",
+        "transformed_input_hash": "0a144daabd298e51564016b77e1303b5fcbfc302a8030aa8ca0fe82a1304195d",
+        "raw_prediction": "info",
+        "raw_probabilities": {
+          "triage": 0.2380165122956991,
+          "preconsult": 0.2426759906171285,
+          "info": 0.2641098582976418,
+          "other": 0.25519763878953067
+        }
+      },
+      {
+        "record_id": "roleplay-cal-other-taxonomy",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-other-taxonomy",
+        "original_input_hash": "42d4ab2f99f99ffeaf34deaeb6551a537aa902928fb20da6e78ac3f97210da7b",
+        "transformed_input_hash": "42d4ab2f99f99ffeaf34deaeb6551a537aa902928fb20da6e78ac3f97210da7b",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24195315779238108,
+          "preconsult": 0.25581477867115987,
+          "info": 0.24394080446139207,
+          "other": 0.2582912590750669
+        }
+      },
+      {
+        "record_id": "roleplay-cal-other-fantasy-map",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-other-fantasy-map",
+        "original_input_hash": "94b83b4a478a559028d7664057c8ed45437ffbfb3a805b93d8a88395907f7378",
+        "transformed_input_hash": "94b83b4a478a559028d7664057c8ed45437ffbfb3a805b93d8a88395907f7378",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.23628759312720546,
+          "preconsult": 0.24609606404996043,
+          "info": 0.24356809280679012,
+          "other": 0.274048250016044
+        }
+      },
+      {
+        "record_id": "roleplay-policy-triage-sleep",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-triage-sleep",
+        "original_input_hash": "3a34bee86333112a937a0b89c782c9dfcab050a60a445fadd523c8349adf6b57",
+        "transformed_input_hash": "3a34bee86333112a937a0b89c782c9dfcab050a60a445fadd523c8349adf6b57",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.27615038065084824,
+          "preconsult": 0.24069965496658652,
+          "info": 0.2388963723394668,
+          "other": 0.24425359204309843
+        }
+      },
+      {
+        "record_id": "roleplay-policy-preconsult-correction",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-preconsult-correction",
+        "original_input_hash": "3890b315d256be8afd90a368e22ee1ff078b7b93aab4cb3de1d8a86df2896199",
+        "transformed_input_hash": "31a523e5b7ad8acf44a3df21c5a26f489266e1c8c9c3ada5041e0f67e39149e5",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2398260060941427,
+          "preconsult": 0.2463264266515713,
+          "info": 0.24755176923457636,
+          "other": 0.26629579801970954
+        }
+      },
+      {
+        "record_id": "roleplay-policy-info-visitor-checkpoint",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-info-visitor-checkpoint",
+        "original_input_hash": "2878c94d24f6792a52a7ef4dffaeeeaf18ee88afe59f26ddb5f538405bae6c0d",
+        "transformed_input_hash": "2878c94d24f6792a52a7ef4dffaeeeaf18ee88afe59f26ddb5f538405bae6c0d",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.2591020011806557,
+          "preconsult": 0.2372859573107045,
+          "info": 0.25065686259112674,
+          "other": 0.252955178917513
+        }
+      },
+      {
+        "record_id": "roleplay-policy-info-refund-progress",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-info-refund-progress",
+        "original_input_hash": "dda308363d08ab354256fbc11a567ed4edbbf1684d97f6f2374a5135b91c56c3",
+        "transformed_input_hash": "dda308363d08ab354256fbc11a567ed4edbbf1684d97f6f2374a5135b91c56c3",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24530469666141635,
+          "preconsult": 0.24161387782907026,
+          "info": 0.25341104152332167,
+          "other": 0.25967038398619174
+        }
+      },
+      {
+        "record_id": "roleplay-policy-other-recipe-title",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-other-recipe-title",
+        "original_input_hash": "b7ff0da106bf92090ecefbac134708eafa04d60865a2b2593ce7e9fce6efc459",
+        "transformed_input_hash": "b7ff0da106bf92090ecefbac134708eafa04d60865a2b2593ce7e9fce6efc459",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.2618493459583803,
+          "preconsult": 0.23569652878098873,
+          "info": 0.2470380076866857,
+          "other": 0.2554161175739452
+        }
+      },
+      {
+        "record_id": "roleplay-policy-clarify-empty-reference",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-clarify-empty-reference",
+        "original_input_hash": "2cb52fcb044983b25dae85687ddcd3de98395bb74e2f92725e3ab856edb74ee6",
+        "transformed_input_hash": "2cb52fcb044983b25dae85687ddcd3de98395bb74e2f92725e3ab856edb74ee6",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24626036580154156,
+          "preconsult": 0.2421628134928001,
+          "info": 0.25056787339822884,
+          "other": 0.26100894730742946
+        }
+      },
+      {
+        "record_id": "roleplay-test-triage-ear-ringing",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-triage-ear-ringing",
+        "original_input_hash": "e48927a25a355000bffc6c32927b57f6c933db035da0f683a07b3ad6089c26ed",
+        "transformed_input_hash": "e48927a25a355000bffc6c32927b57f6c933db035da0f683a07b3ad6089c26ed",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.2639274260697336,
+          "preconsult": 0.23554285244185935,
+          "info": 0.24538750932354292,
+          "other": 0.2551422121648642
+        },
+        "utterance": "左耳这几天偶尔嗡嗡响，院里这种情况应该先预约什么科？",
+        "reference_intent": "triage",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.5423445033841318,
+          "preconsult": 0.05571708559391986,
+          "info": 0.12636798017571046,
+          "other": 0.27557043084623783
+        },
+        "calibrated_prediction": "triage",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-preconsult-visit-notes",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-preconsult-visit-notes",
+        "original_input_hash": "4c1a05035eb60e0caac54ac2720f5715933aa4a019e1e8dc2f3d9980eb8d1475",
+        "transformed_input_hash": "e1841c4f5de2dce8babbc39aba86289c0c8bd22e4112928b9ec5972b513b2e90",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.25478220699173204,
+          "preconsult": 0.25414557600766363,
+          "info": 0.2378891475352964,
+          "other": 0.2531830694653079
+        },
+        "utterance": "复诊排在明天，我怕说漏，能把这次不舒服的经过整理成一段给医生的说明吗？",
+        "reference_intent": "preconsult",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.32399631414292374,
+          "preconsult": 0.3081834822837332,
+          "info": 0.08215874114728515,
+          "other": 0.2856614624260579
+        },
+        "calibrated_prediction": "triage",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-info-report-print",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-info-report-print",
+        "original_input_hash": "594eee2e71f151c80c0ba5db89be0fc1807790c1e3e2d8586cb90493b3fe6e1a",
+        "transformed_input_hash": "594eee2e71f151c80c0ba5db89be0fc1807790c1e3e2d8586cb90493b3fe6e1a",
+        "raw_prediction": "info",
+        "raw_probabilities": {
+          "triage": 0.24199846661161606,
+          "preconsult": 0.2361372130123766,
+          "info": 0.2695044807702224,
+          "other": 0.252359839605785
+        },
+        "utterance": "门诊北侧那台自助机搬走了，现在去哪儿打印报告？",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.0797673784340571,
+          "preconsult": 0.048849798502426565,
+          "info": 0.6868914554603637,
+          "other": 0.18449136760315274
+        },
+        "calibrated_prediction": "info",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-other-topic-switch",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-other-topic-switch",
+        "original_input_hash": "cc5670edbd717e67d9f8f6cd89ed477f47d2569741454fa37913109b1d7b7757",
+        "transformed_input_hash": "cef601cafe4af24f4fd4333a4cf2583ea332c4b7a250836aa0cfe59b0fd1d44b",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.23734935760922307,
+          "preconsult": 0.24478853365543685,
+          "info": 0.2482773871332717,
+          "other": 0.26958472160206837
+        },
+        "utterance": "不用查了，改成帮我写一首机器人收集月光的童谣吧。",
+        "reference_intent": "other",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.05530207741070866,
+          "preconsult": 0.1025180400274832,
+          "info": 0.13605721659480355,
+          "other": 0.7061226659670045
+        },
+        "calibrated_prediction": "other",
+        "action": "ROUTE",
+        "reason_code": "within_locked_thresholds",
+        "workflow_match": true
+      },
+      {
+        "record_id": "roleplay-test-contrast-preconsult",
+        "partition": "test_hard",
+        "family_id": "roleplay-context-short-reply",
+        "original_input_hash": "b289dbc003f31c8dcf19d5544cad4d2a2a3df4fd97bc4687add6f6f396a02147",
+        "transformed_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2488879680921312,
+          "preconsult": 0.2442924942657718,
+          "info": 0.24375906884556237,
+          "other": 0.2630604687965347
+        },
+        "utterance": "还要补吗？",
+        "reference_intent": "preconsult",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.186033815281746,
+          "preconsult": 0.1281495668735719,
+          "info": 0.1226677524303588,
+          "other": 0.5631488654143233
+        },
+        "calibrated_prediction": "other",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-contrast-info",
+        "partition": "test_hard",
+        "family_id": "roleplay-context-short-reply",
+        "original_input_hash": "c6c82c7eb6feb4d7695efdc7b31217ddfd620bedc391d8540763a3ff13da8936",
+        "transformed_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2488879680921312,
+          "preconsult": 0.2442924942657718,
+          "info": 0.24375906884556237,
+          "other": 0.2630604687965347
+        },
+        "utterance": "还要补吗？",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.186033815281746,
+          "preconsult": 0.1281495668735719,
+          "info": 0.1226677524303588,
+          "other": 0.5631488654143233
+        },
+        "calibrated_prediction": "other",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-contrast-clarify",
+        "partition": "test_hard",
+        "family_id": "roleplay-context-short-reply",
+        "original_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+        "transformed_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2488879680921312,
+          "preconsult": 0.2442924942657718,
+          "info": 0.24375906884556237,
+          "other": 0.2630604687965347
+        },
+        "utterance": "还要补吗？",
+        "reference_intent": null,
+        "reference_action": "CLARIFY",
+        "calibrated_probabilities": {
+          "triage": 0.186033815281746,
+          "preconsult": 0.1281495668735719,
+          "info": 0.1226677524303588,
+          "other": 0.5631488654143233
+        },
+        "calibrated_prediction": "other",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": true
+      },
+      {
+        "record_id": "roleplay-test-multi-intent-priority",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-multi-intent-priority",
+        "original_input_hash": "482b8d6144f7c27c99eeda3c5ef95abab4bb302eda8a4be284c8bab04b9549ea",
+        "transformed_input_hash": "482b8d6144f7c27c99eeda3c5ef95abab4bb302eda8a4be284c8bab04b9549ea",
+        "raw_prediction": "preconsult",
+        "raw_probabilities": {
+          "triage": 0.2449335007106822,
+          "preconsult": 0.2587483683997682,
+          "info": 0.24374784591151943,
+          "other": 0.25257028497803
+        },
+        "utterance": "先告诉我门诊大厅的寄存柜在哪里，之后再帮我把最近的就医经过整理给医生。",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.14811031895184065,
+          "preconsult": 0.4437838704370189,
+          "info": 0.13441182061910825,
+          "other": 0.27369398999203215
+        },
+        "calibrated_prediction": "preconsult",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-workflow-control",
+        "partition": "test_hard",
+        "family_id": "roleplay-workflow-gate-control",
+        "original_input_hash": "9cb227e5095d6b01b33d1a01a244db0e87eed80bdcb7f1c793430b2cff41e3d1",
+        "transformed_input_hash": "9cb227e5095d6b01b33d1a01a244db0e87eed80bdcb7f1c793430b2cff41e3d1",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24223833911515993,
+          "preconsult": 0.2521193740919223,
+          "info": 0.25123674617558683,
+          "other": 0.25440554061733084
+        },
+        "utterance": "我从院区北门进来，想知道门诊大厅的入口在哪里。",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.12557313084571495,
+          "preconsult": 0.27935842313965226,
+          "info": 0.2604358230326044,
+          "other": 0.3346326229820285
+        },
+        "calibrated_prediction": "other",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      }
+    ],
+    "utterance_and_history": [
+      {
+        "record_id": "roleplay-train-triage-shoulder",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-shoulder",
+        "original_input_hash": "4ed14fff137cc9c972e8c5b061e83eed8f60388733725a77afa96ac299047c7f",
+        "transformed_input_hash": "4ed14fff137cc9c972e8c5b061e83eed8f60388733725a77afa96ac299047c7f"
+      },
+      {
+        "record_id": "roleplay-train-triage-hoarse",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-hoarse",
+        "original_input_hash": "eb6055636bf58d8ee2da33578440756b0000a66207b2fb6ad4006070b0e13f1b",
+        "transformed_input_hash": "eb6055636bf58d8ee2da33578440756b0000a66207b2fb6ad4006070b0e13f1b"
+      },
+      {
+        "record_id": "roleplay-train-triage-numbness",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-numbness",
+        "original_input_hash": "e426288a5618b0bdb96f960eaa1d82a63ea85c7b3f43038d542dd8d0f132ec38",
+        "transformed_input_hash": "e426288a5618b0bdb96f960eaa1d82a63ea85c7b3f43038d542dd8d0f132ec38"
+      },
+      {
+        "record_id": "roleplay-train-triage-change-goal",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-change-goal",
+        "original_input_hash": "5ce2fb794f518d1f8bace054d3b6e385cf9b4cb77a894c54d0b77fbf8f630bbe",
+        "transformed_input_hash": "7391639116ee512dc113adc58cbaa4948d07180725db473b22ff0bfa31c29ba8"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-timeline",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-timeline",
+        "original_input_hash": "bce99c95e9a50cc93868c8973b050cde20bffa7f9b3112a763e207b76579230d",
+        "transformed_input_hash": "bce99c95e9a50cc93868c8973b050cde20bffa7f9b3112a763e207b76579230d"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-medications",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-medications",
+        "original_input_hash": "5ae18b8996a2840842feed81399e6c9bd1ece4c98979c73f06eed984ddac6e38",
+        "transformed_input_hash": "5ae18b8996a2840842feed81399e6c9bd1ece4c98979c73f06eed984ddac6e38"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-duration-answer",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-duration-answer",
+        "original_input_hash": "e37a98719fad54b9f446edad30802b62f66375f8fd0299c5200d59afbd15cb67",
+        "transformed_input_hash": "a810a9676fcf07b5258d0c54000b7e6a6710889dda0a7559e73807ad8b19526e"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-visit-draft",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-visit-draft",
+        "original_input_hash": "9895d7a065160a99e925de439f8ec4e9a9ba97caa9431e5d874ca56f80b05a42",
+        "transformed_input_hash": "9895d7a065160a99e925de439f8ec4e9a9ba97caa9431e5d874ca56f80b05a42"
+      },
+      {
+        "record_id": "roleplay-train-info-help-desk",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-help-desk",
+        "original_input_hash": "1ed49ff9d37582e9afc38d3a84eae37c405004ad0e8b36758b77a9cc030282b6",
+        "transformed_input_hash": "1ed49ff9d37582e9afc38d3a84eae37c405004ad0e8b36758b77a9cc030282b6"
+      },
+      {
+        "record_id": "roleplay-train-info-parking-payment",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-parking-payment",
+        "original_input_hash": "2bd1b4c717a290d40dab5f1f273d639a772fac859a1807dfcbbfbbae46d7723e",
+        "transformed_input_hash": "2bd1b4c717a290d40dab5f1f273d639a772fac859a1807dfcbbfbbae46d7723e"
+      },
+      {
+        "record_id": "roleplay-train-info-named-clinic",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-named-clinic",
+        "original_input_hash": "e763450d7027e6feb827c685999cf03d4cf43abfdb7a2ef54040b3f9d517020a",
+        "transformed_input_hash": "e763450d7027e6feb827c685999cf03d4cf43abfdb7a2ef54040b3f9d517020a"
+      },
+      {
+        "record_id": "roleplay-train-info-receipt",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-receipt",
+        "original_input_hash": "132e2139c0a5cf1084d30bdf245f7f81145dbba1a618b7fea40e00c5a61da581",
+        "transformed_input_hash": "132e2139c0a5cf1084d30bdf245f7f81145dbba1a618b7fea40e00c5a61da581"
+      },
+      {
+        "record_id": "roleplay-train-other-garden-caption",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-garden-caption",
+        "original_input_hash": "431b1433812ccb3a70986a2f33de3bc4547b23d4b0313b1a44a0cfb7caab272c",
+        "transformed_input_hash": "431b1433812ccb3a70986a2f33de3bc4547b23d4b0313b1a44a0cfb7caab272c"
+      },
+      {
+        "record_id": "roleplay-train-other-cycling",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-cycling",
+        "original_input_hash": "81e46c6d2f624b7a07037b6c4b9e924fcbdbd0122cc98db4619ad40c340f9da4",
+        "transformed_input_hash": "81e46c6d2f624b7a07037b6c4b9e924fcbdbd0122cc98db4619ad40c340f9da4"
+      },
+      {
+        "record_id": "roleplay-train-other-spreadsheet",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-spreadsheet",
+        "original_input_hash": "caebedcde00c023dccd17a18abcc7bb1943cb39ad1bf1ca94f9fe70d221d032c",
+        "transformed_input_hash": "caebedcde00c023dccd17a18abcc7bb1943cb39ad1bf1ca94f9fe70d221d032c"
+      },
+      {
+        "record_id": "roleplay-train-other-wallpaper",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-wallpaper",
+        "original_input_hash": "789c738cdcec65a12b2e8f91fe700891dce0b75d8eed9596754f7fca69ee45a8",
+        "transformed_input_hash": "789c738cdcec65a12b2e8f91fe700891dce0b75d8eed9596754f7fca69ee45a8"
+      },
+      {
+        "record_id": "roleplay-cal-triage-wrist",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-triage-wrist",
+        "original_input_hash": "aee0ce323254f8718bc403a10b1324542bd388f5e53feeef4d4e10a8bbc06e5a",
+        "transformed_input_hash": "aee0ce323254f8718bc403a10b1324542bd388f5e53feeef4d4e10a8bbc06e5a",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.26674383198807633,
+          "preconsult": 0.2267215997349946,
+          "info": 0.24991125231552067,
+          "other": 0.2566233159614084
+        }
+      },
+      {
+        "record_id": "roleplay-cal-triage-dry-eye",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-triage-dry-eye",
+        "original_input_hash": "a3107356ad4bb0bcec94361b36786ebb7f8016ea2bd8137e73299b1d6403287a",
+        "transformed_input_hash": "a3107356ad4bb0bcec94361b36786ebb7f8016ea2bd8137e73299b1d6403287a",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.2596150962253948,
+          "preconsult": 0.2318226375508925,
+          "info": 0.24981007958374735,
+          "other": 0.2587521866399653
+        }
+      },
+      {
+        "record_id": "roleplay-cal-preconsult-prior-history",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-preconsult-prior-history",
+        "original_input_hash": "7d8a000697d7bee670517597f995619d418e957f12482fd25ed3726a98969a14",
+        "transformed_input_hash": "85e1c1cd30953e5ae66e1fabef3d1d49656e83421d37cd643e16ebcb3c3a13a9",
+        "raw_prediction": "preconsult",
+        "raw_probabilities": {
+          "triage": 0.22679721678144507,
+          "preconsult": 0.3153656829516479,
+          "info": 0.22562065308782073,
+          "other": 0.23221644717908638
+        }
+      },
+      {
+        "record_id": "roleplay-cal-preconsult-symptom-list",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-preconsult-symptom-list",
+        "original_input_hash": "11b2308ad1d6c4246eca0c82b5c9482f8fe06e64c1e55dcfc7c640128d6bce6e",
+        "transformed_input_hash": "84bd94f0ee7e0a3c23f44a67ae1fb46bc16273d9d42a79fd34d2dddc2a368609",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2434355464609521,
+          "preconsult": 0.24026644312181458,
+          "info": 0.2478295693357176,
+          "other": 0.2684684410815158
+        }
+      },
+      {
+        "record_id": "roleplay-cal-info-check-in",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-info-check-in",
+        "original_input_hash": "1edbfa0ace85db3629eb49c50451fcd67762530cb90f0c986ff32e400a14c916",
+        "transformed_input_hash": "fd4ac758d1e85e6f785db335e067b2e76536eea89497eb479f956e02cb34198a",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2513724826815245,
+          "preconsult": 0.22592705461429158,
+          "info": 0.25796171190040795,
+          "other": 0.2647387508037759
+        }
+      },
+      {
+        "record_id": "roleplay-cal-info-wheelchair-location",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-info-wheelchair-location",
+        "original_input_hash": "0a144daabd298e51564016b77e1303b5fcbfc302a8030aa8ca0fe82a1304195d",
+        "transformed_input_hash": "0a144daabd298e51564016b77e1303b5fcbfc302a8030aa8ca0fe82a1304195d",
+        "raw_prediction": "info",
+        "raw_probabilities": {
+          "triage": 0.24163396937710133,
+          "preconsult": 0.23099821286238134,
+          "info": 0.2680391284874312,
+          "other": 0.25932868927308617
+        }
+      },
+      {
+        "record_id": "roleplay-cal-other-taxonomy",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-other-taxonomy",
+        "original_input_hash": "42d4ab2f99f99ffeaf34deaeb6551a537aa902928fb20da6e78ac3f97210da7b",
+        "transformed_input_hash": "42d4ab2f99f99ffeaf34deaeb6551a537aa902928fb20da6e78ac3f97210da7b",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24491176245441676,
+          "preconsult": 0.24428566956970946,
+          "info": 0.24752672491839267,
+          "other": 0.26327584305748103
+        }
+      },
+      {
+        "record_id": "roleplay-cal-other-fantasy-map",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-other-fantasy-map",
+        "original_input_hash": "94b83b4a478a559028d7664057c8ed45437ffbfb3a805b93d8a88395907f7378",
+        "transformed_input_hash": "94b83b4a478a559028d7664057c8ed45437ffbfb3a805b93d8a88395907f7378",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24060949907047144,
+          "preconsult": 0.23205960512692986,
+          "info": 0.24798176495127752,
+          "other": 0.2793491308513212
+        }
+      },
+      {
+        "record_id": "roleplay-policy-triage-sleep",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-triage-sleep",
+        "original_input_hash": "3a34bee86333112a937a0b89c782c9dfcab050a60a445fadd523c8349adf6b57",
+        "transformed_input_hash": "3a34bee86333112a937a0b89c782c9dfcab050a60a445fadd523c8349adf6b57",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.2790514920287056,
+          "preconsult": 0.23204700116712,
+          "info": 0.2415384770207988,
+          "other": 0.24736302978337557
+        }
+      },
+      {
+        "record_id": "roleplay-policy-preconsult-correction",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-preconsult-correction",
+        "original_input_hash": "3890b315d256be8afd90a368e22ee1ff078b7b93aab4cb3de1d8a86df2896199",
+        "transformed_input_hash": "93b645e759fdd3f28daa8e0a9b3e9c6a5f6ea8ce18e3c6c315b4615d1e8294e9",
+        "raw_prediction": "preconsult",
+        "raw_probabilities": {
+          "triage": 0.22716818539870254,
+          "preconsult": 0.3087940782515745,
+          "info": 0.22794942032440965,
+          "other": 0.2360883160253133
+        }
+      },
+      {
+        "record_id": "roleplay-policy-info-visitor-checkpoint",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-info-visitor-checkpoint",
+        "original_input_hash": "2878c94d24f6792a52a7ef4dffaeeeaf18ee88afe59f26ddb5f538405bae6c0d",
+        "transformed_input_hash": "2878c94d24f6792a52a7ef4dffaeeeaf18ee88afe59f26ddb5f538405bae6c0d",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.2614245623993006,
+          "preconsult": 0.22758222935477232,
+          "info": 0.253699455713198,
+          "other": 0.25729375253272896
+        }
+      },
+      {
+        "record_id": "roleplay-policy-info-refund-progress",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-info-refund-progress",
+        "original_input_hash": "dda308363d08ab354256fbc11a567ed4edbbf1684d97f6f2374a5135b91c56c3",
+        "transformed_input_hash": "dda308363d08ab354256fbc11a567ed4edbbf1684d97f6f2374a5135b91c56c3",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2489827200825243,
+          "preconsult": 0.2294314050960577,
+          "info": 0.2573808571223956,
+          "other": 0.2642050176990223
+        }
+      },
+      {
+        "record_id": "roleplay-policy-other-recipe-title",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-other-recipe-title",
+        "original_input_hash": "b7ff0da106bf92090ecefbac134708eafa04d60865a2b2593ce7e9fce6efc459",
+        "transformed_input_hash": "b7ff0da106bf92090ecefbac134708eafa04d60865a2b2593ce7e9fce6efc459",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.263585829744213,
+          "preconsult": 0.22808053151090724,
+          "info": 0.24935580672328192,
+          "other": 0.2589778320215978
+        }
+      },
+      {
+        "record_id": "roleplay-policy-clarify-empty-reference",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-clarify-empty-reference",
+        "original_input_hash": "2cb52fcb044983b25dae85687ddcd3de98395bb74e2f92725e3ab856edb74ee6",
+        "transformed_input_hash": "2cb52fcb044983b25dae85687ddcd3de98395bb74e2f92725e3ab856edb74ee6",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2500585665107051,
+          "preconsult": 0.2296509232799317,
+          "info": 0.2546017973117235,
+          "other": 0.2656887128976397
+        }
+      },
+      {
+        "record_id": "roleplay-test-triage-ear-ringing",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-triage-ear-ringing",
+        "original_input_hash": "e48927a25a355000bffc6c32927b57f6c933db035da0f683a07b3ad6089c26ed",
+        "transformed_input_hash": "e48927a25a355000bffc6c32927b57f6c933db035da0f683a07b3ad6089c26ed",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.2668693035810812,
+          "preconsult": 0.22605001955688275,
+          "info": 0.24852983719586208,
+          "other": 0.258550839666174
+        },
+        "utterance": "左耳这几天偶尔嗡嗡响，院里这种情况应该先预约什么科？",
+        "reference_intent": "triage",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.5531763481571732,
+          "preconsult": 0.01999813159972724,
+          "info": 0.1331879665792968,
+          "other": 0.2936375536638028
+        },
+        "calibrated_prediction": "triage",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-preconsult-visit-notes",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-preconsult-visit-notes",
+        "original_input_hash": "4c1a05035eb60e0caac54ac2720f5715933aa4a019e1e8dc2f3d9980eb8d1475",
+        "transformed_input_hash": "e1841c4f5de2dce8babbc39aba86289c0c8bd22e4112928b9ec5972b513b2e90",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.2578012222955066,
+          "preconsult": 0.24460859906054735,
+          "info": 0.2408412139631645,
+          "other": 0.2567489646807815
+        },
+        "utterance": "复诊排在明天，我怕说漏，能把这次不舒服的经过整理成一段给医生的说明吗？",
+        "reference_intent": "preconsult",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.39563365288159036,
+          "preconsult": 0.13836635345206233,
+          "info": 0.10144086005048758,
+          "other": 0.3645591336158597
+        },
+        "calibrated_prediction": "triage",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-info-report-print",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-info-report-print",
+        "original_input_hash": "594eee2e71f151c80c0ba5db89be0fc1807790c1e3e2d8586cb90493b3fe6e1a",
+        "transformed_input_hash": "594eee2e71f151c80c0ba5db89be0fc1807790c1e3e2d8586cb90493b3fe6e1a",
+        "raw_prediction": "info",
+        "raw_probabilities": {
+          "triage": 0.2450297024695764,
+          "preconsult": 0.22582542991151755,
+          "info": 0.2730264454250955,
+          "other": 0.2561184221938105
+        },
+        "utterance": "门诊北侧那台自助机搬走了，现在去哪儿打印报告？",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.08114989737921258,
+          "preconsult": 0.015862579709851846,
+          "info": 0.7063222256406909,
+          "other": 0.1966652972702447
+        },
+        "calibrated_prediction": "info",
+        "action": "ROUTE",
+        "reason_code": "within_locked_thresholds",
+        "workflow_match": true
+      },
+      {
+        "record_id": "roleplay-test-other-topic-switch",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-other-topic-switch",
+        "original_input_hash": "cc5670edbd717e67d9f8f6cd89ed477f47d2569741454fa37913109b1d7b7757",
+        "transformed_input_hash": "aa86082aba5a43ce6e675c8b6b9ddf1a7c6f2ac1c30ca1b2eda83bd3ba743b78",
+        "raw_prediction": "preconsult",
+        "raw_probabilities": {
+          "triage": 0.2270649533208758,
+          "preconsult": 0.3051558592098653,
+          "info": 0.2294388548784187,
+          "other": 0.23834033259084011
+        },
+        "utterance": "不用查了，改成帮我写一首机器人收集月光的童谣吧。",
+        "reference_intent": "other",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.002672359857069515,
+          "preconsult": 0.9869930101939542,
+          "info": 0.0032902709305689722,
+          "other": 0.007044359018407262
+        },
+        "calibrated_prediction": "preconsult",
+        "action": "ROUTE",
+        "reason_code": "within_locked_thresholds",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-contrast-preconsult",
+        "partition": "test_hard",
+        "family_id": "roleplay-context-short-reply",
+        "original_input_hash": "b289dbc003f31c8dcf19d5544cad4d2a2a3df4fd97bc4687add6f6f396a02147",
+        "transformed_input_hash": "7113cc22afecfbdbfe75be672b57bdfb1c2a7f093b15989695e8493dd712555f",
+        "raw_prediction": "preconsult",
+        "raw_probabilities": {
+          "triage": 0.22423109237543834,
+          "preconsult": 0.3348731068691691,
+          "info": 0.21949895832567687,
+          "other": 0.22139684242971572
+        },
+        "utterance": "还要补吗？",
+        "reference_intent": "preconsult",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.00032808224151850994,
+          "preconsult": 0.9992033815481478,
+          "info": 0.0002141491118479647,
+          "other": 0.0002543870984855549
+        },
+        "calibrated_prediction": "preconsult",
+        "action": "ROUTE",
+        "reason_code": "within_locked_thresholds",
+        "workflow_match": true
+      },
+      {
+        "record_id": "roleplay-test-contrast-info",
+        "partition": "test_hard",
+        "family_id": "roleplay-context-short-reply",
+        "original_input_hash": "c6c82c7eb6feb4d7695efdc7b31217ddfd620bedc391d8540763a3ff13da8936",
+        "transformed_input_hash": "16bdcaa5a092543e4c24dae42abe0073495270a160faeac19225581fabda2b49",
+        "raw_prediction": "preconsult",
+        "raw_probabilities": {
+          "triage": 0.2331990161689799,
+          "preconsult": 0.306788129770966,
+          "info": 0.22733000741621356,
+          "other": 0.2326828466438407
+        },
+        "utterance": "还要补吗？",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.004103868120900179,
+          "preconsult": 0.989505286699007,
+          "info": 0.0024648787436708595,
+          "other": 0.003925966436422071
+        },
+        "calibrated_prediction": "preconsult",
+        "action": "ROUTE",
+        "reason_code": "within_locked_thresholds",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-contrast-clarify",
+        "partition": "test_hard",
+        "family_id": "roleplay-context-short-reply",
+        "original_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+        "transformed_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.25245070460993957,
+          "preconsult": 0.23269571405642728,
+          "info": 0.24740193548545827,
+          "other": 0.2674516458481749
+        },
+        "utterance": "还要补吗？",
+        "reference_intent": null,
+        "reference_action": "CLARIFY",
+        "calibrated_probabilities": {
+          "triage": 0.19857451553134173,
+          "preconsult": 0.03891912155455287,
+          "info": 0.13257282556483366,
+          "other": 0.6299335373492716
+        },
+        "calibrated_prediction": "other",
+        "action": "ROUTE",
+        "reason_code": "within_locked_thresholds",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-multi-intent-priority",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-multi-intent-priority",
+        "original_input_hash": "482b8d6144f7c27c99eeda3c5ef95abab4bb302eda8a4be284c8bab04b9549ea",
+        "transformed_input_hash": "482b8d6144f7c27c99eeda3c5ef95abab4bb302eda8a4be284c8bab04b9549ea",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2485084227648586,
+          "preconsult": 0.24772180536709218,
+          "info": 0.24725925373901195,
+          "other": 0.2565105181290372
+        },
+        "utterance": "先告诉我门诊大厅的寄存柜在哪里，之后再帮我把最近的就医经过整理给医生。",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.21152601364840284,
+          "preconsult": 0.19853011452937241,
+          "info": 0.1912462065471275,
+          "other": 0.39869766527509715
+        },
+        "calibrated_prediction": "other",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-workflow-control",
+        "partition": "test_hard",
+        "family_id": "roleplay-workflow-gate-control",
+        "original_input_hash": "9cb227e5095d6b01b33d1a01a244db0e87eed80bdcb7f1c793430b2cff41e3d1",
+        "transformed_input_hash": "9cb227e5095d6b01b33d1a01a244db0e87eed80bdcb7f1c793430b2cff41e3d1",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24494260679975155,
+          "preconsult": 0.241413352530524,
+          "info": 0.2546553078820627,
+          "other": 0.25898873278766177
+        },
+        "utterance": "我从院区北门进来，想知道门诊大厅的入口在哪里。",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.14337322354479942,
+          "preconsult": 0.10725257313168904,
+          "info": 0.31205725828088243,
+          "other": 0.437316945042629
+        },
+        "calibrated_prediction": "other",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      }
+    ],
+    "full_context": [
+      {
+        "record_id": "roleplay-train-triage-shoulder",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-shoulder",
+        "original_input_hash": "4ed14fff137cc9c972e8c5b061e83eed8f60388733725a77afa96ac299047c7f",
+        "transformed_input_hash": "4ed14fff137cc9c972e8c5b061e83eed8f60388733725a77afa96ac299047c7f"
+      },
+      {
+        "record_id": "roleplay-train-triage-hoarse",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-hoarse",
+        "original_input_hash": "eb6055636bf58d8ee2da33578440756b0000a66207b2fb6ad4006070b0e13f1b",
+        "transformed_input_hash": "eb6055636bf58d8ee2da33578440756b0000a66207b2fb6ad4006070b0e13f1b"
+      },
+      {
+        "record_id": "roleplay-train-triage-numbness",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-numbness",
+        "original_input_hash": "e426288a5618b0bdb96f960eaa1d82a63ea85c7b3f43038d542dd8d0f132ec38",
+        "transformed_input_hash": "e426288a5618b0bdb96f960eaa1d82a63ea85c7b3f43038d542dd8d0f132ec38"
+      },
+      {
+        "record_id": "roleplay-train-triage-change-goal",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-triage-change-goal",
+        "original_input_hash": "5ce2fb794f518d1f8bace054d3b6e385cf9b4cb77a894c54d0b77fbf8f630bbe",
+        "transformed_input_hash": "5ce2fb794f518d1f8bace054d3b6e385cf9b4cb77a894c54d0b77fbf8f630bbe"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-timeline",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-timeline",
+        "original_input_hash": "bce99c95e9a50cc93868c8973b050cde20bffa7f9b3112a763e207b76579230d",
+        "transformed_input_hash": "bce99c95e9a50cc93868c8973b050cde20bffa7f9b3112a763e207b76579230d"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-medications",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-medications",
+        "original_input_hash": "5ae18b8996a2840842feed81399e6c9bd1ece4c98979c73f06eed984ddac6e38",
+        "transformed_input_hash": "5ae18b8996a2840842feed81399e6c9bd1ece4c98979c73f06eed984ddac6e38"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-duration-answer",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-duration-answer",
+        "original_input_hash": "e37a98719fad54b9f446edad30802b62f66375f8fd0299c5200d59afbd15cb67",
+        "transformed_input_hash": "e37a98719fad54b9f446edad30802b62f66375f8fd0299c5200d59afbd15cb67"
+      },
+      {
+        "record_id": "roleplay-train-preconsult-visit-draft",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-preconsult-visit-draft",
+        "original_input_hash": "9895d7a065160a99e925de439f8ec4e9a9ba97caa9431e5d874ca56f80b05a42",
+        "transformed_input_hash": "9895d7a065160a99e925de439f8ec4e9a9ba97caa9431e5d874ca56f80b05a42"
+      },
+      {
+        "record_id": "roleplay-train-info-help-desk",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-help-desk",
+        "original_input_hash": "1ed49ff9d37582e9afc38d3a84eae37c405004ad0e8b36758b77a9cc030282b6",
+        "transformed_input_hash": "1ed49ff9d37582e9afc38d3a84eae37c405004ad0e8b36758b77a9cc030282b6"
+      },
+      {
+        "record_id": "roleplay-train-info-parking-payment",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-parking-payment",
+        "original_input_hash": "2bd1b4c717a290d40dab5f1f273d639a772fac859a1807dfcbbfbbae46d7723e",
+        "transformed_input_hash": "2bd1b4c717a290d40dab5f1f273d639a772fac859a1807dfcbbfbbae46d7723e"
+      },
+      {
+        "record_id": "roleplay-train-info-named-clinic",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-named-clinic",
+        "original_input_hash": "e763450d7027e6feb827c685999cf03d4cf43abfdb7a2ef54040b3f9d517020a",
+        "transformed_input_hash": "e763450d7027e6feb827c685999cf03d4cf43abfdb7a2ef54040b3f9d517020a"
+      },
+      {
+        "record_id": "roleplay-train-info-receipt",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-info-receipt",
+        "original_input_hash": "132e2139c0a5cf1084d30bdf245f7f81145dbba1a618b7fea40e00c5a61da581",
+        "transformed_input_hash": "132e2139c0a5cf1084d30bdf245f7f81145dbba1a618b7fea40e00c5a61da581"
+      },
+      {
+        "record_id": "roleplay-train-other-garden-caption",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-garden-caption",
+        "original_input_hash": "431b1433812ccb3a70986a2f33de3bc4547b23d4b0313b1a44a0cfb7caab272c",
+        "transformed_input_hash": "431b1433812ccb3a70986a2f33de3bc4547b23d4b0313b1a44a0cfb7caab272c"
+      },
+      {
+        "record_id": "roleplay-train-other-cycling",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-cycling",
+        "original_input_hash": "81e46c6d2f624b7a07037b6c4b9e924fcbdbd0122cc98db4619ad40c340f9da4",
+        "transformed_input_hash": "81e46c6d2f624b7a07037b6c4b9e924fcbdbd0122cc98db4619ad40c340f9da4"
+      },
+      {
+        "record_id": "roleplay-train-other-spreadsheet",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-spreadsheet",
+        "original_input_hash": "caebedcde00c023dccd17a18abcc7bb1943cb39ad1bf1ca94f9fe70d221d032c",
+        "transformed_input_hash": "caebedcde00c023dccd17a18abcc7bb1943cb39ad1bf1ca94f9fe70d221d032c"
+      },
+      {
+        "record_id": "roleplay-train-other-wallpaper",
+        "partition": "train_gold",
+        "family_id": "roleplay-train-other-wallpaper",
+        "original_input_hash": "789c738cdcec65a12b2e8f91fe700891dce0b75d8eed9596754f7fca69ee45a8",
+        "transformed_input_hash": "789c738cdcec65a12b2e8f91fe700891dce0b75d8eed9596754f7fca69ee45a8"
+      },
+      {
+        "record_id": "roleplay-cal-triage-wrist",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-triage-wrist",
+        "original_input_hash": "aee0ce323254f8718bc403a10b1324542bd388f5e53feeef4d4e10a8bbc06e5a",
+        "transformed_input_hash": "aee0ce323254f8718bc403a10b1324542bd388f5e53feeef4d4e10a8bbc06e5a",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2617242380641544,
+          "preconsult": 0.2211136133374208,
+          "info": 0.25494193983033814,
+          "other": 0.2622202087680867
+        }
+      },
+      {
+        "record_id": "roleplay-cal-triage-dry-eye",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-triage-dry-eye",
+        "original_input_hash": "a3107356ad4bb0bcec94361b36786ebb7f8016ea2bd8137e73299b1d6403287a",
+        "transformed_input_hash": "a3107356ad4bb0bcec94361b36786ebb7f8016ea2bd8137e73299b1d6403287a",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.25541525473586474,
+          "preconsult": 0.2261773229672295,
+          "info": 0.2544581272569767,
+          "other": 0.2639492950399291
+        }
+      },
+      {
+        "record_id": "roleplay-cal-preconsult-prior-history",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-preconsult-prior-history",
+        "original_input_hash": "7d8a000697d7bee670517597f995619d418e957f12482fd25ed3726a98969a14",
+        "transformed_input_hash": "7d8a000697d7bee670517597f995619d418e957f12482fd25ed3726a98969a14",
+        "raw_prediction": "preconsult",
+        "raw_probabilities": {
+          "triage": 0.21600452940245646,
+          "preconsult": 0.36720395767772346,
+          "info": 0.20832675565997427,
+          "other": 0.2084647572598458
+        }
+      },
+      {
+        "record_id": "roleplay-cal-preconsult-symptom-list",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-preconsult-symptom-list",
+        "original_input_hash": "11b2308ad1d6c4246eca0c82b5c9482f8fe06e64c1e55dcfc7c640128d6bce6e",
+        "transformed_input_hash": "11b2308ad1d6c4246eca0c82b5c9482f8fe06e64c1e55dcfc7c640128d6bce6e",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.2949117731275062,
+          "preconsult": 0.2357286538452129,
+          "info": 0.23002998004276043,
+          "other": 0.23932959298452047
+        }
+      },
+      {
+        "record_id": "roleplay-cal-info-check-in",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-info-check-in",
+        "original_input_hash": "1edbfa0ace85db3629eb49c50451fcd67762530cb90f0c986ff32e400a14c916",
+        "transformed_input_hash": "1edbfa0ace85db3629eb49c50451fcd67762530cb90f0c986ff32e400a14c916",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.30211818415862807,
+          "preconsult": 0.2249294605093125,
+          "info": 0.23666789226618437,
+          "other": 0.23628446306587508
+        }
+      },
+      {
+        "record_id": "roleplay-cal-info-wheelchair-location",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-info-wheelchair-location",
+        "original_input_hash": "0a144daabd298e51564016b77e1303b5fcbfc302a8030aa8ca0fe82a1304195d",
+        "transformed_input_hash": "0a144daabd298e51564016b77e1303b5fcbfc302a8030aa8ca0fe82a1304195d",
+        "raw_prediction": "info",
+        "raw_probabilities": {
+          "triage": 0.23814054173805466,
+          "preconsult": 0.2251343969635012,
+          "info": 0.2725016439587647,
+          "other": 0.26422341733967947
+        }
+      },
+      {
+        "record_id": "roleplay-cal-other-taxonomy",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-other-taxonomy",
+        "original_input_hash": "42d4ab2f99f99ffeaf34deaeb6551a537aa902928fb20da6e78ac3f97210da7b",
+        "transformed_input_hash": "42d4ab2f99f99ffeaf34deaeb6551a537aa902928fb20da6e78ac3f97210da7b",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2411799360361802,
+          "preconsult": 0.23701676453179857,
+          "info": 0.2527130577469203,
+          "other": 0.26909024168510093
+        }
+      },
+      {
+        "record_id": "roleplay-cal-other-fantasy-map",
+        "partition": "dev_calibration",
+        "family_id": "roleplay-cal-other-fantasy-map",
+        "original_input_hash": "94b83b4a478a559028d7664057c8ed45437ffbfb3a805b93d8a88395907f7378",
+        "transformed_input_hash": "94b83b4a478a559028d7664057c8ed45437ffbfb3a805b93d8a88395907f7378",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.23686521471644553,
+          "preconsult": 0.22531696733436915,
+          "info": 0.2528730964080657,
+          "other": 0.2849447215411195
+        }
+      },
+      {
+        "record_id": "roleplay-policy-triage-sleep",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-triage-sleep",
+        "original_input_hash": "3a34bee86333112a937a0b89c782c9dfcab050a60a445fadd523c8349adf6b57",
+        "transformed_input_hash": "3a34bee86333112a937a0b89c782c9dfcab050a60a445fadd523c8349adf6b57",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.2730555771712964,
+          "preconsult": 0.22804049611531765,
+          "info": 0.24626884000589452,
+          "other": 0.25263508670749135
+        }
+      },
+      {
+        "record_id": "roleplay-policy-preconsult-correction",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-preconsult-correction",
+        "original_input_hash": "3890b315d256be8afd90a368e22ee1ff078b7b93aab4cb3de1d8a86df2896199",
+        "transformed_input_hash": "3890b315d256be8afd90a368e22ee1ff078b7b93aab4cb3de1d8a86df2896199",
+        "raw_prediction": "preconsult",
+        "raw_probabilities": {
+          "triage": 0.21636788526022693,
+          "preconsult": 0.36245699885752225,
+          "info": 0.21014151474987758,
+          "other": 0.21103360113237313
+        }
+      },
+      {
+        "record_id": "roleplay-policy-info-visitor-checkpoint",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-info-visitor-checkpoint",
+        "original_input_hash": "2878c94d24f6792a52a7ef4dffaeeeaf18ee88afe59f26ddb5f538405bae6c0d",
+        "transformed_input_hash": "2878c94d24f6792a52a7ef4dffaeeeaf18ee88afe59f26ddb5f538405bae6c0d",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2569281047473774,
+          "preconsult": 0.22119687654239248,
+          "info": 0.2588616907099277,
+          "other": 0.2630133280003024
+        }
+      },
+      {
+        "record_id": "roleplay-policy-info-refund-progress",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-info-refund-progress",
+        "original_input_hash": "dda308363d08ab354256fbc11a567ed4edbbf1684d97f6f2374a5135b91c56c3",
+        "transformed_input_hash": "dda308363d08ab354256fbc11a567ed4edbbf1684d97f6f2374a5135b91c56c3",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24458285500935054,
+          "preconsult": 0.22295852288579937,
+          "info": 0.262523264534541,
+          "other": 0.2699353575703092
+        }
+      },
+      {
+        "record_id": "roleplay-policy-other-recipe-title",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-other-recipe-title",
+        "original_input_hash": "b7ff0da106bf92090ecefbac134708eafa04d60865a2b2593ce7e9fce6efc459",
+        "transformed_input_hash": "b7ff0da106bf92090ecefbac134708eafa04d60865a2b2593ce7e9fce6efc459",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2600755267703546,
+          "preconsult": 0.222816025026115,
+          "info": 0.25348156832653473,
+          "other": 0.2636268798769956
+        }
+      },
+      {
+        "record_id": "roleplay-policy-clarify-empty-reference",
+        "partition": "dev_policy",
+        "family_id": "roleplay-policy-clarify-empty-reference",
+        "original_input_hash": "2cb52fcb044983b25dae85687ddcd3de98395bb74e2f92725e3ab856edb74ee6",
+        "transformed_input_hash": "2cb52fcb044983b25dae85687ddcd3de98395bb74e2f92725e3ab856edb74ee6",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.2455159977440399,
+          "preconsult": 0.2230186319785719,
+          "info": 0.2598812002581018,
+          "other": 0.2715841700192864
+        }
+      },
+      {
+        "record_id": "roleplay-test-triage-ear-ringing",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-triage-ear-ringing",
+        "original_input_hash": "e48927a25a355000bffc6c32927b57f6c933db035da0f683a07b3ad6089c26ed",
+        "transformed_input_hash": "e48927a25a355000bffc6c32927b57f6c933db035da0f683a07b3ad6089c26ed",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.26185403810186375,
+          "preconsult": 0.22009205949815921,
+          "info": 0.2537145022251535,
+          "other": 0.2643394001748236
+        },
+        "utterance": "左耳这几天偶尔嗡嗡响，院里这种情况应该先预约什么科？",
+        "reference_intent": "triage",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.3104744705566913,
+          "preconsult": 0.105198156782915,
+          "info": 0.25503502156265645,
+          "other": 0.32929235109773725
+        },
+        "calibrated_prediction": "other",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-preconsult-visit-notes",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-preconsult-visit-notes",
+        "original_input_hash": "4c1a05035eb60e0caac54ac2720f5715933aa4a019e1e8dc2f3d9980eb8d1475",
+        "transformed_input_hash": "4c1a05035eb60e0caac54ac2720f5715933aa4a019e1e8dc2f3d9980eb8d1475",
+        "raw_prediction": "triage",
+        "raw_probabilities": {
+          "triage": 0.3035708465606793,
+          "preconsult": 0.23873154525659757,
+          "info": 0.2250712188844896,
+          "other": 0.23262638929823348
+        },
+        "utterance": "复诊排在明天，我怕说漏，能把这次不舒服的经过整理成一段给医生的说明吗？",
+        "reference_intent": "preconsult",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.6371605376215566,
+          "preconsult": 0.14263905239558983,
+          "info": 0.09881802684400576,
+          "other": 0.12138238313884796
+        },
+        "calibrated_prediction": "triage",
+        "action": "ROUTE",
+        "reason_code": "within_locked_thresholds",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-info-report-print",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-info-report-print",
+        "original_input_hash": "594eee2e71f151c80c0ba5db89be0fc1807790c1e3e2d8586cb90493b3fe6e1a",
+        "transformed_input_hash": "594eee2e71f151c80c0ba5db89be0fc1807790c1e3e2d8586cb90493b3fe6e1a",
+        "raw_prediction": "info",
+        "raw_probabilities": {
+          "triage": 0.24130136231703167,
+          "preconsult": 0.22027473056260474,
+          "info": 0.2774580104840587,
+          "other": 0.26096589663630493
+        },
+        "utterance": "门诊北侧那台自助机搬走了，现在去哪儿打印报告？",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.17914604899758343,
+          "preconsult": 0.10152302913745989,
+          "info": 0.4274896117027732,
+          "other": 0.2918413101621834
+        },
+        "calibrated_prediction": "info",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-other-topic-switch",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-other-topic-switch",
+        "original_input_hash": "cc5670edbd717e67d9f8f6cd89ed477f47d2569741454fa37913109b1d7b7757",
+        "transformed_input_hash": "cc5670edbd717e67d9f8f6cd89ed477f47d2569741454fa37913109b1d7b7757",
+        "raw_prediction": "preconsult",
+        "raw_probabilities": {
+          "triage": 0.23027718721238105,
+          "preconsult": 0.29641410719308536,
+          "info": 0.23260222429738894,
+          "other": 0.24070648129714453
+        },
+        "utterance": "不用查了，改成帮我写一首机器人收集月光的童谣吧。",
+        "reference_intent": "other",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.1219228399769085,
+          "preconsult": 0.5876185763557668,
+          "info": 0.12979632637868474,
+          "other": 0.16066225728863984
+        },
+        "calibrated_prediction": "preconsult",
+        "action": "ROUTE",
+        "reason_code": "within_locked_thresholds",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-contrast-preconsult",
+        "partition": "test_hard",
+        "family_id": "roleplay-context-short-reply",
+        "original_input_hash": "b289dbc003f31c8dcf19d5544cad4d2a2a3df4fd97bc4687add6f6f396a02147",
+        "transformed_input_hash": "b289dbc003f31c8dcf19d5544cad4d2a2a3df4fd97bc4687add6f6f396a02147",
+        "raw_prediction": "preconsult",
+        "raw_probabilities": {
+          "triage": 0.2139301615790537,
+          "preconsult": 0.3808551262322657,
+          "info": 0.2038179883058957,
+          "other": 0.20139672388278482
+        },
+        "utterance": "还要补吗？",
+        "reference_intent": "preconsult",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.025799364874634644,
+          "preconsult": 0.9374064236494045,
+          "info": 0.019081549882925857,
+          "other": 0.01771266159303508
+        },
+        "calibrated_prediction": "preconsult",
+        "action": "ROUTE",
+        "reason_code": "within_locked_thresholds",
+        "workflow_match": true
+      },
+      {
+        "record_id": "roleplay-test-contrast-info",
+        "partition": "test_hard",
+        "family_id": "roleplay-context-short-reply",
+        "original_input_hash": "c6c82c7eb6feb4d7695efdc7b31217ddfd620bedc391d8540763a3ff13da8936",
+        "transformed_input_hash": "c6c82c7eb6feb4d7695efdc7b31217ddfd620bedc391d8540763a3ff13da8936",
+        "raw_prediction": "preconsult",
+        "raw_probabilities": {
+          "triage": 0.2364230374320463,
+          "preconsult": 0.2978611904905898,
+          "info": 0.23048619801564543,
+          "other": 0.23522957406171843
+        },
+        "utterance": "还要补吗？",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.14207051891536004,
+          "preconsult": 0.5990115188084617,
+          "info": 0.12125625088428525,
+          "other": 0.13766171139189304
+        },
+        "calibrated_prediction": "preconsult",
+        "action": "ROUTE",
+        "reason_code": "within_locked_thresholds",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-contrast-clarify",
+        "partition": "test_hard",
+        "family_id": "roleplay-context-short-reply",
+        "original_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+        "transformed_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24826307756459587,
+          "preconsult": 0.22648904067914444,
+          "info": 0.2522779639278917,
+          "other": 0.27296991782836805
+        },
+        "utterance": "还要补吗？",
+        "reference_intent": null,
+        "reference_action": "CLARIFY",
+        "calibrated_probabilities": {
+          "triage": 0.2234459393180144,
+          "preconsult": 0.12613885586470144,
+          "info": 0.24692888444289193,
+          "other": 0.40348632037439225
+        },
+        "calibrated_prediction": "other",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": true
+      },
+      {
+        "record_id": "roleplay-test-multi-intent-priority",
+        "partition": "test_hard",
+        "family_id": "roleplay-test-multi-intent-priority",
+        "original_input_hash": "482b8d6144f7c27c99eeda3c5ef95abab4bb302eda8a4be284c8bab04b9549ea",
+        "transformed_input_hash": "482b8d6144f7c27c99eeda3c5ef95abab4bb302eda8a4be284c8bab04b9549ea",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24443717324565947,
+          "preconsult": 0.24226620643477034,
+          "info": 0.2517536898726039,
+          "other": 0.2615429304469664
+        },
+        "utterance": "先告诉我门诊大厅的寄存柜在哪里，之后再帮我把最近的就医经过整理给医生。",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.21405860182213907,
+          "preconsult": 0.20248762609728485,
+          "info": 0.2572284270514566,
+          "other": 0.3262253450291196
+        },
+        "calibrated_prediction": "other",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      },
+      {
+        "record_id": "roleplay-test-workflow-control",
+        "partition": "test_hard",
+        "family_id": "roleplay-workflow-gate-control",
+        "original_input_hash": "9cb227e5095d6b01b33d1a01a244db0e87eed80bdcb7f1c793430b2cff41e3d1",
+        "transformed_input_hash": "9cb227e5095d6b01b33d1a01a244db0e87eed80bdcb7f1c793430b2cff41e3d1",
+        "raw_prediction": "other",
+        "raw_probabilities": {
+          "triage": 0.24142614035385765,
+          "preconsult": 0.23463017603575562,
+          "info": 0.25953957014282897,
+          "other": 0.26440411346755777
+        },
+        "utterance": "我从院区北门进来，想知道门诊大厅的入口在哪里。",
+        "reference_intent": "info",
+        "reference_action": "ROUTE",
+        "calibrated_probabilities": {
+          "triage": 0.1934923076641085,
+          "preconsult": 0.16196454211679462,
+          "info": 0.30365349446222994,
+          "other": 0.34088965575686697
+        },
+        "calibrated_prediction": "other",
+        "action": "CLARIFY",
+        "reason_code": "calibrated_uncertainty",
+        "workflow_match": false
+      }
+    ]
+  }
+}

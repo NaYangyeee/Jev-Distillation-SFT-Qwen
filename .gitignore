@@ -15,3 +15,9 @@ credentials/
 *.key
 .DS_Store
 reports/local_runs/
+
+# The workspace encrypts Office documents in place. The committed copies of the
+# paper deliverables are the byte-for-byte `.docx.bin` files next to them; the
+# `.docx` files themselves would only carry the encryption header.
+docs/paper/word/*.docx
+

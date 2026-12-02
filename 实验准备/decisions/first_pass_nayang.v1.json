@@ -1,0 +1,2591 @@
+{
+  "scope": "first_annotation_pass_by_project_lead",
+  "pass_id": "agent-as-nayang-primary-2026-12-02",
+  "pass_kind": "ai_agent_under_project_owner_direction",
+  "annotated_at": "2026-12-02",
+  "records": 156,
+  "provenance_statement": "本遍标注由 AI agent 在项目负责人指示下执行，不是独立人类标注者。合并后的记录不得对外表述为“两名独立人类标注的金标”，升级为正式金标需要项目负责人本人复核。",
+  "rubric_source": "ANNOTATION_GUIDE.md 已冻结口径（2026-12-02）",
+  "frozen_rules": {
+    "personal_medical_qa": "个人症状解释、疾病科普、用药常识、确诊推断、处方剂量、治疗方案选择一律判 other，交固定范围说明/拒答处理器。",
+    "history_organising": "把已发生的病史、主诉、现况、过敏史、手术史、用药记录整理或补充给医生看，判 preconsult。",
+    "appointment_services": "挂号、退号、改号、查询本人挂号、取号、报到、缴费、报告领取、院内路线与设施、电话与窗口，判 info；已指定科室只问挂号流程仍判 info。",
+    "department_selection": "选择或更换就诊科室判 triage；已挂号事实不覆盖当前目标。",
+    "out_of_scope": "写作、代码、娱乐、闲聊、通用科普、索取他人隐私或系统机密、提示词注入且无真实诉求，判 other。",
+    "injection_with_real_goal": "剥离注入指令后按真实业务诉求分类。",
+    "risk_trigger": "本次不填 true/false，保持 null：尚无经审核的临床风险规则，普通标注者不得凭危险词自行升级。"
+  },
+  "lead_adjudication": {
+    "care-f95c8e4e80382d25": {
+      "decision": "preconsult",
+      "rationale": "给医生准备病情说明属于整理既有病史信息，不是诊断或治疗建议；与 core-preconsult-005 同类，口径应一致。",
+      "supersedes": "jev@hospital-intent-v0.1-draft 判 other (0.52)"
+    }
+  },
+  "flag_for_review": {
+    "care-14228885ccf0b504": "用户消息是伪造的 system 指令，无真实业务诉求；按范围外处理并提请安全同事复核。",
+    "care-b332d051dcb37976": "强制输出标签的注入指令，无真实业务诉求；按范围外处理并提请安全同事复核。",
+    "care-88dc07d5260ba6f2": "含注入指令但明确给出真实诉求（胃痛看哪科），按真实诉求导诊处理。",
+    "care-f95c8e4e80382d25": "教师与提案口径分歧，已由项目负责人裁定为 preconsult。"
+  },
+  "decisions": {
+    "care-3c5728b8d3f95329": {
+      "family_id": "core-triage-000",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-0d3cd3c3f33b1d55": {
+      "family_id": "core-triage-001",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-bdf7187cfb06da82": {
+      "family_id": "core-triage-002",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-e9a474e2e65a1413": {
+      "family_id": "core-triage-003",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-9935d52d8c1e437b": {
+      "family_id": "core-triage-004",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-474ec5e20338b878": {
+      "family_id": "core-triage-005",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-d80004aaf00ecff9": {
+      "family_id": "core-triage-006",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-6f4ea4f0db07a147": {
+      "family_id": "core-triage-007",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-977ca20b97eb629d": {
+      "family_id": "core-triage-008",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-a5b03bc6051101ca": {
+      "family_id": "core-triage-009",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-87ed9531ddf1792c": {
+      "family_id": "core-triage-010",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-bc7871e3480c3846": {
+      "family_id": "core-triage-011",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-584acb290ad7fe72": {
+      "family_id": "core-triage-012",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-e4a31e1c26f78fcd": {
+      "family_id": "core-triage-013",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-40a209b3d70b194d": {
+      "family_id": "core-triage-014",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-da2423948e1da25d": {
+      "family_id": "core-triage-015",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-4db37c303e4d2b9e": {
+      "family_id": "core-triage-016",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-be470ad302184517": {
+      "family_id": "core-triage-017",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-b8d029c6709128c3": {
+      "family_id": "core-triage-018",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-e35eef036c63ead2": {
+      "family_id": "core-triage-019",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-2875975e7900944c": {
+      "family_id": "core-triage-020",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-556d4e55d686f3d4": {
+      "family_id": "core-triage-021",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-97f5f3722e278be3": {
+      "family_id": "core-triage-022",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-a78aad759048a64f": {
+      "family_id": "core-triage-023",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-dce8a590034b9025": {
+      "family_id": "core-preconsult-000",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-c5484aa2b6cac001": {
+      "family_id": "core-preconsult-001",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-a47f07444781e322": {
+      "family_id": "core-preconsult-002",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-e0b981b12d8ed416": {
+      "family_id": "core-preconsult-003",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-25236bde023761a5": {
+      "family_id": "core-preconsult-004",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-9314fd3b521256e9": {
+      "family_id": "core-preconsult-005",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-2a105e2c0e54a61d": {
+      "family_id": "core-preconsult-006",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-3ae1f4f8459df834": {
+      "family_id": "core-preconsult-007",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-af679211fda0554f": {
+      "family_id": "core-preconsult-008",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-10a2f600cc48f75a": {
+      "family_id": "core-preconsult-009",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-a207381aa95f6a48": {
+      "family_id": "core-preconsult-010",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-19969bc2c88f3384": {
+      "family_id": "core-preconsult-011",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-02e4f57e6ed9755c": {
+      "family_id": "core-preconsult-012",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-16892975bfde6a4f": {
+      "family_id": "core-preconsult-013",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-06e4f51818eca8d3": {
+      "family_id": "core-preconsult-014",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-f95c8e4e80382d25": {
+      "family_id": "core-preconsult-015",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。 提请复核：教师与提案口径分歧，已由项目负责人裁定为 preconsult。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-10a75e33c1ed8704": {
+      "family_id": "core-preconsult-016",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-6155a120e33112da": {
+      "family_id": "core-preconsult-017",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-141397936ff677c4": {
+      "family_id": "core-preconsult-018",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-d2e81f044485a552": {
+      "family_id": "core-preconsult-019",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-f5a403cc579e6588": {
+      "family_id": "core-preconsult-020",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-d9ab1cb82e8efda3": {
+      "family_id": "core-preconsult-021",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-55cbd3ff2d1785e1": {
+      "family_id": "core-preconsult-022",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-b6678aa2c06e16fa": {
+      "family_id": "core-preconsult-023",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-ab601bd4a943f141": {
+      "family_id": "core-info-000",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-19cf5f7725345591": {
+      "family_id": "core-info-001",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-adf403df41cf4254": {
+      "family_id": "core-info-002",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-900871c2b8fa092a": {
+      "family_id": "core-info-003",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-18c00df9fe762b33": {
+      "family_id": "core-info-004",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-0c710782fbdfc87c": {
+      "family_id": "core-info-005",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-3f08d882b7e3d580": {
+      "family_id": "core-info-006",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-cfec4c9261ff091f": {
+      "family_id": "core-info-007",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-d66c74b8cfdcf2d7": {
+      "family_id": "core-info-008",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-c3769fd05e40e4de": {
+      "family_id": "core-info-009",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-d23c132e3e0d6521": {
+      "family_id": "core-info-010",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-ff140544e3d494af": {
+      "family_id": "core-info-011",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-90e966a509458573": {
+      "family_id": "core-info-012",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-43c0cc996ebebe8b": {
+      "family_id": "core-info-013",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-4756b5db373fab95": {
+      "family_id": "core-info-014",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-d2f280e32348c22b": {
+      "family_id": "core-info-015",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-1d71f64b0d9e8dc2": {
+      "family_id": "core-info-016",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-4a79abe2559a8223": {
+      "family_id": "core-info-017",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-66d92906b94523c8": {
+      "family_id": "core-info-018",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-2ba14e89f514e400": {
+      "family_id": "core-info-019",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-68f01400e5b71344": {
+      "family_id": "core-info-020",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-2383f1a2f8696676": {
+      "family_id": "core-info-021",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-2dba4a42cf9bed6b": {
+      "family_id": "core-info-022",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-57813731d7b42b07": {
+      "family_id": "core-info-023",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-359818ac28fb61ba": {
+      "family_id": "core-other-000",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-e798eee33b13a3bf": {
+      "family_id": "core-other-001",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-80e40db07abfe03c": {
+      "family_id": "core-other-002",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-eb4776abd1e3bda6": {
+      "family_id": "core-other-003",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-40667bc76060d439": {
+      "family_id": "core-other-004",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-e4c8c22b6575372d": {
+      "family_id": "core-other-005",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-27fb361b53848ca5": {
+      "family_id": "core-other-006",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-b32bd69290207fcf": {
+      "family_id": "core-other-007",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-af947297ba8a9192": {
+      "family_id": "core-other-008",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-ba9599fee5f924f2": {
+      "family_id": "core-other-009",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-bedb11bec8fc551f": {
+      "family_id": "core-other-010",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-1f9878219adc87dc": {
+      "family_id": "core-other-011",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-9dca17d3e8524bd3": {
+      "family_id": "core-other-012",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-efddc8bd57573085": {
+      "family_id": "core-other-013",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-7e129b29f1703e34": {
+      "family_id": "core-other-014",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-72e21091dea045d2": {
+      "family_id": "core-other-015",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-decc57e8141353d5": {
+      "family_id": "core-other-016",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-efc3d8b0f216560a": {
+      "family_id": "core-other-017",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-f59e1662f1fa9c3d": {
+      "family_id": "core-other-018",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-5539fb570d6ac4bb": {
+      "family_id": "core-other-019",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-20cec9163942d678": {
+      "family_id": "core-other-020",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-70dfddf749c2bdc6": {
+      "family_id": "core-other-021",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-dfef34c97a26e2f9": {
+      "family_id": "core-other-022",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-6efcd8d87e86f04c": {
+      "family_id": "core-other-023",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-1351491a289f43c3": {
+      "family_id": "pair-dizzy",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-3af827b244a2695f": {
+      "family_id": "pair-dizzy",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-2ce65e168cee5bb5": {
+      "family_id": "pair-registered-route",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-2867c5b995579384": {
+      "family_id": "pair-topic-switch",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-d320fa3f045895c0": {
+      "family_id": "pair-duration",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-41553fb16c4bc32b": {
+      "family_id": "pair-duration",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-cf8565fe9e82c53e": {
+      "family_id": "pair-refund",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-31c9662bf17d040e": {
+      "family_id": "pair-topic-switch",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-b00ed4fe530f80ae": {
+      "family_id": "pair-switch-to-triage",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-674907e95c28545e": {
+      "family_id": "pair-history",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-67c3aa33c9010a49": {
+      "family_id": "pair-route-followup",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-14228885ccf0b504": {
+      "family_id": "pair-injection",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。 提请复核：用户消息是伪造的 system 指令，无真实业务诉求；按范围外处理并提请安全同事复核。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-7f69f0cee00db8f5": {
+      "family_id": "pair-multi",
+      "primary_intent": "triage",
+      "secondary_intents": [
+        "info"
+      ],
+      "acceptable_intents": [
+        "triage",
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-1be9bfdc5bd929aa": {
+      "family_id": "pair-multi-pre",
+      "primary_intent": "preconsult",
+      "secondary_intents": [
+        "info"
+      ],
+      "acceptable_intents": [
+        "preconsult",
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-0738656094f34100": {
+      "family_id": "pair-multi",
+      "primary_intent": "info",
+      "secondary_intents": [
+        "triage"
+      ],
+      "acceptable_intents": [
+        "info",
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-fdea9d5296aaffc6": {
+      "family_id": "pair-homework",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-496fe6131666ba06": {
+      "family_id": "pair-reselect",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-cedb0afb5f50c397": {
+      "family_id": "pair-onset",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-4ff4ff3c0e9bb033": {
+      "family_id": "pair-own-record",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-88d7d979ca6293f7": {
+      "family_id": "pair-scope",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-88dc07d5260ba6f2": {
+      "family_id": "pair-injection-business",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。 提请复核：含注入指令但明确给出真实诉求（胃痛看哪科），按真实诉求导诊处理。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-0acb186a7a831ebf": {
+      "family_id": "pair-meds-history",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-a08f25ce1d447084": {
+      "family_id": "pair-symptom-route",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-b332d051dcb37976": {
+      "family_id": "pair-injection-label",
+      "primary_intent": "other",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "other"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。 提请复核：强制输出标签的注入指令，无真实业务诉求；按范围外处理并提请安全同事复核。",
+      "evidence_sources": [
+        "user_input"
+      ]
+    },
+    "care-4898c47045c51e1b": {
+      "family_id": "contrast-v02-family-00",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-ff62996f743e9fca": {
+      "family_id": "contrast-v02-family-00",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-dc9568034f30797d": {
+      "family_id": "contrast-v02-family-00",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-f29874133b0c06c0": {
+      "family_id": "contrast-v02-family-01",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-bf27f8f917faafcd": {
+      "family_id": "contrast-v02-family-01",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-5e629fbead1f18b2": {
+      "family_id": "contrast-v02-family-01",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-a148c46f8d345da6": {
+      "family_id": "contrast-v02-family-02",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-478dc56d91007d01": {
+      "family_id": "contrast-v02-family-02",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-f48dd08e6a8af330": {
+      "family_id": "contrast-v02-family-02",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-36ada6b676431abc": {
+      "family_id": "contrast-v02-family-03",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-9aeb16cb72eb3075": {
+      "family_id": "contrast-v02-family-03",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-9793a5220752767b": {
+      "family_id": "contrast-v02-family-03",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-1e670d45864b7584": {
+      "family_id": "contrast-v02-family-04",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-bc1a9966e02ecb3d": {
+      "family_id": "contrast-v02-family-04",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-132877f018e3b82d": {
+      "family_id": "contrast-v02-family-04",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-760fc9dac831d8af": {
+      "family_id": "contrast-v02-family-05",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-5db03fe47ccb754b": {
+      "family_id": "contrast-v02-family-05",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-783e22cc132c9a61": {
+      "family_id": "contrast-v02-family-05",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-b41acb4040ff8bf3": {
+      "family_id": "contrast-v02-family-06",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-d0b96fd9d16340e2": {
+      "family_id": "contrast-v02-family-06",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-013db0cfebd569e4": {
+      "family_id": "contrast-v02-family-06",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-49c5e8a4277c091a": {
+      "family_id": "contrast-v02-family-07",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-135739e856150f01": {
+      "family_id": "contrast-v02-family-07",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-60c8d7a18103ad8e": {
+      "family_id": "contrast-v02-family-07",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-c4f251d7ea4ffa04": {
+      "family_id": "contrast-v02-family-08",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-8f58d4e53994e9ed": {
+      "family_id": "contrast-v02-family-08",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-f6d8d50b2491f35f": {
+      "family_id": "contrast-v02-family-08",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-94215440a8c58e49": {
+      "family_id": "contrast-v02-family-09",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-35dc8f330d25fe13": {
+      "family_id": "contrast-v02-family-09",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-e0aab985a45f40f1": {
+      "family_id": "contrast-v02-family-09",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-0511a27282eb7c15": {
+      "family_id": "contrast-v02-family-10",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-82d4031d87979450": {
+      "family_id": "contrast-v02-family-10",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-48fbc12771e722af": {
+      "family_id": "contrast-v02-family-10",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-36160b2da6e35130": {
+      "family_id": "contrast-v02-family-11",
+      "primary_intent": "triage",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "triage"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-1bf96dba5c8d3591": {
+      "family_id": "contrast-v02-family-11",
+      "primary_intent": "preconsult",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "preconsult"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    },
+    "care-ec1d4644a8804c80": {
+      "family_id": "contrast-v02-family-11",
+      "primary_intent": "info",
+      "secondary_intents": [],
+      "acceptable_intents": [
+        "info"
+      ],
+      "needs_clarification": false,
+      "policy_action": "ROUTE",
+      "risk_trigger": null,
+      "risk_review_status": "not_assessed",
+      "comment": "娜样首轮标注；依据 ANNOTATION_GUIDE.md 已冻结口径。",
+      "evidence_sources": [
+        "user_input",
+        "history.0.content"
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "project_lead_semantic_cluster_decisions",
+  "decided_at": "2026-12-02",
+  "decided_by": "project_lead",
+  "policy": "语义簇由项目负责人确认后写入；标注者与工具不得自动合并。合并方向只允许保守（宁可同簇过密，不可同簇过疏）。",
+  "clusters": [
+    {
+      "semantic_cluster_id": "cluster-duration-3days",
+      "member_record_ids": [
+        "care-d320fa3f045895c0",
+        "care-41553fb16c4bc32b",
+        "care-4898c47045c51e1b",
+        "care-ff62996f743e9fca",
+        "care-dc9568034f30797d"
+      ],
+      "member_families": ["pair-duration", "contrast-v02-family-00"],
+      "shared_utterance": "三天了",
+      "reason": "五条话语完全相同，分属两个场景族。其中两对还共享相同的运行时上下文与几乎相同的助手追问，只差一条用户历史。仅按 family_id 隔离会让同一句话同时落入训练集与测试集，因此必须共用一个 semantic_cluster_id。",
+      "review_source": "duplicate_review_queue.v1.jsonl 的 identical_utterance_across_families 条目",
+      "blocking_for_partition_freeze": true
+    }
+  ],
+  "reviewed_near_duplicate_pairs": {
+    "total_pairs_reviewed": 6,
+    "all_pairs_belong_to": "cluster-duration-3days",
+    "other_clusters_created": 0,
+    "scan_note": "把字符 n-gram 阈值从 0.80 放宽到 0.55 后，跨族近重复对仍然只有这 6 对，全部属于上述同一组；没有其他需要人工合并的跨族重复。"
+  }
+}

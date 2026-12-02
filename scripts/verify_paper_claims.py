@@ -1,0 +1,142 @@
+"""Check that every number quoted in the paper and progress memo matches the data.
+
+The documents are written by hand, so this script re-derives each quoted figure
+from the machine-readable artifacts and fails loudly when a document drifts.
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding='utf-8')
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPER = ROOT / 'docs' / 'paper'
+LEDGER = ROOT / '实验准备' / 'reports' / 'candidate_ledger.v1.json'
+AUDIT = ROOT / '实验准备' / 'reports' / 'teacher_reference_audit.v1.json'
+# The tracked snapshot is the reference; the live run directory is gitignored.
+ARTIFACTS = PAPER / 'artifacts'
+ABLATION = ARTIFACTS / 'context_ablation_20261130T080734965303Z.summary.json'
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def read_scenarios():
+    path = ROOT / '实验准备' / 'data' / 'new_scenarios_nayang.v1.jsonl'
+    rows = [json.loads(line) for line in path.read_text(encoding='utf-8-sig').splitlines() if line]
+    tally = {}
+    for row in rows:
+        label = row['annotation']['primary_intent']
+        tally[label] = tally.get(label, 0) + 1
+    return len(rows), tally
+
+
+def main():
+    ledger = load(LEDGER)['summary']
+    audit = load(AUDIT)['summary']
+    ablation = load(ABLATION)
+    paper = (PAPER / 'IEEE_draft_v0.3.md').read_text(encoding='utf-8')
+    memo = (PAPER / '进度报告_20261202.md').read_text(encoding='utf-8')
+    decisions = load(ROOT / '实验准备' / 'decisions' / 'first_pass_nayang.v1.json')
+    clusters = load(ROOT / '实验准备' / 'decisions' / 'semantic_clusters.v1.json')
+    first_pass = load(ROOT / '实验准备' / 'reports' / 'first_pass_application.v1.json')
+    views = ablation['views']
+    v1 = audit['per_teacher']['jev@hospital-intent-v0.1-draft']
+    v2 = audit['per_teacher']['jev@hospital-intent-v0.2-draft']
+    local = audit['per_teacher']['local_teacher@hospital-intent-v0.1-draft']
+
+    checks = []
+
+    def check(name, condition):
+        checks.append((name, bool(condition)))
+
+    check('candidate count', ledger['candidates'] == 156)
+    check('scenario families', ledger['scenario_families'] == 128 and '128 scenario families' in paper)
+    kinds = ledger['records_by_family_kind']
+    check('core singletons', kinds['core_template_singleton'] == 96 and 'Core template singleton | 96 | 96' in paper)
+    check('contrast triples', kinds['context_contrast_triple'] == 36 and 'Context-contrast triple | 12 | 36' in paper)
+    check('minimal pairs', kinds['minimal_pair'] == 24 and 'Minimal pair | 20 | 24' in paper)
+    check('history and state counts',
+          ledger['records_with_history'] == 53 and ledger['records_with_runtime_context'] == 58
+          and '53 carry dialogue history and 58' in paper)
+    check('near-duplicate pairs', ledger['cross_family_near_duplicate_pairs_above_0.80'] == 6
+          and 'proposed 6 cross-family near-duplicate pairs' in paper)
+    check('proposal distribution',
+          ledger['proposed_label_distribution_not_gold'] == {'triage': 42, 'preconsult': 42, 'info': 42, 'other': 30}
+          and '42 records to triage, 42 to preconsult, 42 to info, and 30 to other' in paper)
+    check('partition freeze blocker', ledger['cross_family_identical_utterance_groups'] == 1
+          and len(ledger['partition_freeze_blockers']) == 1)
+    check('semantic cluster assignment recorded',
+          ledger['semantic_cluster_id_assigned'] == 5
+          and ledger['semantic_clusters'] == ['cluster-duration-3days'])
+
+    check('jev v0.1 shape',
+          (v1['records'], v1['complete_class_vectors'], v1['exact_one_hot']) == (117, 117, 68)
+          and round(v1['mean_entropy_nats'], 3) == 0.130
+          and v1['agreement_with_proposal_not_gold']['agree'] == 116)
+    check('jev v0.2 shape',
+          (v2['records'], v2['complete_class_vectors'], v2['exact_one_hot']) == (36, 36, 29)
+          and round(v2['mean_entropy_nats'], 3) == 0.015
+          and v2['agreement_with_proposal_not_gold']['agree'] == 36)
+    check('local teacher shape', local['records'] == 118 and local['agreement_with_proposal_not_gold']['agree'] == 116)
+    check('no calibrated soft targets',
+          audit['soft_target_eligible_total'] == 0
+          and all(value.get('calibrated', 0) == 0 for value in audit['per_teacher'].values()))
+    check('jev versus local agreement',
+          audit['jev_vs_local_teacher']['agree'] == 114 and audit['jev_vs_local_teacher']['compared'] == 117)
+    check('candidates without a jev reference', len(audit['candidates_without_jev_reference']) == 3)
+    check('policy batches are disjoint', audit['candidates_with_two_policy_versions'] == 0)
+
+    expected = {'utterance_only': ('3/8', '0.367', '2/9', '2/9'),
+                'utterance_and_history': ('3/8', '0.367', '4/9', '2/9'),
+                'full_context': ('2/8', '0.200', '5/9', '2/9')}
+    for name, (intent, macro, action, workflow) in expected.items():
+        view = views[name]
+        check(f'{name} intent', round(view['raw_classification']['accuracy'] * 8) == int(intent[0]))
+        check(f'{name} macro f1', f'{view["raw_classification"]["macro_f1"]:.3f}' == macro)
+        check(f'{name} action', round(view['calibrated_routing']['action_accuracy'] * 9) == int(action[0]))
+        check(f'{name} workflow', round(view['calibrated_routing']['workflow_activation_accuracy'] * 9) == int(workflow[0]))
+        check(f'{name} quoted in paper', f'| {intent} | {macro} | {action} | {workflow} |' in paper)
+
+    check('memo reports zero human gold', '人工金标' in memo and '仍 **0 条**' in memo)
+
+    # annotation protocol and first pass
+    counts = decisions['decisions']
+    tally = {}
+    for decision in counts.values():
+        tally[decision['primary_intent']] = tally.get(decision['primary_intent'], 0) + 1
+    check('first pass covers 156 records', len(counts) == 156 and first_pass['records'] == 156)
+    check('first pass class balance', tally == {'triage': 42, 'preconsult': 42, 'info': 42, 'other': 30})
+    check('first pass has no escalate or risk trigger',
+          first_pass['escalate_records'] == 0 and first_pass['risk_trigger_true_records'] == 0)
+    check('first pass recorded as agent pass',
+          decisions['pass_kind'] == 'ai_agent_under_project_owner_direction'
+          and 'not an independent human' in decisions['provenance_statement'].lower()
+          or '不是独立人类标注者' in decisions['provenance_statement'])
+    check('paper states the agent provenance',
+          'AI agent operating under the project owner' in paper)
+    check('paper warns that agreement is not reliability',
+          'not evidence that the proposal is correct' in paper)
+    check('semantic cluster confirmed for five records',
+          len(clusters['clusters'][0]['member_record_ids']) == 5
+          and ledger['semantic_cluster_id_assigned'] == 5)
+    check('frozen rubric present', 'F1' in (ROOT / '实验准备' / 'ANNOTATION_GUIDE.md').read_text(encoding='utf-8'))
+    check('second annotator briefing present',
+          (ROOT / '实验准备' / 'SECOND_ANNOTATOR_BRIEFING_ZH.md').exists())
+    scenario_count, scenario_tally = read_scenarios()
+    check('new scenarios balanced 4/4/4/10',
+          scenario_count == 22
+          and scenario_tally == {'triage': 4, 'preconsult': 4, 'info': 4, 'other': 10})
+
+    failed = [name for name, ok in checks if not ok]
+    for name, ok in checks:
+        print(('PASS' if ok else 'FAIL'), name)
+    print()
+    print(f'{len(checks) - len(failed)}/{len(checks)} claims match the artifacts')
+    if failed:
+        raise SystemExit('documented numbers drifted from the data: ' + ', '.join(failed))
+
+
+if __name__ == '__main__':
+    main()

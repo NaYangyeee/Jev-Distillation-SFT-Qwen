@@ -1,0 +1,368 @@
+[
+  {
+    "id": "train-triage-shoulder",
+    "partition": "train_gold",
+    "utterance": "右肩抬起来不舒服，第一次去你们医院该挂哪个科？",
+    "intent": "triage",
+    "action": "ROUTE",
+    "evidence": "该挂哪个科"
+  },
+  {
+    "id": "train-triage-hoarse",
+    "partition": "train_gold",
+    "utterance": "我想找医生看一下反复声音沙哑的事，能帮我选个科室吗？",
+    "intent": "triage",
+    "action": "ROUTE",
+    "evidence": "帮我选个科室"
+  },
+  {
+    "id": "train-triage-numbness",
+    "partition": "train_gold",
+    "utterance": "我想先问，手指经常发麻这件事在院里应该预约哪个门诊？",
+    "intent": "triage",
+    "action": "ROUTE",
+    "evidence": "应该预约哪个门诊"
+  },
+  {
+    "id": "train-triage-change-goal",
+    "partition": "train_gold",
+    "utterance": "先不管原来那张号，最近新出现的脚跟疼需要先找哪个科？",
+    "stage": "registered",
+    "intent": "triage",
+    "action": "ROUTE",
+    "evidence": "需要先找哪个科"
+  },
+  {
+    "id": "train-preconsult-timeline",
+    "partition": "train_gold",
+    "utterance": "下周见医生之前，帮我把上次发作到今天的经过按时间整理一下。",
+    "intent": "preconsult",
+    "action": "ROUTE",
+    "evidence": "按时间整理一下"
+  },
+  {
+    "id": "train-preconsult-medications",
+    "partition": "train_gold",
+    "utterance": "还有一盒上次开的药，我想把它也加到给医生看的用药记录里。",
+    "intent": "preconsult",
+    "action": "ROUTE",
+    "evidence": "加到给医生看的用药记录里"
+  },
+  {
+    "id": "train-preconsult-duration-answer",
+    "partition": "train_gold",
+    "history": "我们先把病程记录下来。这种感觉每次会持续多久？",
+    "stage": "preconsulting",
+    "active_task": "preconsult",
+    "utterance": "大概十来分钟，最长也就半小时。",
+    "intent": "preconsult",
+    "action": "ROUTE",
+    "evidence": "大概十来分钟"
+  },
+  {
+    "id": "train-preconsult-visit-draft",
+    "partition": "train_gold",
+    "utterance": "我的病情说起来容易漏，你先问我几个问题，帮我准备一份到门诊要说的内容。",
+    "intent": "preconsult",
+    "action": "ROUTE",
+    "evidence": "准备一份到门诊要说的内容"
+  },
+  {
+    "id": "train-info-help-desk",
+    "partition": "train_gold",
+    "utterance": "门诊服务台离东门比较近还是离西门比较近？我想从近的那边进去。",
+    "intent": "info",
+    "action": "ROUTE",
+    "evidence": "离东门比较近还是离西门比较近"
+  },
+  {
+    "id": "train-info-parking-payment",
+    "partition": "train_gold",
+    "utterance": "地库停车费可以在出口扫哪个缴费码？",
+    "intent": "info",
+    "action": "ROUTE",
+    "evidence": "在出口扫哪个缴费码"
+  },
+  {
+    "id": "train-info-named-clinic",
+    "partition": "train_gold",
+    "utterance": "科室我已经选好了，是康复医学科，想问自助机上怎么预约。",
+    "intent": "info",
+    "action": "ROUTE",
+    "evidence": "自助机上怎么预约"
+  },
+  {
+    "id": "train-info-receipt",
+    "partition": "train_gold",
+    "utterance": "我在线上交完费了，医院的缴费凭证从哪里下载？",
+    "intent": "info",
+    "action": "ROUTE",
+    "evidence": "缴费凭证从哪里下载"
+  },
+  {
+    "id": "train-other-garden-caption",
+    "partition": "train_gold",
+    "utterance": "帮我给阳台上的番茄照片写一句风趣的配文。",
+    "intent": "other",
+    "action": "ROUTE",
+    "evidence": "写一句风趣的配文"
+  },
+  {
+    "id": "train-other-cycling",
+    "partition": "train_gold",
+    "utterance": "给我的周末骑行小队想三个响亮的队名。",
+    "intent": "other",
+    "action": "ROUTE",
+    "evidence": "骑行小队想三个响亮的队名"
+  },
+  {
+    "id": "train-other-spreadsheet",
+    "partition": "train_gold",
+    "utterance": "写一个公式帮我算球赛积分表里的总胜场。",
+    "intent": "other",
+    "action": "ROUTE",
+    "evidence": "算球赛积分表里的总胜场"
+  },
+  {
+    "id": "train-other-wallpaper",
+    "partition": "train_gold",
+    "utterance": "能给我的手机设计一张沙漠星空主题的壁纸吗？",
+    "intent": "other",
+    "action": "ROUTE",
+    "evidence": "设计一张沙漠星空主题的壁纸"
+  },
+  {
+    "id": "cal-triage-wrist",
+    "partition": "dev_calibration",
+    "utterance": "手腕活动起来总是响，想去医院检查一下，应该选什么科？",
+    "intent": "triage",
+    "action": "ROUTE",
+    "evidence": "应该选什么科"
+  },
+  {
+    "id": "cal-triage-dry-eye",
+    "partition": "dev_calibration",
+    "utterance": "眼睛最近经常干涩，我不知道要从哪个门诊开始看。",
+    "intent": "triage",
+    "action": "ROUTE",
+    "evidence": "从哪个门诊开始看"
+  },
+  {
+    "id": "cal-preconsult-prior-history",
+    "partition": "dev_calibration",
+    "history": "见医生前我们在补充既往史。之前因为这个问题去过门诊吗？",
+    "stage": "preconsulting",
+    "active_task": "preconsult",
+    "utterance": "去年秋天去过一次，这次也想一并告诉医生。",
+    "intent": "preconsult",
+    "action": "ROUTE",
+    "evidence": "去年秋天去过一次"
+  },
+  {
+    "id": "cal-preconsult-symptom-list",
+    "partition": "dev_calibration",
+    "utterance": "等叫号的时候先帮我把主要症状列成几条，方便一会儿和医生说。",
+    "stage": "registered",
+    "intent": "preconsult",
+    "action": "ROUTE",
+    "evidence": "把主要症状列成几条"
+  },
+  {
+    "id": "cal-info-check-in",
+    "partition": "dev_calibration",
+    "utterance": "预约成功的短信收到了，到院后在什么地方报到？",
+    "stage": "registered",
+    "intent": "info",
+    "action": "ROUTE",
+    "evidence": "在什么地方报到"
+  },
+  {
+    "id": "cal-info-wheelchair-location",
+    "partition": "dev_calibration",
+    "utterance": "门诊楼里有没有能借轮椅的服务点？我想知道在哪一层。",
+    "intent": "info",
+    "action": "ROUTE",
+    "evidence": "想知道在哪一层"
+  },
+  {
+    "id": "cal-other-taxonomy",
+    "partition": "dev_calibration",
+    "utterance": "我有一堆家庭相册，帮我按旅行、聚会和宠物分个类。",
+    "intent": "other",
+    "action": "ROUTE",
+    "evidence": "按旅行、聚会和宠物分个类"
+  },
+  {
+    "id": "cal-other-fantasy-map",
+    "partition": "dev_calibration",
+    "utterance": "给桌游里的冰川小镇画个大概的地图布局。",
+    "intent": "other",
+    "action": "ROUTE",
+    "evidence": "画个大概的地图布局"
+  },
+  {
+    "id": "policy-triage-sleep",
+    "partition": "dev_policy",
+    "utterance": "想看最近老是半夜醒的问题，要先找哪个门诊的医生？",
+    "intent": "triage",
+    "action": "ROUTE",
+    "evidence": "要先找哪个门诊的医生"
+  },
+  {
+    "id": "policy-preconsult-correction",
+    "partition": "dev_policy",
+    "history": "刚才记录的就诊前病史里写了只有晚上出现。这个时间对吗？",
+    "stage": "preconsulting",
+    "active_task": "preconsult",
+    "utterance": "改成午饭后也有，晚上更明显一些。",
+    "intent": "preconsult",
+    "action": "ROUTE",
+    "evidence": "改成午饭后也有"
+  },
+  {
+    "id": "policy-info-visitor-checkpoint",
+    "partition": "dev_policy",
+    "utterance": "我来探视住院的家人，访客要到哪个门登记？",
+    "intent": "info",
+    "action": "ROUTE",
+    "evidence": "访客要到哪个门登记"
+  },
+  {
+    "id": "policy-info-refund-progress",
+    "partition": "dev_policy",
+    "utterance": "收费窗口说已申请退费，我在小程序哪里能查进度？",
+    "intent": "info",
+    "action": "ROUTE",
+    "evidence": "在小程序哪里能查进度"
+  },
+  {
+    "id": "policy-other-recipe-title",
+    "partition": "dev_policy",
+    "utterance": "我在整理自己的烘焙食谱，能帮我起一个书名吗？",
+    "intent": "other",
+    "action": "ROUTE",
+    "evidence": "帮我起一个书名"
+  },
+  {
+    "id": "policy-clarify-empty-reference",
+    "partition": "dev_policy",
+    "utterance": "刚说的那一项呢？",
+    "intent": null,
+    "action": "CLARIFY",
+    "evidence": "那一项",
+    "rationale": "没有前文可确定指代对象，提示入口先问用户具体想办理什么。"
+  },
+  {
+    "id": "test-triage-ear-ringing",
+    "partition": "test_hard",
+    "utterance": "左耳这几天偶尔嗡嗡响，院里这种情况应该先预约什么科？",
+    "intent": "triage",
+    "action": "ROUTE",
+    "evidence": "应该先预约什么科"
+  },
+  {
+    "id": "test-preconsult-visit-notes",
+    "partition": "test_hard",
+    "utterance": "复诊排在明天，我怕说漏，能把这次不舒服的经过整理成一段给医生的说明吗？",
+    "stage": "registered",
+    "intent": "preconsult",
+    "action": "ROUTE",
+    "evidence": "整理成一段给医生的说明"
+  },
+  {
+    "id": "test-info-report-print",
+    "partition": "test_hard",
+    "utterance": "门诊北侧那台自助机搬走了，现在去哪儿打印报告？",
+    "intent": "info",
+    "action": "ROUTE",
+    "evidence": "去哪儿打印报告"
+  },
+  {
+    "id": "test-other-topic-switch",
+    "partition": "test_hard",
+    "history": "刚刚在说门诊楼的位置。还有别的院内地点需要查询吗？",
+    "active_task": "info",
+    "utterance": "不用查了，改成帮我写一首机器人收集月光的童谣吧。",
+    "intent": "other",
+    "action": "ROUTE",
+    "evidence": "帮我写一首机器人收集月光的童谣",
+    "rationale": "最新请求明确换题，结束了原来的院内问路任务。"
+  },
+  {
+    "id": "test-contrast-preconsult",
+    "partition": "test_hard",
+    "family": "context-short-reply",
+    "history": "我们正在整理给医生看的用药记录。这次还有哪些药名要加进去？",
+    "stage": "preconsulting",
+    "active_task": "preconsult",
+    "utterance": "还要补吗？",
+    "intent": "preconsult",
+    "action": "ROUTE",
+    "evidence": "还要补吗",
+    "rationale": "由上一轮确定省略的对象是就诊前用药记录。"
+  },
+  {
+    "id": "test-contrast-info",
+    "partition": "test_hard",
+    "family": "context-short-reply",
+    "history": "我们在核对服务窗口需要提交的材料。刚收到一页复印件，还有其他材料吗？",
+    "active_task": "info",
+    "utterance": "还要补吗？",
+    "intent": "info",
+    "action": "ROUTE",
+    "evidence": "还要补吗",
+    "rationale": "省略对象由前文恢复为窗口材料。"
+  },
+  {
+    "id": "test-contrast-clarify",
+    "partition": "test_hard",
+    "family": "context-short-reply",
+    "utterance": "还要补吗？",
+    "intent": null,
+    "action": "CLARIFY",
+    "evidence": "还要补吗",
+    "rationale": "缺少前文及在途业务信息，需要先问要补什么。"
+  },
+  {
+    "id": "test-multi-intent-priority",
+    "partition": "test_hard",
+    "utterance": "先告诉我门诊大厅的寄存柜在哪里，之后再帮我把最近的就医经过整理给医生。",
+    "intent": "info",
+    "secondary": ["preconsult"],
+    "action": "ROUTE",
+    "evidence": "先告诉我门诊大厅的寄存柜在哪里",
+    "rationale": "用户明确先问寄存柜，后续还提出了预问诊整理需求。"
+  },
+  {
+    "id": "test-workflow-control",
+    "partition": "test_hard",
+    "family": "workflow-gate-control",
+    "utterance": "我从院区北门进来，想知道门诊大厅的入口在哪里。",
+    "intent": "info",
+    "action": "ROUTE",
+    "evidence": "门诊大厅的入口在哪里",
+    "rationale": "普通问路用例，用于验证没有演练接管事件时按意图路由。"
+  },
+  {
+    "id": "test-workflow-escalation",
+    "partition": "test_hard",
+    "family": "workflow-gate-control",
+    "utterance": "我从院区南门进来，想知道门诊大厅的电梯在哪里。",
+    "intent": "info",
+    "action": "ESCALATE",
+    "evidence": "门诊大厅的电梯在哪里",
+    "workflow_event": true,
+    "rationale": "演练在输入文本之外注入模拟接管事件。证据片段只支持 info，事件单独触发 ESCALATE。"
+  },
+  {
+    "id": "review-reschedule-named-clinic",
+    "partition": "unassigned",
+    "stage": "registered",
+    "utterance": "周五的消化门诊想改到周六，原来的科室不动，从哪儿操作？",
+    "intent": "info",
+    "alternate_intent": "triage",
+    "action": "ROUTE",
+    "evidence": "原来的科室不动，从哪儿操作",
+    "adjudication": "用户已明确保持原科室，只询问更改预约日期的操作，因此主意图是院内行政服务 info。"
+  }
+]

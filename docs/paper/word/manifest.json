@@ -1,0 +1,33 @@
+{
+  "note": "byte copies keep the document content verifiable even though the workspace encrypts .docx files in place; open the .docx in Word",
+  "documents": [
+    {
+      "source": "IEEE_draft_v0.3.md",
+      "output": "IEEE论文初稿_v0.3.docx",
+      "bytes": 46494,
+      "sha256": "c7a46895c1589a87e423790e73418811df4a6cf64bfb83a4de077af22abb7cd9",
+      "byte_copy": "IEEE论文初稿_v0.3.docx.bin"
+    },
+    {
+      "source": "数据核验与候选台账_20261201.md",
+      "output": "数据核验与候选台账_20261201.docx",
+      "bytes": 42248,
+      "sha256": "997c3d62c6925d42ef68b8b4accbfb9d719b6bbc803aa59b4a952190b3fb82aa",
+      "byte_copy": "数据核验与候选台账_20261201.docx.bin"
+    },
+    {
+      "source": "进度报告_20261202.md",
+      "output": "进度报告_20261202.docx",
+      "bytes": 42336,
+      "sha256": "6bc9471ccf1b43071c267d4e67c18b323d30abc68b807ce9bf32978d7d7f9ff8",
+      "byte_copy": "进度报告_20261202.docx.bin"
+    },
+    {
+      "source": "任务分工表_下一轮.md",
+      "output": "任务分工表_下一轮.docx",
+      "bytes": 42426,
+      "sha256": "9637ae464a2ec178a94bea87147de08ee829530cd18c01b3a0a28ab3cc3e1ccf",
+      "byte_copy": "任务分工表_下一轮.docx.bin"
+    }
+  ]
+}

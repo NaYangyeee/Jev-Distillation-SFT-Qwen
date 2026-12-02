@@ -1,0 +1,22 @@
+{
+  "scope": "first_pass_application",
+  "pass_id": "agent-as-nayang-primary-2026-12-02",
+  "pass_kind": "ai_agent_under_project_owner_direction",
+  "provenance_statement": "本遍标注由 AI agent 在项目负责人指示下执行，不是独立人类标注者。合并后的记录不得对外表述为“两名独立人类标注的金标”，升级为正式金标需要项目负责人本人复核。",
+  "records": 156,
+  "primary_intent_counts": {
+    "preconsult": 42,
+    "triage": 42,
+    "info": 42,
+    "other": 30
+  },
+  "secondary_intent_records": 3,
+  "clarify_records": 0,
+  "escalate_records": 0,
+  "risk_trigger_true_records": 0,
+  "packet_sha256_before": "58088d0e9918678e978df3eeacaa1ac3197a24edb74178b066b51979a2a0fff9",
+  "packet_sha256_after": "58088d0e9918678e978df3eeacaa1ac3197a24edb74178b066b51979a2a0fff9",
+  "decision_table_sha256": "b75cb2a10f71af13c762724dd69524a1b4879fe21aaabf9eae7cbfae2b23a0b0",
+  "review_status_left_at": "pending",
+  "note": "合并与仲裁由 merge_annotations.py 记录，标注者不自行改 review_status。"
+}

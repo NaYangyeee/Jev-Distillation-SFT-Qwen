@@ -1,6 +1,7 @@
 """Canonical contracts and fail-closed scientific data checks. No remote calls."""
 import hashlib
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 import jsonschema
@@ -19,14 +20,34 @@ def read_jsonl(path):
     return [json.loads(x) for x in Path(path).read_text(encoding='utf-8-sig').splitlines() if x.strip()]
 
 
-def write_json(path, value):
+def write_verified(path, payload):
+    """Write bytes and wait out the workspace's transparent document encryption.
+
+    Some managed workspaces encrypt newly written documents with a `%TSD` header
+    for a short window. A file can therefore be unreadable right after it is
+    written. A write is only complete once the same bytes read back from disk,
+    so downstream steps never read a half-protected artifact.
+    """
     p=Path(path);p.parent.mkdir(parents=True,exist_ok=True)
-    p.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    p.write_bytes(payload)
+    deadline=time.monotonic()+90
+    while time.monotonic()<deadline:
+        try:
+            if p.read_bytes()==payload:return p
+        except OSError:
+            pass
+        time.sleep(1.0)
+    raise RuntimeError(f'{p} did not read back with the expected bytes')
+
+
+def write_json(path, value):
+    p=Path(path)
+    write_verified(p,(json.dumps(value,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
 
 
 def write_jsonl(path, values):
-    p=Path(path);p.parent.mkdir(parents=True,exist_ok=True)
-    p.write_text(''.join(json.dumps(x,ensure_ascii=False)+'\n' for x in values),encoding='utf-8')
+    p=Path(path)
+    write_verified(p,''.join(json.dumps(x,ensure_ascii=False)+'\n' for x in values).encode('utf-8'))
 
 
 def protocol():

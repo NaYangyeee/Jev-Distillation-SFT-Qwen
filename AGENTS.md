@@ -9,6 +9,8 @@
 3. `docs/AGENT_HANDOFF.md`：技术状态、版本关系、下一步与已知限制。
 4. `实验准备/ANNOTATION_GUIDE.md`、`实验准备/config/protocol.v1.yaml`。
 5. `docs/HANDOFF_STATUS_20261124.json`与`audit/UPLOAD_MANIFEST.json`。
+6. `docs/paper/进度报告_20261201.md`与`docs/paper/任务分工表_下一轮.md`：当前进度与下一轮分工。
+7. `docs/ENVIRONMENT_NOTES.md`：本机透明加密与Python环境的实测行为。
 
 ## 用户真正要做的事
 

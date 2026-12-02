@@ -48,8 +48,14 @@ def merge(rows,left,right,left_name='you',right_name='nayang'):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--candidates',default='data/candidates.canonical.jsonl');p.add_argument('--left',required=True);p.add_argument('--right',required=True);p.add_argument('--output',required=True)
-    a=p.parse_args();accepted,unresolved,stats=merge(read_jsonl(a.candidates),read_jsonl(a.left),read_jsonl(a.right))
+    p.add_argument('--candidates',default='data/candidates.canonical.jsonl')
+    p.add_argument('--left',required=True)
+    p.add_argument('--right',required=True)
+    p.add_argument('--output',required=True)
+    p.add_argument('--left-name',default='you',help='annotator identity recorded for the left packet')
+    p.add_argument('--right-name',default='nayang',help='annotator identity recorded for the right packet')
+    a=p.parse_args();accepted,unresolved,stats=merge(read_jsonl(a.candidates),read_jsonl(a.left),read_jsonl(a.right),
+        left_name=a.left_name,right_name=a.right_name)
     from pathlib import Path
     dest=Path(a.output);write_jsonl(dest/'human_approved.jsonl',accepted);write_jsonl(dest/'unresolved.jsonl',unresolved);write_json(dest/'agreement.json',stats)
     print(stats)

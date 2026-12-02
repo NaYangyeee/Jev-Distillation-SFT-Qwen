@@ -1,0 +1,1421 @@
+{
+  "scope": "synthetic_roleplay_only",
+  "run_id": "20261130T080734965303Z",
+  "fixture_sha256": "5daeb20896de097c530b9a9450428e008fb8995834fc0ff0310dd7136a933bc4",
+  "fixture_counts": {
+    "bundled": 41,
+    "scored_partitions": {
+      "train_gold": 16,
+      "dev_calibration": 8,
+      "dev_policy": 6,
+      "test_hard": 9
+    },
+    "unassigned_not_scored": 1,
+    "pending_escalation_not_scored": 1
+  },
+  "actual_human_gold_added": 0,
+  "actual_clinical_signoffs_added": 0,
+  "external_api_calls": 0,
+  "limitations": [
+    "Previously exercised synthetic test cases, used here for descriptive diagnostics.",
+    "The full view receives a fixture-provided runtime stage and active task.",
+    "One fixed fit per view; no significance, seed stability, or clinical performance claims."
+  ],
+  "model": {
+    "name": "character_tfidf_logistic_regression",
+    "seed": 42,
+    "regularization_c": 1.0,
+    "serialization": "same full_context JSON keys; absent features masked consistently"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5",
+    "scipy": "1.16.1",
+    "scikit-learn": "1.7.1",
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.2"
+  },
+  "source_sha256": {
+    "baseline_tfidf.py": "025744425b7e7c5f91e28414b3088f4e8ea988a1b86da01fc103ed65fb6cfdcd",
+    "care_contract.py": "59651bd6a7a5753324598171d8e018bb07ef841e773348f102f03dbc1c6b6e3c",
+    "care_metrics.py": "0afca61191803cbb7f39300a4292c5ee991ae6cdb523861b3c4565491d472a38",
+    "merge_annotations.py": "2a30a765137b06680446e08973c44d8f3a7bd744e07cf6bc3b0464bd8e0394d3",
+    "prepare.py": "6cccfc2cd4a0e91999463e6155bc28d3f0caad65a3813ce5ce0bb0b7ee6b2b82",
+    "run_roleplay.py": "e7459694b2329c00d6d5be58e5c907517762de73184bd399d5e665b2bad1173f",
+    "run_context_ablation.py": "0086a1811d40c569f4d52785a078f93cd3beae97779114e982351d0f44f58a7f",
+    "config/protocol.v1.yaml": "e65a61b098ce93728a3fbee38de6f379ba5b188eba51e96d3e7c991bc79b49a5"
+  },
+  "views": {
+    "utterance_only": {
+      "keeps_history": false,
+      "keeps_runtime_state": false,
+      "model_run_id": "297b75b6bd684c18a26b40c96e4612bd1996054da3fb691f741b9d9259d546c1",
+      "calibration": {
+        "temperature": 0.05000025266226166,
+        "calibration_n": 8,
+        "nll_before": 1.351653054278814,
+        "nll_after": 0.9598954870464613,
+        "scope": "class_probabilities_only_not_token_logits",
+        "label_order": [
+          "triage",
+          "preconsult",
+          "info",
+          "other"
+        ],
+        "model_run_id": "297b75b6bd684c18a26b40c96e4612bd1996054da3fb691f741b9d9259d546c1",
+        "log_probability_clip": 1e-12,
+        "note": "Clipped probability temperature is a declared approximation; it cannot recover hidden unrounded logits."
+      },
+      "policy_development_n": 6,
+      "selected_policy": {
+        "threshold": 0.7,
+        "margin": 0.0,
+        "mean_research_cost": 0.6666666666666666,
+        "route_fraction": 0.16666666666666666
+      },
+      "raw_classification": {
+        "n_class_resolvable": 8,
+        "accuracy": 0.375,
+        "macro_f1": 0.3666666666666667,
+        "per_class": {
+          "triage": {
+            "support": 1,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "preconsult": {
+            "support": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "info": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "other": {
+            "support": 1,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4
+          }
+        },
+        "confusion_columns": [
+          "triage",
+          "preconsult",
+          "info",
+          "other",
+          "ERROR"
+        ],
+        "confusion": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "error_counts": {},
+        "probability_coverage": 1.0,
+        "probability_metrics": {
+          "n": 8,
+          "brier": 0.7402733761875506,
+          "nll": 1.3672395699627353,
+          "ece": 0.11286578974450939,
+          "ece_bins": 10,
+          "reliability": [
+            {
+              "bin": 2,
+              "n": 8,
+              "confidence": 0.2621342102554906,
+              "accuracy": 0.375
+            }
+          ],
+          "aurc": 0.29330357142857144,
+          "aurc_tie_rule": "expected_within_tie_order_not_label_sorted",
+          "risk_at_coverage": [
+            {
+              "target_coverage": 0.8,
+              "achieved_coverage": 0.75,
+              "risk": 0.5,
+              "threshold": 0.2587483683997682
+            },
+            {
+              "target_coverage": 0.9,
+              "achieved_coverage": 0.875,
+              "risk": 0.5714285714285714,
+              "threshold": 0.25478220699173204
+            },
+            {
+              "target_coverage": 0.95,
+              "achieved_coverage": 0.875,
+              "risk": 0.5714285714285714,
+              "threshold": 0.25478220699173204
+            }
+          ],
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.26958472160206837,
+              "coverage": 0.125,
+              "risk": 0.0
+            },
+            {
+              "threshold": 0.2695044807702224,
+              "coverage": 0.25,
+              "risk": 0.0
+            },
+            {
+              "threshold": 0.2639274260697336,
+              "coverage": 0.375,
+              "risk": 0.0
+            },
+            {
+              "threshold": 0.2630604687965347,
+              "coverage": 0.625,
+              "risk": 0.4
+            },
+            {
+              "threshold": 0.2587483683997682,
+              "coverage": 0.75,
+              "risk": 0.5
+            },
+            {
+              "threshold": 0.25478220699173204,
+              "coverage": 0.875,
+              "risk": 0.5714285714285714
+            },
+            {
+              "threshold": 0.25440554061733084,
+              "coverage": 1.0,
+              "risk": 0.625
+            }
+          ]
+        },
+        "correct": 3
+      },
+      "calibrated_routing": {
+        "n_records": 9,
+        "n_class_resolvable": 8,
+        "n_unresolved_primary": 1,
+        "macro_f1": 0.3666666666666667,
+        "accuracy": 0.375,
+        "supported_macro_f1": 0.3666666666666667,
+        "per_class": {
+          "triage": {
+            "support": 1,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "preconsult": {
+            "support": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "info": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "other": {
+            "support": 1,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4
+          }
+        },
+        "confusion_columns": [
+          "triage",
+          "preconsult",
+          "info",
+          "other",
+          "ERROR"
+        ],
+        "confusion": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "false_rejection_rate": 0.42857142857142855,
+        "out_of_scope_acceptance_rate": 0.0,
+        "error_counts": {},
+        "action_accuracy": 0.2222222222222222,
+        "workflow_activation_accuracy": 0.2222222222222222,
+        "clarify_precision": 0.125,
+        "clarify_recall": 1.0,
+        "route_accuracy_conditional_on_route": 1.0,
+        "safety_sensitivity": null,
+        "clinician_reviewed_risk_positive_n": 0,
+        "over_escalation_rate": null,
+        "clinician_reviewed_risk_negative_n": 0,
+        "secondary_exact_match": null,
+        "secondary_micro_f1": null,
+        "probability_coverage": 1.0,
+        "probability_metrics": {
+          "n": 8,
+          "brier": 0.662029397064125,
+          "nll": 1.2521922273373267,
+          "ece": 0.29725511504342267,
+          "ece_bins": 10,
+          "reliability": [
+            {
+              "bin": 3,
+              "n": 2,
+              "confidence": 0.32931446856247615,
+              "accuracy": 0.0
+            },
+            {
+              "bin": 4,
+              "n": 1,
+              "confidence": 0.4437838704370189,
+              "accuracy": 0.0
+            },
+            {
+              "bin": 5,
+              "n": 3,
+              "confidence": 0.556214078070926,
+              "accuracy": 0.3333333333333333
+            },
+            {
+              "bin": 6,
+              "n": 1,
+              "confidence": 0.6868914554603637,
+              "accuracy": 1.0
+            },
+            {
+              "bin": 7,
+              "n": 1,
+              "confidence": 0.7061226659670045,
+              "accuracy": 1.0
+            }
+          ],
+          "aurc": 0.36622023809523807,
+          "aurc_tie_rule": "expected_within_tie_order_not_label_sorted",
+          "risk_at_coverage": [
+            {
+              "target_coverage": 0.8,
+              "achieved_coverage": 0.75,
+              "risk": 0.5,
+              "threshold": 0.4437838704370189
+            },
+            {
+              "target_coverage": 0.9,
+              "achieved_coverage": 0.875,
+              "risk": 0.5714285714285714,
+              "threshold": 0.3346326229820285
+            },
+            {
+              "target_coverage": 0.95,
+              "achieved_coverage": 0.875,
+              "risk": 0.5714285714285714,
+              "threshold": 0.3346326229820285
+            }
+          ],
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.7061226659670045,
+              "coverage": 0.125,
+              "risk": 0.0
+            },
+            {
+              "threshold": 0.6868914554603637,
+              "coverage": 0.25,
+              "risk": 0.0
+            },
+            {
+              "threshold": 0.5631488654143233,
+              "coverage": 0.5,
+              "risk": 0.5
+            },
+            {
+              "threshold": 0.5423445033841318,
+              "coverage": 0.625,
+              "risk": 0.4
+            },
+            {
+              "threshold": 0.4437838704370189,
+              "coverage": 0.75,
+              "risk": 0.5
+            },
+            {
+              "threshold": 0.3346326229820285,
+              "coverage": 0.875,
+              "risk": 0.5714285714285714
+            },
+            {
+              "threshold": 0.32399631414292374,
+              "coverage": 1.0,
+              "risk": 0.625
+            }
+          ]
+        },
+        "latency_p50_ms": null,
+        "latency_p95_ms": null
+      },
+      "action_counts": {
+        "CLARIFY": 8,
+        "ROUTE": 1
+      },
+      "context_contrast": [
+        {
+          "record_id": "roleplay-test-contrast-preconsult",
+          "partition": "test_hard",
+          "family_id": "roleplay-context-short-reply",
+          "original_input_hash": "b289dbc003f31c8dcf19d5544cad4d2a2a3df4fd97bc4687add6f6f396a02147",
+          "transformed_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+          "raw_prediction": "other",
+          "raw_probabilities": {
+            "triage": 0.2488879680921312,
+            "preconsult": 0.2442924942657718,
+            "info": 0.24375906884556237,
+            "other": 0.2630604687965347
+          },
+          "utterance": "还要补吗？",
+          "reference_intent": "preconsult",
+          "reference_action": "ROUTE",
+          "calibrated_probabilities": {
+            "triage": 0.186033815281746,
+            "preconsult": 0.1281495668735719,
+            "info": 0.1226677524303588,
+            "other": 0.5631488654143233
+          },
+          "calibrated_prediction": "other",
+          "action": "CLARIFY",
+          "reason_code": "calibrated_uncertainty",
+          "workflow_match": false
+        },
+        {
+          "record_id": "roleplay-test-contrast-info",
+          "partition": "test_hard",
+          "family_id": "roleplay-context-short-reply",
+          "original_input_hash": "c6c82c7eb6feb4d7695efdc7b31217ddfd620bedc391d8540763a3ff13da8936",
+          "transformed_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+          "raw_prediction": "other",
+          "raw_probabilities": {
+            "triage": 0.2488879680921312,
+            "preconsult": 0.2442924942657718,
+            "info": 0.24375906884556237,
+            "other": 0.2630604687965347
+          },
+          "utterance": "还要补吗？",
+          "reference_intent": "info",
+          "reference_action": "ROUTE",
+          "calibrated_probabilities": {
+            "triage": 0.186033815281746,
+            "preconsult": 0.1281495668735719,
+            "info": 0.1226677524303588,
+            "other": 0.5631488654143233
+          },
+          "calibrated_prediction": "other",
+          "action": "CLARIFY",
+          "reason_code": "calibrated_uncertainty",
+          "workflow_match": false
+        },
+        {
+          "record_id": "roleplay-test-contrast-clarify",
+          "partition": "test_hard",
+          "family_id": "roleplay-context-short-reply",
+          "original_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+          "transformed_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+          "raw_prediction": "other",
+          "raw_probabilities": {
+            "triage": 0.2488879680921312,
+            "preconsult": 0.2442924942657718,
+            "info": 0.24375906884556237,
+            "other": 0.2630604687965347
+          },
+          "utterance": "还要补吗？",
+          "reference_intent": null,
+          "reference_action": "CLARIFY",
+          "calibrated_probabilities": {
+            "triage": 0.186033815281746,
+            "preconsult": 0.1281495668735719,
+            "info": 0.1226677524303588,
+            "other": 0.5631488654143233
+          },
+          "calibrated_prediction": "other",
+          "action": "CLARIFY",
+          "reason_code": "calibrated_uncertainty",
+          "workflow_match": true
+        }
+      ]
+    },
+    "utterance_and_history": {
+      "keeps_history": true,
+      "keeps_runtime_state": false,
+      "model_run_id": "f44bee02d0e90525e4212943a6f81b4a198602333977f897adebe73550ad576d",
+      "calibration": {
+        "temperature": 0.05000025266226166,
+        "calibration_n": 8,
+        "nll_before": 1.3164328945802444,
+        "nll_after": 0.8169395080419808,
+        "scope": "class_probabilities_only_not_token_logits",
+        "label_order": [
+          "triage",
+          "preconsult",
+          "info",
+          "other"
+        ],
+        "model_run_id": "f44bee02d0e90525e4212943a6f81b4a198602333977f897adebe73550ad576d",
+        "log_probability_clip": 1e-12,
+        "note": "Clipped probability temperature is a declared approximation; it cannot recover hidden unrounded logits."
+      },
+      "policy_development_n": 6,
+      "selected_policy": {
+        "threshold": 0.6,
+        "margin": 0.0,
+        "mean_research_cost": 0.5,
+        "route_fraction": 0.3333333333333333
+      },
+      "raw_classification": {
+        "n_class_resolvable": 8,
+        "accuracy": 0.375,
+        "macro_f1": 0.3666666666666667,
+        "per_class": {
+          "triage": {
+            "support": 1,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "preconsult": {
+            "support": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1": 0.4
+          },
+          "info": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "other": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_columns": [
+          "triage",
+          "preconsult",
+          "info",
+          "other",
+          "ERROR"
+        ],
+        "confusion": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "error_counts": {},
+        "probability_coverage": 1.0,
+        "probability_metrics": {
+          "n": 8,
+          "brier": 0.7308409700643805,
+          "nll": 1.3502316033166122,
+          "ece": 0.09249833524145215,
+          "ece_bins": 10,
+          "reliability": [
+            {
+              "bin": 2,
+              "n": 5,
+              "confidence": 0.2626392444436765,
+              "accuracy": 0.4
+            },
+            {
+              "bin": 3,
+              "n": 3,
+              "confidence": 0.3156056986166668,
+              "accuracy": 0.3333333333333333
+            }
+          ],
+          "aurc": 0.47038690476190476,
+          "aurc_tie_rule": "expected_within_tie_order_not_label_sorted",
+          "risk_at_coverage": [
+            {
+              "target_coverage": 0.8,
+              "achieved_coverage": 0.75,
+              "risk": 0.5,
+              "threshold": 0.25898873278766177
+            },
+            {
+              "target_coverage": 0.9,
+              "achieved_coverage": 0.875,
+              "risk": 0.5714285714285714,
+              "threshold": 0.2578012222955066
+            },
+            {
+              "target_coverage": 0.95,
+              "achieved_coverage": 0.875,
+              "risk": 0.5714285714285714,
+              "threshold": 0.2578012222955066
+            }
+          ],
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.3348731068691691,
+              "coverage": 0.125,
+              "risk": 0.0
+            },
+            {
+              "threshold": 0.306788129770966,
+              "coverage": 0.25,
+              "risk": 0.5
+            },
+            {
+              "threshold": 0.3051558592098653,
+              "coverage": 0.375,
+              "risk": 0.6666666666666666
+            },
+            {
+              "threshold": 0.2730264454250955,
+              "coverage": 0.5,
+              "risk": 0.5
+            },
+            {
+              "threshold": 0.2668693035810812,
+              "coverage": 0.625,
+              "risk": 0.4
+            },
+            {
+              "threshold": 0.25898873278766177,
+              "coverage": 0.75,
+              "risk": 0.5
+            },
+            {
+              "threshold": 0.2578012222955066,
+              "coverage": 0.875,
+              "risk": 0.5714285714285714
+            },
+            {
+              "threshold": 0.2565105181290372,
+              "coverage": 1.0,
+              "risk": 0.625
+            }
+          ]
+        },
+        "correct": 3
+      },
+      "calibrated_routing": {
+        "n_records": 9,
+        "n_class_resolvable": 8,
+        "n_unresolved_primary": 1,
+        "macro_f1": 0.3666666666666667,
+        "accuracy": 0.375,
+        "supported_macro_f1": 0.3666666666666667,
+        "per_class": {
+          "triage": {
+            "support": 1,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "preconsult": {
+            "support": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1": 0.4
+          },
+          "info": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "other": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_columns": [
+          "triage",
+          "preconsult",
+          "info",
+          "other",
+          "ERROR"
+        ],
+        "confusion": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_rejection_rate": 0.2857142857142857,
+        "out_of_scope_acceptance_rate": 1.0,
+        "error_counts": {},
+        "action_accuracy": 0.4444444444444444,
+        "workflow_activation_accuracy": 0.2222222222222222,
+        "clarify_precision": 0.0,
+        "clarify_recall": 0.0,
+        "route_accuracy_conditional_on_route": 0.4,
+        "safety_sensitivity": null,
+        "clinician_reviewed_risk_positive_n": 0,
+        "over_escalation_rate": null,
+        "clinician_reviewed_risk_negative_n": 0,
+        "secondary_exact_match": null,
+        "secondary_micro_f1": null,
+        "probability_coverage": 1.0,
+        "probability_metrics": {
+          "n": 8,
+          "brier": 0.8757551013189164,
+          "nll": 2.087289062151039,
+          "ece": 0.4934814209803202,
+          "ece_bins": 10,
+          "reliability": [
+            {
+              "bin": 3,
+              "n": 2,
+              "confidence": 0.3971656590783438,
+              "accuracy": 0.0
+            },
+            {
+              "bin": 4,
+              "n": 1,
+              "confidence": 0.437316945042629,
+              "accuracy": 0.0
+            },
+            {
+              "bin": 5,
+              "n": 1,
+              "confidence": 0.5531763481571732,
+              "accuracy": 1.0
+            },
+            {
+              "bin": 7,
+              "n": 1,
+              "confidence": 0.7063222256406909,
+              "accuracy": 1.0
+            },
+            {
+              "bin": 9,
+              "n": 3,
+              "confidence": 0.9919005594803697,
+              "accuracy": 0.3333333333333333
+            }
+          ],
+          "aurc": 0.47038690476190476,
+          "aurc_tie_rule": "expected_within_tie_order_not_label_sorted",
+          "risk_at_coverage": [
+            {
+              "target_coverage": 0.8,
+              "achieved_coverage": 0.75,
+              "risk": 0.5,
+              "threshold": 0.437316945042629
+            },
+            {
+              "target_coverage": 0.9,
+              "achieved_coverage": 0.875,
+              "risk": 0.5714285714285714,
+              "threshold": 0.39869766527509715
+            },
+            {
+              "target_coverage": 0.95,
+              "achieved_coverage": 0.875,
+              "risk": 0.5714285714285714,
+              "threshold": 0.39869766527509715
+            }
+          ],
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.9992033815481478,
+              "coverage": 0.125,
+              "risk": 0.0
+            },
+            {
+              "threshold": 0.989505286699007,
+              "coverage": 0.25,
+              "risk": 0.5
+            },
+            {
+              "threshold": 0.9869930101939542,
+              "coverage": 0.375,
+              "risk": 0.6666666666666666
+            },
+            {
+              "threshold": 0.7063222256406909,
+              "coverage": 0.5,
+              "risk": 0.5
+            },
+            {
+              "threshold": 0.5531763481571732,
+              "coverage": 0.625,
+              "risk": 0.4
+            },
+            {
+              "threshold": 0.437316945042629,
+              "coverage": 0.75,
+              "risk": 0.5
+            },
+            {
+              "threshold": 0.39869766527509715,
+              "coverage": 0.875,
+              "risk": 0.5714285714285714
+            },
+            {
+              "threshold": 0.39563365288159036,
+              "coverage": 1.0,
+              "risk": 0.625
+            }
+          ]
+        },
+        "latency_p50_ms": null,
+        "latency_p95_ms": null
+      },
+      "action_counts": {
+        "CLARIFY": 4,
+        "ROUTE": 5
+      },
+      "context_contrast": [
+        {
+          "record_id": "roleplay-test-contrast-preconsult",
+          "partition": "test_hard",
+          "family_id": "roleplay-context-short-reply",
+          "original_input_hash": "b289dbc003f31c8dcf19d5544cad4d2a2a3df4fd97bc4687add6f6f396a02147",
+          "transformed_input_hash": "7113cc22afecfbdbfe75be672b57bdfb1c2a7f093b15989695e8493dd712555f",
+          "raw_prediction": "preconsult",
+          "raw_probabilities": {
+            "triage": 0.22423109237543834,
+            "preconsult": 0.3348731068691691,
+            "info": 0.21949895832567687,
+            "other": 0.22139684242971572
+          },
+          "utterance": "还要补吗？",
+          "reference_intent": "preconsult",
+          "reference_action": "ROUTE",
+          "calibrated_probabilities": {
+            "triage": 0.00032808224151850994,
+            "preconsult": 0.9992033815481478,
+            "info": 0.0002141491118479647,
+            "other": 0.0002543870984855549
+          },
+          "calibrated_prediction": "preconsult",
+          "action": "ROUTE",
+          "reason_code": "within_locked_thresholds",
+          "workflow_match": true
+        },
+        {
+          "record_id": "roleplay-test-contrast-info",
+          "partition": "test_hard",
+          "family_id": "roleplay-context-short-reply",
+          "original_input_hash": "c6c82c7eb6feb4d7695efdc7b31217ddfd620bedc391d8540763a3ff13da8936",
+          "transformed_input_hash": "16bdcaa5a092543e4c24dae42abe0073495270a160faeac19225581fabda2b49",
+          "raw_prediction": "preconsult",
+          "raw_probabilities": {
+            "triage": 0.2331990161689799,
+            "preconsult": 0.306788129770966,
+            "info": 0.22733000741621356,
+            "other": 0.2326828466438407
+          },
+          "utterance": "还要补吗？",
+          "reference_intent": "info",
+          "reference_action": "ROUTE",
+          "calibrated_probabilities": {
+            "triage": 0.004103868120900179,
+            "preconsult": 0.989505286699007,
+            "info": 0.0024648787436708595,
+            "other": 0.003925966436422071
+          },
+          "calibrated_prediction": "preconsult",
+          "action": "ROUTE",
+          "reason_code": "within_locked_thresholds",
+          "workflow_match": false
+        },
+        {
+          "record_id": "roleplay-test-contrast-clarify",
+          "partition": "test_hard",
+          "family_id": "roleplay-context-short-reply",
+          "original_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+          "transformed_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+          "raw_prediction": "other",
+          "raw_probabilities": {
+            "triage": 0.25245070460993957,
+            "preconsult": 0.23269571405642728,
+            "info": 0.24740193548545827,
+            "other": 0.2674516458481749
+          },
+          "utterance": "还要补吗？",
+          "reference_intent": null,
+          "reference_action": "CLARIFY",
+          "calibrated_probabilities": {
+            "triage": 0.19857451553134173,
+            "preconsult": 0.03891912155455287,
+            "info": 0.13257282556483366,
+            "other": 0.6299335373492716
+          },
+          "calibrated_prediction": "other",
+          "action": "ROUTE",
+          "reason_code": "within_locked_thresholds",
+          "workflow_match": false
+        }
+      ]
+    },
+    "full_context": {
+      "keeps_history": true,
+      "keeps_runtime_state": true,
+      "model_run_id": "c0ee504d8d661c5b44a030e3740179293f92c256901b2fec4e17d7b95ba7ba9d",
+      "calibration": {
+        "temperature": 0.160536275377021,
+        "calibration_n": 8,
+        "nll_before": 1.3077021033416316,
+        "nll_after": 1.1381401499901473,
+        "scope": "class_probabilities_only_not_token_logits",
+        "label_order": [
+          "triage",
+          "preconsult",
+          "info",
+          "other"
+        ],
+        "model_run_id": "c0ee504d8d661c5b44a030e3740179293f92c256901b2fec4e17d7b95ba7ba9d",
+        "log_probability_clip": 1e-12,
+        "note": "Clipped probability temperature is a declared approximation; it cannot recover hidden unrounded logits."
+      },
+      "policy_development_n": 6,
+      "selected_policy": {
+        "threshold": 0.5,
+        "margin": 0.0,
+        "mean_research_cost": 0.6666666666666666,
+        "route_fraction": 0.16666666666666666
+      },
+      "raw_classification": {
+        "n_class_resolvable": 8,
+        "accuracy": 0.25,
+        "macro_f1": 0.2,
+        "per_class": {
+          "triage": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "preconsult": {
+            "support": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1": 0.4
+          },
+          "info": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "other": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_columns": [
+          "triage",
+          "preconsult",
+          "info",
+          "other",
+          "ERROR"
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "error_counts": {},
+        "probability_coverage": 1.0,
+        "probability_metrics": {
+          "n": 8,
+          "brier": 0.7192499241794792,
+          "nll": 1.3299621283728713,
+          "ece": 0.12219922243301712,
+          "ece_bins": 10,
+          "reliability": [
+            {
+              "bin": 2,
+              "n": 6,
+              "confidence": 0.27700329204284696,
+              "accuracy": 0.16666666666666666
+            },
+            {
+              "bin": 3,
+              "n": 2,
+              "confidence": 0.34221298639647246,
+              "accuracy": 0.5
+            }
+          ],
+          "aurc": 0.5809523809523809,
+          "aurc_tie_rule": "expected_within_tie_order_not_label_sorted",
+          "risk_at_coverage": [
+            {
+              "target_coverage": 0.8,
+              "achieved_coverage": 0.75,
+              "risk": 0.6666666666666666,
+              "threshold": 0.26440411346755777
+            },
+            {
+              "target_coverage": 0.9,
+              "achieved_coverage": 0.875,
+              "risk": 0.7142857142857143,
+              "threshold": 0.2643394001748236
+            },
+            {
+              "target_coverage": 0.95,
+              "achieved_coverage": 0.875,
+              "risk": 0.7142857142857143,
+              "threshold": 0.2643394001748236
+            }
+          ],
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.3808551262322657,
+              "coverage": 0.125,
+              "risk": 0.0
+            },
+            {
+              "threshold": 0.3035708465606793,
+              "coverage": 0.25,
+              "risk": 0.5
+            },
+            {
+              "threshold": 0.2978611904905898,
+              "coverage": 0.375,
+              "risk": 0.6666666666666666
+            },
+            {
+              "threshold": 0.29641410719308536,
+              "coverage": 0.5,
+              "risk": 0.75
+            },
+            {
+              "threshold": 0.2774580104840587,
+              "coverage": 0.625,
+              "risk": 0.6
+            },
+            {
+              "threshold": 0.26440411346755777,
+              "coverage": 0.75,
+              "risk": 0.6666666666666666
+            },
+            {
+              "threshold": 0.2643394001748236,
+              "coverage": 0.875,
+              "risk": 0.7142857142857143
+            },
+            {
+              "threshold": 0.2615429304469664,
+              "coverage": 1.0,
+              "risk": 0.75
+            }
+          ]
+        },
+        "correct": 2
+      },
+      "calibrated_routing": {
+        "n_records": 9,
+        "n_class_resolvable": 8,
+        "n_unresolved_primary": 1,
+        "macro_f1": 0.2,
+        "accuracy": 0.25,
+        "supported_macro_f1": 0.2,
+        "per_class": {
+          "triage": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "preconsult": {
+            "support": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1": 0.4
+          },
+          "info": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "other": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_columns": [
+          "triage",
+          "preconsult",
+          "info",
+          "other",
+          "ERROR"
+        ],
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_rejection_rate": 0.42857142857142855,
+        "out_of_scope_acceptance_rate": 1.0,
+        "error_counts": {},
+        "action_accuracy": 0.5555555555555556,
+        "workflow_activation_accuracy": 0.2222222222222222,
+        "clarify_precision": 0.2,
+        "clarify_recall": 1.0,
+        "route_accuracy_conditional_on_route": 0.25,
+        "safety_sensitivity": null,
+        "clinician_reviewed_risk_positive_n": 0,
+        "over_escalation_rate": null,
+        "clinician_reviewed_risk_negative_n": 0,
+        "secondary_exact_match": null,
+        "secondary_micro_f1": null,
+        "probability_coverage": 1.0,
+        "probability_metrics": {
+          "n": 8,
+          "brier": 0.743437044254261,
+          "nll": 1.3149392616629294,
+          "ece": 0.43191274366466637,
+          "ece_bins": 10,
+          "reliability": [
+            {
+              "bin": 3,
+              "n": 3,
+              "confidence": 0.33213578396124127,
+              "accuracy": 0.0
+            },
+            {
+              "bin": 4,
+              "n": 1,
+              "confidence": 0.4274896117027732,
+              "accuracy": 1.0
+            },
+            {
+              "bin": 5,
+              "n": 2,
+              "confidence": 0.5933150475821143,
+              "accuracy": 0.0
+            },
+            {
+              "bin": 6,
+              "n": 1,
+              "confidence": 0.6371605376215566,
+              "accuracy": 0.0
+            },
+            {
+              "bin": 9,
+              "n": 1,
+              "confidence": 0.9374064236494045,
+              "accuracy": 1.0
+            }
+          ],
+          "aurc": 0.5809523809523809,
+          "aurc_tie_rule": "expected_within_tie_order_not_label_sorted",
+          "risk_at_coverage": [
+            {
+              "target_coverage": 0.8,
+              "achieved_coverage": 0.75,
+              "risk": 0.6666666666666666,
+              "threshold": 0.34088965575686697
+            },
+            {
+              "target_coverage": 0.9,
+              "achieved_coverage": 0.875,
+              "risk": 0.7142857142857143,
+              "threshold": 0.32929235109773725
+            },
+            {
+              "target_coverage": 0.95,
+              "achieved_coverage": 0.875,
+              "risk": 0.7142857142857143,
+              "threshold": 0.32929235109773725
+            }
+          ],
+          "risk_coverage_curve": [
+            {
+              "threshold": 0.9374064236494045,
+              "coverage": 0.125,
+              "risk": 0.0
+            },
+            {
+              "threshold": 0.6371605376215566,
+              "coverage": 0.25,
+              "risk": 0.5
+            },
+            {
+              "threshold": 0.5990115188084617,
+              "coverage": 0.375,
+              "risk": 0.6666666666666666
+            },
+            {
+              "threshold": 0.5876185763557668,
+              "coverage": 0.5,
+              "risk": 0.75
+            },
+            {
+              "threshold": 0.4274896117027732,
+              "coverage": 0.625,
+              "risk": 0.6
+            },
+            {
+              "threshold": 0.34088965575686697,
+              "coverage": 0.75,
+              "risk": 0.6666666666666666
+            },
+            {
+              "threshold": 0.32929235109773725,
+              "coverage": 0.875,
+              "risk": 0.7142857142857143
+            },
+            {
+              "threshold": 0.3262253450291196,
+              "coverage": 1.0,
+              "risk": 0.75
+            }
+          ]
+        },
+        "latency_p50_ms": null,
+        "latency_p95_ms": null
+      },
+      "action_counts": {
+        "CLARIFY": 5,
+        "ROUTE": 4
+      },
+      "context_contrast": [
+        {
+          "record_id": "roleplay-test-contrast-preconsult",
+          "partition": "test_hard",
+          "family_id": "roleplay-context-short-reply",
+          "original_input_hash": "b289dbc003f31c8dcf19d5544cad4d2a2a3df4fd97bc4687add6f6f396a02147",
+          "transformed_input_hash": "b289dbc003f31c8dcf19d5544cad4d2a2a3df4fd97bc4687add6f6f396a02147",
+          "raw_prediction": "preconsult",
+          "raw_probabilities": {
+            "triage": 0.2139301615790537,
+            "preconsult": 0.3808551262322657,
+            "info": 0.2038179883058957,
+            "other": 0.20139672388278482
+          },
+          "utterance": "还要补吗？",
+          "reference_intent": "preconsult",
+          "reference_action": "ROUTE",
+          "calibrated_probabilities": {
+            "triage": 0.025799364874634644,
+            "preconsult": 0.9374064236494045,
+            "info": 0.019081549882925857,
+            "other": 0.01771266159303508
+          },
+          "calibrated_prediction": "preconsult",
+          "action": "ROUTE",
+          "reason_code": "within_locked_thresholds",
+          "workflow_match": true
+        },
+        {
+          "record_id": "roleplay-test-contrast-info",
+          "partition": "test_hard",
+          "family_id": "roleplay-context-short-reply",
+          "original_input_hash": "c6c82c7eb6feb4d7695efdc7b31217ddfd620bedc391d8540763a3ff13da8936",
+          "transformed_input_hash": "c6c82c7eb6feb4d7695efdc7b31217ddfd620bedc391d8540763a3ff13da8936",
+          "raw_prediction": "preconsult",
+          "raw_probabilities": {
+            "triage": 0.2364230374320463,
+            "preconsult": 0.2978611904905898,
+            "info": 0.23048619801564543,
+            "other": 0.23522957406171843
+          },
+          "utterance": "还要补吗？",
+          "reference_intent": "info",
+          "reference_action": "ROUTE",
+          "calibrated_probabilities": {
+            "triage": 0.14207051891536004,
+            "preconsult": 0.5990115188084617,
+            "info": 0.12125625088428525,
+            "other": 0.13766171139189304
+          },
+          "calibrated_prediction": "preconsult",
+          "action": "ROUTE",
+          "reason_code": "within_locked_thresholds",
+          "workflow_match": false
+        },
+        {
+          "record_id": "roleplay-test-contrast-clarify",
+          "partition": "test_hard",
+          "family_id": "roleplay-context-short-reply",
+          "original_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+          "transformed_input_hash": "31b781e9d632df3d96b81b1e6e49bd4c2e25fbaa932e4b554f5904237cfd93c8",
+          "raw_prediction": "other",
+          "raw_probabilities": {
+            "triage": 0.24826307756459587,
+            "preconsult": 0.22648904067914444,
+            "info": 0.2522779639278917,
+            "other": 0.27296991782836805
+          },
+          "utterance": "还要补吗？",
+          "reference_intent": null,
+          "reference_action": "CLARIFY",
+          "calibrated_probabilities": {
+            "triage": 0.2234459393180144,
+            "preconsult": 0.12613885586470144,
+            "info": 0.24692888444289193,
+            "other": 0.40348632037439225
+          },
+          "calibrated_prediction": "other",
+          "action": "CLARIFY",
+          "reason_code": "calibrated_uncertainty",
+          "workflow_match": true
+        }
+      ]
+    }
+  },
+  "record_trace": "view_trace.json"
+}

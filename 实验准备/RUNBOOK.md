@@ -2,6 +2,75 @@
 
 下面的正式实验命令用于数据/模型就绪之后；本轮只运行了准备和软件检查。所有路径相对本“实验准备”目录。不要把示例中的占位路径当作已有文件。
 
+## 合成数据全流程演练
+
+先按根目录 README 安装准备依赖，再从本目录运行 `python -B run_roleplay.py`。脚本固定读取 `roleplay/scenarios.json`，依次执行模拟临床流程复核、双角色标注、分歧仲裁、分区校验、CPU TF-IDF 基线拟合、开发集校准和阈值选择、留出样本路由及验收。
+
+脚本输出本次报告路径 `../reports/local_runs/roleplay/<run_id>/summary.json`。两份投票来自脚本。模拟接管信号单独注入，升级样本继续待专业复核。为验证现有接口，合并后带有审批字段的测试记录只写入临时目录，退出时清理。报告保留逐条证据、仲裁理由、预测与动作。正式标注包和研究结果文件继续用于正式工作。
+
+## 数据台账与教师参考审计（2026-12-01 新增）
+
+三项命令，全部离线：不调用教师、不训练、不联网。
+
+```powershell
+cd 实验准备
+python -B build_candidate_ledger.py      # 来源与语义族台账、训练侧候选池、重复复核队列
+python -B audit_teacher_references.py     # 历史教师参考的形状与分歧审计
+python -B record_offline_checks.py --run-id 20261201T090000Z --label nayang-prep
+```
+
+- `build_candidate_ledger.py` 产出 `reports/candidate_ledger.v1.json`（逐条来源、教师参考、族归属、标注状态）、
+  `reports/candidate_ledger.v1.md`（人读摘要）、`reports/duplicate_review_queue.v1.jsonl`（待人工复核的近重复与
+  分区冻结阻塞项）、`data/train_candidate_pool.v1.jsonl`（156 条 `partition=train_unlabeled` 候选池）。
+  **它不写 `semantic_cluster_id`**：按协议该字段必须由人确认后才能填。
+- `audit_teacher_references.py` 产出 `reports/teacher_reference_audit.v1.json` / `.md`。
+  它描述历史响应的形状与教师之间的一致性，**不是教师准确率**。
+- `record_offline_checks.py` 跑两套离线检查与数据校验，把证据写进新的 run id 目录，不覆盖历史报告。
+
+## 首轮标注与负责人决策（2026-12-02 新增）
+
+决策是**数据**，脚本只负责应用。这样任何一条判断都能单独复核或推翻，不用重跑全流程。
+
+```powershell
+cd 实验准备
+python -B build_first_pass_decisions.py   # 生成逐条决策表 decisions/first_pass_nayang.v1.json
+python -B apply_first_pass.py              # 把决策写进 data/annotation_nayang.v1.jsonl
+python -B build_new_scenarios_nayang.py    # 生成 22 条新场景（4/4/4/10 配比）
+```
+
+- `decisions/semantic_clusters.v1.json` 是语义簇确认结果，由 `build_candidate_ledger.py` 读取并写进候选池。
+- `apply_first_pass.py` 只填 `annotation` 与 `comment`，不碰 `record_id`/`policy_version`/`inputs`/`input_hash`；
+  输入与 canonical 不一致时直接报错退出。写完会逐条跑 `validate_record`。
+- `review_status` 一律保持 `pending`，由合并脚本记录，不由标注者改。
+- 首轮标注的出处是 `agent-as-nayang-primary-2026-12-02`，**不是独立人类标注者**。
+
+第二位标注者交回后合并：
+
+```powershell
+python -B merge_annotations.py `
+  --left data/annotation_you.v1.jsonl `
+  --right data/annotation_nayang.v1.jsonl `
+  --output ../reports/local_runs/<run_id>/merged `
+  --left-name <第二标注者标识> `
+  --right-name agent-as-nayang-primary-2026-12-02
+```
+
+`--left-name` / `--right-name` 决定写进 `annotators` 的出处标识，**必须写真实身份**。
+合并后 `human_approved.jsonl` 仍不能对外称作"两名独立人类标注的金标"。
+
+## 论文与进度文档
+
+`docs/paper/*.md` 是唯一真源。重新生成 Word 版本：
+
+```powershell
+python -B scripts/build_paper_docs.py --memo 数据核验与候选台账_20261201.md --memo 进度报告_20261201.md --memo 任务分工表_下一轮.md
+```
+
+需要 `python-docx`（装在 `.venv/prep-deps`，不在 `requirements-prep.txt` 内）。
+生成的 `.docx` 会被工作区透明加密，Word 可正常打开；同目录的 `.docx.bin` 是原文副本，
+`manifest.json` 记录 SHA-256。自检渲染（可选，需要 `aspose-words`）：
+`python -B scripts/render_paper_docs.py`。详见 `docs/ENVIRONMENT_NOTES.md`。
+
 ## 本轮已可运行
 
 ```powershell

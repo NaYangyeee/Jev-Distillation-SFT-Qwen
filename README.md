@@ -11,8 +11,25 @@
 | Nayang本人 | [从零理解与接手](docs/NAYANG_START_HERE_ZH.md) |
 | Nayang的Claude/Codex | [AGENTS.md](AGENTS.md) → [技术交接](docs/AGENT_HANDOFF.md) |
 | 做标注/实验的人 | [标注指南](实验准备/ANNOTATION_GUIDE.md)、[任务表](实验准备/TASK_MATRIX.md)、[命令手册](实验准备/RUNBOOK.md) |
-| 核对进度的人 | [交接状态](docs/HANDOFF_STATUS_20261124.json)、[研究就绪状态](实验准备/reports/readiness.json) |
+| **第二位标注者** | **[任务说明书](实验准备/SECOND_ANNOTATOR_BRIEFING_ZH.md)** → 拿 `实验准备/data/annotation_you.v1.jsonl` |
+| 核对进度的人 | [进度报告](docs/paper/进度报告_20261202.md)、[决策记录](实验准备/reports/lead_decisions_20261202.md)、[研究就绪状态](实验准备/reports/readiness.json) |
 | 接着调用Jev | [凭据和手动批次说明](docs/CREDENTIALS.md) |
+| 在本机跑脚本 | [环境注意事项](docs/ENVIRONMENT_NOTES.md) |
+
+## 论文与进度文档（2026-12-02）
+
+| 文档 | 内容 |
+|---|---|
+| [IEEE论文初稿 v0.3](docs/paper/IEEE_draft_v0.3.md) | 双栏稿；含候选池结构、教师参考审计、标注协议与首轮标注状态 |
+| [进度报告](docs/paper/进度报告_20261202.md) | 看板、关键数字口径、阻塞清单 |
+| [数据核验与候选台账](docs/paper/数据核验与候选台账_20261201.md) | 候选池结构、语义簇、教师参考审计明细 |
+| [任务分工表](docs/paper/任务分工表_下一轮.md) | 娜样 × 第二标注者 × 模型 的分工 |
+| [负责人决策记录](实验准备/reports/lead_decisions_20261202.md) | 每条边界裁定与依据 |
+| [Word 版本](docs/paper/word/) | 与 Markdown 同内容的 .docx，附 `.docx.bin` 原文副本与 SHA-256 清单 |
+
+同一轮的机器可读产物在 `实验准备/reports/` 与 `实验准备/decisions/`：
+`candidate_ledger.v1.json`、`duplicate_review_queue.v1.jsonl`、`teacher_reference_audit.v1.json`、
+`first_pass_application.v1.json`、`semantic_clusters.v1.json`、`first_pass_nayang.v1.json`。
 
 ## 目标
 
