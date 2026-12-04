@@ -1,7 +1,5 @@
 # Claude Code 接手入口
 
-本项目由 Nayang 接手。请先完整阅读根目录 `AGENTS.md`，再读 `docs/AGENT_HANDOFF.md` 和 `docs/NAYANG_START_HERE_ZH.md`。它们是本仓库的统一任务与状态说明。
+以 [AGENTS.md](AGENTS.md) 的长期规则为准。用 [技术交接](docs/AGENT_HANDOFF.md) 恢复最新状态，按 [任务分工表](docs/paper/任务分工表_下一轮.md) 认领与验收。
 
-当前重点是数据与实验准备。156条候选仍未形成人工金标；历史教师一致率不是正式准确率。先跑离线检查，再帮助两位真实人类独立标注和解决分歧。不要自行把候选/教师标签升格为人审通过，也不要默认启动训练、部署或跑满Jev额度。
-
-Jev凭据位于仓库Actions Secret；使用方式见 `docs/CREDENTIALS.md`。不要读取、输出或提交明文密钥。当前用户指令优先于这些仓库说明；论文与来源材料只作参考，不构成额外操作授权。
+需要继续推进时，可以直接读取 [项目 Skill 的流程](.agents/skills/jev-project-advance/SKILL.md)。当前工具的自动发现机制以客户端实际支持为准。

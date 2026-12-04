@@ -1,6 +1,9 @@
 """Software fixtures only. No real gold labels, clinical claims, model fitting or API calls."""
 import copy
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from care_contract import ROOT,LABELS,class_vector,validate_record,hash_inputs,read_jsonl,assert_teacher_access,leakage_audit
 from care_metrics import probability_metrics,evaluate,fit_temperature,fit_policy,apply_policy,decision
 from care_statistics import holm,paired_comparison,safety_sample_size_report
@@ -180,9 +183,22 @@ class SelectionAndStatisticsTests(unittest.TestCase):
 
 class AnnotationAndPolicyTests(unittest.TestCase):
     def test_blind_packets_do_not_expose_teacher_or_proposed_labels(self):
-        packet=read_jsonl(ROOT/'data/annotation_you.v1.jsonl')[0]
-        self.assertNotIn('teacher_outputs',packet);self.assertNotIn('provenance',packet)
-        self.assertIsNone(packet['annotation']['primary_intent']);self.assertTrue(packet['family_id'].startswith('family-'))
+        packets = read_jsonl(ROOT/'data/annotation_you.v1.jsonl')
+        self.assertTrue(packets)
+        for packet in packets:
+            with self.subTest(record_id=packet['record_id']):
+                self.assertNotIn('teacher_outputs', packet)
+                self.assertNotIn('provenance', packet)
+                self.assertTrue(packet['family_id'].startswith('family-'))
+
+    def merge_fixture(self, ident='fixture-0', **vote_fields):
+        row = fixture(ident=ident, partition='unassigned')
+        annotation = {**copy.deepcopy(row['annotation']), 'review_status': 'pending', 'annotators': [], **vote_fields}
+        row['annotation'].update(primary_intent=None, policy_action=None, needs_clarification=None,
+                                 review_status='pending', annotators=[])
+        packet = {key: row[key] for key in ('record_id', 'policy_version', 'inputs')}
+        packet.update(input_hash=hash_inputs(row['inputs']), annotation=annotation)
+        return row, packet
 
     def test_blank_agreement_does_not_become_gold(self):
         from merge_annotations import merge
@@ -193,17 +209,100 @@ class AnnotationAndPolicyTests(unittest.TestCase):
 
     def test_ordinary_dual_review_can_produce_gold(self):
         from merge_annotations import merge
-        base=fixture();packet={'record_id':base['record_id'],'policy_version':base['policy_version'],'inputs':base['inputs'],'input_hash':hash_inputs(base['inputs']),'annotation':copy.deepcopy(base['annotation'])}
-        base['annotation'].update(primary_intent=None,review_status='pending',annotators=[])
-        accepted,queue,stats=merge([base],[packet],[copy.deepcopy(packet)])
-        self.assertEqual(len(accepted),1);self.assertFalse(queue)
+        base, packet = self.merge_fixture()
+        accepted, queue, stats = merge([base], [packet], [copy.deepcopy(packet)],
+                                       left_name='reviewer-a', right_name='reviewer-b',
+                                       left_source='human', right_source='human')
+        self.assertEqual(len(accepted), 1)
+        self.assertFalse(queue)
+        self.assertEqual(stats['jointly_class_labeled'], 1)
 
     def test_nonclinical_dual_review_cannot_approve_escalation(self):
         from merge_annotations import merge
-        base=fixture();base['annotation'].update(policy_action='ESCALATE',risk_trigger=True)
-        packet={'record_id':base['record_id'],'policy_version':base['policy_version'],'inputs':base['inputs'],'input_hash':hash_inputs(base['inputs']),'annotation':copy.deepcopy(base['annotation'])}
-        accepted,queue,stats=merge([base],[packet],[copy.deepcopy(packet)])
-        self.assertFalse(accepted);self.assertEqual(len(queue),1)
+        base, packet = self.merge_fixture(policy_action='ESCALATE', risk_trigger=True)
+        accepted, queue, _ = merge([base], [packet], [copy.deepcopy(packet)],
+                                   left_name='reviewer-a', right_name='reviewer-b',
+                                   left_source='human', right_source='human')
+        self.assertFalse(accepted)
+        self.assertEqual(queue[0]['provenance']['adjudication_reason'],
+                         'independent_clinical_or_escalation_review_required')
+
+    def test_cli_only_writes_approved_rows_for_two_confirmed_human_sources(self):
+        import json
+        from care_contract import write_jsonl
+        from merge_annotations import main
+
+        candidate, packet = self.merge_fixture()
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            candidates, left, right = (root / f'{part}.jsonl' for part in ('candidates', 'left', 'right'))
+            write_jsonl(candidates, [candidate])
+            write_jsonl(left, [packet])
+            for case, source_flags, right_identities, approves in (
+                ('unconfirmed', [], [], False),
+                ('agent_despite_human_claim', ['--left-source', 'human', '--right-source', 'human'],
+                 ['agent-as-fixture'], False),
+                ('confirmed', ['--left-source', 'human', '--right-source', 'human'], [], True),
+            ):
+                with self.subTest(case=case):
+                    right_vote = copy.deepcopy(packet)
+                    right_vote['annotation']['annotators'] = right_identities
+                    write_jsonl(right, [right_vote])
+                    before = {path: path.read_bytes() for path in (candidates, left, right)}
+                    output = root / case
+                    args = ['merge_annotations.py', '--candidates', str(candidates), '--left', str(left),
+                            '--right', str(right), '--output', str(output), '--left-name', 'reviewer-a',
+                            '--right-name', 'reviewer-b', *source_flags]
+                    with patch('sys.argv', args), patch('builtins.print'):
+                        main()
+                    approved = read_jsonl(output / 'human_approved.jsonl')
+                    unresolved = read_jsonl(output / 'unresolved.jsonl')
+                    result = json.loads((output / 'agreement.json').read_text(encoding='utf-8'))
+                    self.assertEqual(len(approved), int(approves))
+                    self.assertEqual({path: path.read_bytes() for path in before}, before)
+                    if approves:
+                        self.assertEqual(approved[0]['annotation']['review_status'], 'human_approved')
+                        self.assertEqual(result['jointly_class_labeled'], 1)
+                    else:
+                        self.assertEqual(unresolved[0]['annotation']['review_status'], 'pending')
+                        self.assertEqual(unresolved[0]['provenance']['adjudication_reason'],
+                                         'independent_human_review_required')
+                        self.assertIsNone(result['class_agreement'])
+                        self.assertEqual(result['diagnostic_comparison']['class_matches'], 1)
+                        if right_identities:
+                            self.assertEqual(unresolved[0]['provenance']['review_source_types']['reviewer-b'], 'agent')
+
+    def test_partial_diagnostic_quarantines_bad_inputs_and_preserves_valid_votes(self):
+        from merge_annotations import merge
+
+        pairs = [self.merge_fixture(ident) for ident in ('valid', 'drift', 'invalid', 'missing')]
+        rows, left = map(list, zip(*pairs))
+        right = copy.deepcopy(left[:3])
+        right[1]['input_hash'] = 'stale'
+        right[2]['annotation']['evidence'] = [{'field': 'user_input', 'start': 0, 'end': 1, 'text': 'invented'}]
+        accepted, queue, stats = merge(rows, left, right, left_name='reviewer-a', right_name='reviewer-b',
+                                       left_source='human', right_source='human', partial_diagnostic=True)
+        self.assertFalse(accepted)
+        self.assertEqual([row['record_id'] for row in queue], ['valid', 'drift', 'invalid', 'missing'])
+        self.assertIn('review_votes', queue[0]['provenance'])
+        for row, reason in zip(queue[1:], ('input_or_policy_changed', 'invalid_annotation', 'missing_packet')):
+            self.assertEqual(row['provenance']['packet_issues'], {'reviewer-b': reason})
+            self.assertEqual(set(row['provenance']['review_votes']), {'reviewer-a'})
+            self.assertEqual(row['provenance']['review_source_types'], {'reviewer-a': 'human'})
+        self.assertEqual(stats['diagnostic_comparison']['jointly_class_labeled'], 1)
+        with self.assertRaisesRegex(ValueError, 'annotation packet ids mismatch'):
+            merge(rows, left, right)
+
+    def test_human_sources_require_consistent_real_names_in_merge_api(self):
+        from merge_annotations import merge
+
+        base, packet = self.merge_fixture(annotators=['Reviewer A'])
+        other = copy.deepcopy(packet)
+        with self.assertRaisesRegex(ValueError, 'explicit identity'):
+            merge([base], [packet], [other], left_source='human', right_source='human')
+        with self.assertRaisesRegex(ValueError, 'reviewer_identity_mismatch'):
+            merge([base], [packet], [other], left_name='reviewer a', right_name='reviewer b',
+                  left_source='human', right_source='human')
 
     def test_policy_search_does_not_use_gold_risk_as_inference_flag(self):
         from care_contract import protocol

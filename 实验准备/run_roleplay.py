@@ -17,7 +17,7 @@ from merge_annotations import merge
 
 FIXTURES = ROOT / 'roleplay' / 'scenarios.json'
 REPORTS = ROOT.parent / 'reports' / 'local_runs' / 'roleplay'
-VOTERS = {'left_name': 'scripted_role_a', 'right_name': 'scripted_role_b'}
+VOTERS = {'left_name': 'scripted_role_a', 'right_name': 'scripted_role_b', 'synthetic_fixture': True}
 BASELINE_FOLDS = ('dev_calibration', 'dev_policy', 'test_hard')
 
 

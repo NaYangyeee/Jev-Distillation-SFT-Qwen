@@ -2,17 +2,17 @@
 
 中文医院四类意图路由的数据蒸馏与实验准备。交接日期：2026-11-24。
 
-**Nayang现在接手这个项目。** 先推进数据质量与可复现对比，再按实际收益决定训练方案。当前没有完成8B SFT、临床验证或生产部署。
+**Nayang 是项目负责人。** 当前进展和下一项可执行工作从[技术交接](docs/AGENT_HANDOFF.md)恢复。
 
 ## 从哪里开始
 
 | 读者 | 入口 |
 |---|---|
 | Nayang本人 | [从零理解与接手](docs/NAYANG_START_HERE_ZH.md) |
-| Nayang的Claude/Codex | [AGENTS.md](AGENTS.md) → [技术交接](docs/AGENT_HANDOFF.md) |
-| 做标注/实验的人 | [标注指南](实验准备/ANNOTATION_GUIDE.md)、[任务表](实验准备/TASK_MATRIX.md)、[命令手册](实验准备/RUNBOOK.md) |
+| Codex 接手或继续推进 | [长期规则](AGENTS.md) · [jev-project-advance](.agents/skills/jev-project-advance/SKILL.md) · [当前任务](docs/paper/任务分工表_下一轮.md) |
+| 研究准备与仲裁 | [内部标注指南](实验准备/ANNOTATION_GUIDE.md) · [命令手册](实验准备/RUNBOOK.md) · [历史实验矩阵](实验准备/TASK_MATRIX.md) |
 | **第二位标注者** | **[任务说明书](实验准备/SECOND_ANNOTATOR_BRIEFING_ZH.md)** → 拿 `实验准备/data/annotation_you.v1.jsonl` |
-| 核对进度的人 | [进度报告](docs/paper/进度报告_20261202.md)、[决策记录](实验准备/reports/lead_decisions_20261202.md)、[研究就绪状态](实验准备/reports/readiness.json) |
+| 核对进度的人 | [技术交接和最新进度](docs/AGENT_HANDOFF.md)、[决策记录](实验准备/reports/lead_decisions_20261202.md)、[研究就绪状态](实验准备/reports/readiness.json) |
 | 接着调用Jev | [凭据和手动批次说明](docs/CREDENTIALS.md) |
 | 在本机跑脚本 | [环境注意事项](docs/ENVIRONMENT_NOTES.md) |
 
@@ -42,30 +42,11 @@
 
 CLARIFY和ESCALATE是独立动作，不是第五、第六个主标签。信息不足时可以先澄清，医疗风险由独立审核过的规则处理。
 
-## 数据实况
+## 状态与离线启动
 
-- 156条当前合成候选，研究记录全部pending/unassigned；**人工金标0条**。
-- 155次历史Jev标注+1次连通性测试；历史消耗156点，最后记录余额11844，时间2026-11-18。没有把余额当实时状态。
-- 153个关联完整四类概率向量，97个API返回值为精确one-hot；尚未独立校准。
-- 根管线8项、研究准备35项离线检查曾通过；交接复验见[audit](audit/)。软件通过不等于模型性能通过。
-- v0.1的78条teacher-consensus只是弱标签初筛。60条本地模型生成候选被质量隔离。均保留来源与历史。
+当前数据、调用与训练状态见[技术交接](docs/AGENT_HANDOFF.md)和带日期的[进度记录](docs/paper/进度报告_20261202.md)。2026-11-24 的交接数字保存在[历史快照](docs/HANDOFF_STATUS_20261124.json)。
 
-## 离线启动：不调用API，不训练模型
-
-建议使用Python3.13，与原验证环境一致：
-
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
-python -m pip install -r requirements-prep.txt
-python -m unittest -v test_pipeline.py
-cd 实验准备
-python -m unittest -v test_preparation.py
-python prepare.py validate --input data/candidates.canonical.jsonl --output ../reports/current_data_validation.json
-```
-
-不需要本地hgdoctor容器、不需要GPU或模型权重。普通测试不使用密钥。
+首次运行按[环境说明](docs/ENVIRONMENT_NOTES.md)准备 CPU 依赖。离线命令和新运行目录见 [Skill 的验证步骤](.agents/skills/jev-project-advance/SKILL.md#3-实施和离线验证)。
 
 ## 材料结构
 
@@ -78,13 +59,11 @@ python prepare.py validate --input data/candidates.canonical.jsonl --output ../r
 
 旧机器的C:/F:路径只是取证位置，不是接手环境的依赖。原根README保留为[README_LAB_LEGACY.md](README_LAB_LEGACY.md)。
 
-## 你们接下来真正要做的
+## 从新会话接续工作
 
-先由Nayang和另一位人类独立完成156条新版标注，补到200条共同试标并冻结边界，再扩到MVP。agent协助实现和找分歧，不能冒充第二位人类或临床审查者。
+在此仓库打开 Codex 会话，输入 `$jev-project-advance 继续推进。` 如果本机技能列表暂未出现该项，可直接请求读取 `.agents/skills/jev-project-advance/SKILL.md` 后继续，现场情况见[环境说明](docs/ENVIRONMENT_NOTES.md)。
 
-MVP目标为4k训练/500开发/1k独立测试；工程目标为20k/2k/3k。论文研究计划的6k金标采用另一套划分，不与工程目标重复相加。所有数字都是目标，实际统计以manifest为准。
-
-没有明确授权的真实患者文本不进入外部教师。训练、开发、测试按会话/患者/场景族及外院、时间规则隔离；测试内容不用于合成和调prompt。真实外院/时间数据、临床安全金标和正式模型效果不能由合成记录替代。
+任务顺序、交付人与验收依据以[任务分工表](docs/paper/任务分工表_下一轮.md)为准。标注者独立提交前使用各自的盲标包。工程里程碑和论文目标的说明留在[实验任务设计](实验准备/TASK_MATRIX.md)。
 
 ## 凭据
 

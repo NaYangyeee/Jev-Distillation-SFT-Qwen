@@ -47,16 +47,20 @@ python -B build_new_scenarios_nayang.py    # 生成 22 条新场景（4/4/4/10 �
 第二位标注者交回后合并：
 
 ```powershell
+$mergeRun = 'merge-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffffffZ')
+$realAnnotator = Read-Host '第二位人类标注者的可追溯代号'
 python -B merge_annotations.py `
   --left data/annotation_you.v1.jsonl `
   --right data/annotation_nayang.v1.jsonl `
-  --output ../reports/local_runs/<run_id>/merged `
-  --left-name <第二标注者标识> `
-  --right-name agent-as-nayang-primary-2026-12-02
+  --output "../reports/local_runs/$mergeRun/mixed_annotation_diagnostic" `
+  --left-name "$realAnnotator" `
+  --left-source human `
+  --right-name agent-as-nayang-primary-2026-12-02 `
+  --right-source agent `
+  --partial-diagnostic
 ```
 
-`--left-name` / `--right-name` 决定写进 `annotators` 的出处标识，**必须写真实身份**。
-合并后 `human_approved.jsonl` 仍不能对外称作"两名独立人类标注的金标"。
+只有已核对来源回执的人类票据才应声明 `--left-source human` 或 `--right-source human`。来源未确认时用默认 `unknown`，如实记录代号。部分诊断将缺件、输入或指纹漂移、无效证据、署名冲突单条留在 `unresolved.jsonl`，并保留可信单侧票。`human_approved.jsonl` 为空，诊断计数与正式一致性分开。重复或未知 ID 仍视为整包错误。每次使用新目录，以 `agreement.json` 作为输出完成标记。
 
 ## 论文与进度文档
 
@@ -80,10 +84,13 @@ $carePython='C:\Users\Administrator\miniconda3\python.exe'
 & $carePython -m unittest -v test_preparation.py
 ```
 
-标完新版包再合并：
+仅两侧已通过独立人类来源、证据校验和必要审批时，执行正式合并。源码允许用署名参数记录两侧的实际标注者：
 
 ```powershell
-& $carePython .\merge_annotations.py --left data/annotation_you.v1.jsonl --right data/annotation_nayang.v1.jsonl --output data/reviewed_v1
+$mergeRun = 'merge-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffffffZ')
+$leftAnnotator = Read-Host '左侧真人标注者的可追溯代号'
+$rightAnnotator = Read-Host '右侧真人标注者的可追溯代号'
+& $carePython .\merge_annotations.py --left data/annotation_you.v1.jsonl --right data/annotation_nayang.v1.jsonl --output "../reports/local_runs/$mergeRun/dual_human_merge" --left-name "$leftAnnotator" --right-name "$rightAnnotator" --left-source human --right-source human
 ```
 
 空白包会得到0条通过。分歧/安全升级继续未决；不要直接把pending批量改成human_approved。若输入需要修改，开新版本、重标；不能沿用旧hash的预测。

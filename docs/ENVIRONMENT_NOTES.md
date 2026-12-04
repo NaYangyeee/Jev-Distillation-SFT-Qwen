@@ -20,7 +20,7 @@
    `docs/paper/word/manifest.json` 记录 SHA-256，因此内容在 Git 里可核验。
 3. **写完要校验读回**：`实验准备/care_contract.py` 的 `write_verified()` 写入后轮询读回，
    字节一致才算写成功，避免程序"写完立刻读"读到短暂加密的内容。`write_json` / `write_jsonl` 已默认走这条路径。
-4. **归档 docx 不编辑**（`AGENTS.md` 工作规范第 13 条仍然有效）：若需要从用户提供的原始 ZIP
+4. **归档 docx 不编辑**（见 `AGENTS.md` 的工程与安全规范）：若需要从用户提供的原始 ZIP
    恢复有效 Word 内容，用 `python scripts/restore_docx_index.py --source-zip <原始ZIP>`，
    不要提交 `%TSD` 保护格式冒充普通 docx。
 
@@ -52,3 +52,7 @@ cd 实验准备 && python -B -m unittest -v test_preparation.py
 `docs/paper/*.md` 是所有论文与进度文档的**唯一真源**；Word 版本由
 `python -B scripts/build_paper_docs.py --memo <文件名.md> ...` 生成。
 修改内容请改 Markdown 后重新生成，不要直接改 Word。
+
+## 2026-12-03 项目 Skill 的本机读取差异
+
+本机 `skills/list` 扫描到了仓库中 Skill 的正确路径，但读取时返回 UTF-8 错误。同一内容在临时工作区通过官方校验并能被识别。项目文件可经部分正常读取工具取得，本机 Python 最后一次读到的 Skill 未返回 `%TSD` 文件头，因此暂不能断定 App Server 报错时的字节来源。该工作树的自动发现仍未通过。恢复工作时可显式指向项目 Skill 路径并提供读取上下文，如果正文仍不可读，从技术交接和任务分工表继续，并记录读取阻塞。保留受管环境设置。
