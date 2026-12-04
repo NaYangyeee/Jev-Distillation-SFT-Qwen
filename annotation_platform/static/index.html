@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JEV 人工标注</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">J</span><h1>JEV 人工标注</h1></div>
+      <span class="mode"><span aria-hidden="true"></span>独立盲标</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="setup" class="panel setup" aria-label="标注任务">
+      <form id="session-form" class="session-form">
+        <label>数据集<select id="dataset" required></select></label>
+        <label>标注者代号<input id="annotator" required maxlength="60" autocomplete="username" placeholder="输入实际使用的代号"></label>
+        <label>本地口令<input id="passphrase" type="password" required minlength="8" maxlength="256" autocomplete="off" placeholder="首次设定，至少 8 位"></label>
+        <button id="start" class="primary" type="submit">开始 / 继续标注</button>
+      </form>
+      <details id="import-panel">
+        <summary>导入数据</summary>
+        <form id="import-form" class="import-form">
+          <label>JSONL 或 JSON 文件<input id="import-file" type="file" accept=".jsonl,.json,application/json,application/x-ndjson" required></label>
+          <button id="import-button" type="submit">导入</button>
+        </form>
+      </details>
+    </section>
+
+    <div id="workspace" hidden>
+      <section class="panel taskbar" aria-label="当前任务与进度">
+        <div class="task-identity"><strong id="task-label"></strong><span id="task-annotator"></span></div>
+        <div class="task-progress">
+          <div id="progress" class="progress-text" aria-live="polite"></div>
+          <progress id="progress-bar" aria-label="处理进度" max="1" value="0"></progress>
+        </div>
+        <div class="task-actions">
+          <details class="export-menu">
+            <summary>导出</summary>
+            <div class="export-options">
+              <button id="export" type="button">导出标注</button>
+              <button id="export-review" type="button">导出待复核</button>
+            </div>
+          </details>
+          <button id="paused" class="quiet" type="button">暂停</button>
+        </div>
+      </section>
+
+      <div class="columns">
+        <section class="panel sample" aria-labelledby="sample-title">
+          <div class="section-head">
+            <h2 id="sample-title">当前样本</h2>
+            <span class="sample-id" id="sample-id"></span>
+          </div>
+          <div class="query">
+            <p class="eyebrow">当前用户输入</p>
+            <p id="query-text" class="query-text"></p>
+          </div>
+          <div class="context" aria-label="业务上下文">
+            <div><span>业务阶段</span><strong id="stage"></strong></div>
+            <div><span>激活任务</span><strong id="active-task"></strong></div>
+          </div>
+          <h3>历史对话</h3>
+          <ol id="history" class="history"></ol>
+          <p id="no-history" class="muted" hidden>无历史对话</p>
+        </section>
+
+        <form id="annotation-form" class="panel annotation" aria-labelledby="annotation-title">
+          <div class="section-head">
+            <h2 id="annotation-title">标注决定</h2>
+            <span id="item-status" class="item-status"></span>
+          </div>
+          <fieldset class="primary-field">
+            <legend>主意图</legend>
+            <div id="intent-options" class="intents"></div>
+          </fieldset>
+
+          <details id="extras" class="extras">
+            <summary>补充标注</summary>
+            <div class="extras-body">
+              <label class="stacked-label">路由动作
+                <select id="action">
+                  <option value="">未选择</option>
+                  <option value="ROUTE">路由 ROUTE</option>
+                  <option value="CLARIFY">澄清 CLARIFY</option>
+                  <option value="ESCALATE">提交专业复核 ESCALATE</option>
+                </select>
+              </label>
+              <fieldset><legend>次要意图</legend><div id="secondary-options" class="chips"></div></fieldset>
+              <fieldset><legend>可接受的主意图</legend><div id="acceptable-options" class="chips"></div></fieldset>
+              <label class="stacked-label">理由或备注<textarea id="comment" rows="3" maxlength="2000" placeholder="写明分歧、边界或需要复核的原因"></textarea></label>
+              <p class="muted">本轮风险字段保留为未评估。</p>
+            </div>
+          </details>
+
+          <details id="evidence-panel" class="extras">
+            <summary>添加证据</summary>
+            <div class="extras-body">
+              <label class="stacked-label">原文来源<select id="evidence-field"></select></label>
+              <label class="stacked-label">选择支持判断的原文字段<textarea id="evidence-source" rows="3" readonly></textarea></label>
+              <button id="evidence-add" type="button">添加选中文字</button>
+              <ul id="evidence-list" class="evidence-list"></ul>
+            </div>
+          </details>
+
+          <div class="button-row">
+            <button id="save" class="primary" type="submit">保存并继续 <kbd>Enter</kbd></button>
+            <button id="review" type="button">待复核 <kbd>R</kbd></button>
+          </div>
+          <div class="button-row navigation">
+            <button id="prev" class="quiet" type="button"><kbd>←</kbd> 上一条</button>
+            <button id="next" class="quiet" type="button">跳过 <kbd>→</kbd></button>
+            <span class="keyboard-tip"><kbd>Esc</kbd> 重置未保存输入</span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <p id="status-message" class="notice" role="status" aria-live="polite" hidden></p>
+    <details class="panel guide">
+      <summary>盲标简明指南 <span id="guide-version"></span></summary>
+      <div id="briefing" class="briefing"></div>
+    </details>
+  </main>
+</body>
+</html>

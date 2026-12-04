@@ -4,6 +4,7 @@ Handoff date: 2026-11-24. Repository owner: terrense. Nayang is the incoming pro
 
 ## Current continuation point
 
+- The [local annotation platform guide](ANNOTATION_PLATFORM_ZH.md) covers the browser-based blind labeling workflow, SQLite recovery, packet intake, verification, and follow-up tasks. Launch `start_annotation.bat` from the repository root and load the current 156-record blind packet.
 - [2026-12-03 annotation intake progress](paper/进度报告_20261203_标注接收.md) records the CLI hardening and current packet check. No eligible second-side return or receipt was found in this checkout. M.1 still needs actual return evidence. The intake diagnostic can use an eligible subset without waiting for the 22 new scenes.
 - [2026-12-02 progress](paper/进度报告_20261202.md) and [lead-side decisions](../实验准备/reports/lead_decisions_20261202.md) record the latest data preparation. The [task table](paper/任务分工表_下一轮.md) owns live dependencies and assignments. Recheck working files and authorizations when resuming.
 - The lead-side packet contains 156 pending Agent suggestions from `agent-as-nayang-primary-2026-12-02` and 22 new scenarios. The second-side packet had no returned labels on 2026-12-02. Canonical contains 156 synthetic candidates, all pending and unassigned. Human gold remains zero on the dated evidence. The first-pass 156/156 agreement is with proposals. It is not an independent validation. The manuscript is v0.3.

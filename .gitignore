@@ -15,6 +15,7 @@ credentials/
 *.key
 .DS_Store
 reports/local_runs/
+annotation_platform/local/
 
 # The workspace encrypts Office documents in place. The committed copies of the
 # paper deliverables are the byte-for-byte `.docx.bin` files next to them; the
