@@ -108,3 +108,35 @@ Official isolated skill validator exit code 0. Isolated application discovery re
 ## Annotation intake verification on 2026-12-03
 
 Working-tree base was `90dc5a8`. Root tests passed (8), research tests passed (38), and both the synthetic roleplay and context ablation entrypoints ran successfully. Candidate validation was clean. The live-file diagnostic returned 0 paired votes, 0 approvals and 156 pending records. Canonical, both annotation packets and the formal results registry retained their SHA-256 fingerprints. Run evidence is in `reports/local_runs/20261203-annotation-intake/20261203T022953703656Z/verification.json` on the working machine. No formal experiment result was added.
+
+## First-pass review and second-annotator handover on 2026-12-04
+
+Working-tree base was `8f80e61`. The project lead's first annotation pass had been produced from
+scenario-family templates, so the review re-read all 156 records individually instead of taking the
+20-sample spot check the task table allowed, and recorded a reason for every label. The review found
+no label change, but it rewrote the evidence from whole-utterance citations to 201 minimal spans that
+point at the deciding text, and it marked 22 boundary records for the second annotator to judge
+independently. Two of those records settled a policy reading: "我已经挂号了，肚子疼了三天" and
+"我挂好号了，近一个月老是反酸" are not "only a symptom", so the triage default does not apply and the
+preconsult label definition does.
+
+`review_status` stays `pending` on all 156 records. A review performed by the same side that produced
+the first pass cannot supply the second independent human judgment the protocol requires, so human gold
+remains zero and the packet records both agent identities.
+
+The second annotator's handover package is in `实验准备/handover/`: their own packet, byte-identical
+to `data/annotation_you.v1.jsonl` and to the 2026-11-24 handoff version, plus the answer-free rule
+briefing. A machine check found zero candidate utterances of eight or more characters and zero history
+turns of ten or more characters in the briefing, and no sample-adjudication table. `DELIVERY_RECORD.md`
+records the file sizes, hashes, the un-delivered materials and why, and the source flags the receiving
+merge must declare.
+
+The hardened intake diagnostic over the two real packets returned 156 records, 0 approvals, 0 paired
+votes and every record unresolved as `incomplete_or_disagreement`, which is expected while the second
+side is empty. Declaring the lead side as `agent` keeps the two passes from ever counting as two
+independent human judgments. Root tests passed (8), research tests passed (38), candidate validation was
+clean, and the two synthetic regressions reproduced the same model fingerprints and calibrated metrics.
+Canonical candidates, the second-side packet and the formal results registry retained their SHA-256
+fingerprints. No teacher call, no training run, no deployment.
+
+Read [the 2026-12-04 progress report](paper/进度报告_20261204_首遍复核与交付.md) for the full record.

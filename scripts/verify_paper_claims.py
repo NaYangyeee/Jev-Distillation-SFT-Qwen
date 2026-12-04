@@ -32,6 +32,30 @@ def read_scenarios():
     return len(rows), tally
 
 
+def handover_sha():
+    import hashlib
+    path = ROOT / '实验准备' / 'handover' / 'annotation_you.v1.jsonl'
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def briefing_leaks():
+    """True when the handover briefing contains candidate text or answers."""
+    briefing = (ROOT / '实验准备' / 'handover' / 'SECOND_ANNOTATOR_BRIEFING_ZH.md')
+    if not briefing.exists():
+        return True
+    text = briefing.read_text(encoding='utf-8')
+    rows = [json.loads(line) for line in
+            (ROOT / '实验准备' / 'data' / 'candidates.canonical.jsonl')
+            .read_text(encoding='utf-8-sig').splitlines() if line]
+    for row in rows:
+        if len(row['inputs']['user_input']) >= 8 and row['inputs']['user_input'] in text:
+            return True
+        for turn in row['inputs']['history']:
+            if len(turn['content']) >= 10 and turn['content'] in text:
+                return True
+    return '| 用户说 | 标签 |' in text
+
+
 def main():
     ledger = load(LEDGER)['summary']
     audit = load(AUDIT)['summary']
@@ -41,6 +65,9 @@ def main():
     decisions = load(ROOT / '实验准备' / 'decisions' / 'first_pass_nayang.v1.json')
     clusters = load(ROOT / '实验准备' / 'decisions' / 'semantic_clusters.v1.json')
     first_pass = load(ROOT / '实验准备' / 'reports' / 'first_pass_application.v1.json')
+    review = load(ROOT / '实验准备' / 'decisions' / 'review_nayang_v2.v1.json')
+    review_application = load(ROOT / '实验准备' / 'reports' / 'review_application.v1.json')
+    second_pass = load(ROOT / '实验准备' / 'decisions' / 'second_pass_agent.v1.json')
     views = ablation['views']
     v1 = audit['per_teacher']['jev@hospital-intent-v0.1-draft']
     v2 = audit['per_teacher']['jev@hospital-intent-v0.2-draft']
@@ -128,6 +155,39 @@ def main():
     check('new scenarios balanced 4/4/4/10',
           scenario_count == 22
           and scenario_tally == {'triage': 4, 'preconsult': 4, 'info': 4, 'other': 10})
+
+    # 2026-12-04 review and second pass
+    reviews = review['reviews']
+    review_tally = {}
+    for decision in reviews.values():
+        label = decision['reviewed_primary_intent']
+        review_tally[label] = review_tally.get(label, 0) + 1
+    check('review covers all records', len(reviews) == 156)
+    check('review changed no label', len(review['label_changes']) == 0
+          and review_application['label_changes_vs_first_pass'] == 0)
+    check('review kept the class balance', review_tally == tally)
+    check('review left every record pending',
+          review_application['review_status_left_at'] == 'pending')
+    check('review flagged the boundary records',
+          len(review['flagged_for_second_annotator']) == 22
+          and review_application['flagged_for_second_annotator'] == 22)
+    check('review narrowed the evidence spans',
+          review_application['evidence_spans'] == 201
+          and review_application['evidence_spans'] < 156 * 2)
+    check('review states it is not an independent human judgment',
+          '不构成协议要求的第二份独立人类判断' in review['provenance_statement'])
+    check('second pass covers all records', second_pass['records'] == 156)
+    check('second pass reproduces the reviewed labels',
+          all(second_pass['decisions'][record_id]['primary_intent']
+              == reviews[record_id]['reviewed_primary_intent'] for record_id in reviews))
+    check('second pass is recorded as agent work',
+          second_pass['pass_kind'] == 'ai_agent_under_project_owner_direction')
+    check('handover packet is the untouched original',
+          handover_sha() == '94a91e77fbb2c095df9ffdfe6bce6a820fe3099f9fcc9e639a9fc8f872697823')
+    check('handover briefing carries no candidate answers',
+          not briefing_leaks())
+    check('handover record exists',
+          (ROOT / '实验准备' / 'handover' / 'DELIVERY_RECORD.md').exists())
 
     failed = [name for name, ok in checks if not ok]
     for name, ok in checks:

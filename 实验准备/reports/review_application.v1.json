@@ -1,0 +1,24 @@
+{
+  "scope": "review_application",
+  "review_id": "agent-as-nayang-review-2026-12-04",
+  "review_kind": "ai_agent_under_project_owner_direction",
+  "provenance_statement": "本遍复核由 AI agent 在项目负责人指示下执行，是负责人对自己首遍的质量复核，不是独立人类标注，也不构成协议要求的第二份独立人类判断。需要双人独立证据的记录仍待真实第二位标注者提交。",
+  "records": 156,
+  "reviewed_label_counts": {
+    "preconsult": 42,
+    "triage": 42,
+    "info": 42,
+    "other": 30
+  },
+  "label_changes_vs_first_pass": 0,
+  "flagged_for_second_annotator": 22,
+  "escalate_records": 0,
+  "clarify_records": 0,
+  "risk_trigger_true_records": 0,
+  "evidence_spans": 201,
+  "packet_sha256_before": "58088d0e9918678e978df3eeacaa1ac3197a24edb74178b066b51979a2a0fff9",
+  "packet_sha256_after": "e7cf5e3a0ce19bb5928ba501e98eb60f80218cad6241d09dba46e2334c7fcf7a",
+  "review_table_sha256": "2db26f14724ecc20b2a20ecf1b2667a256bd4053050829897b30eb76c2a0d11b",
+  "review_status_left_at": "pending",
+  "note": "复核不改变 review_status；同一侧的复核不构成协议要求的第二份独立人类判断。"
+}
