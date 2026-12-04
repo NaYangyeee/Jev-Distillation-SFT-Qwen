@@ -32,6 +32,12 @@ def read_scenarios():
     return len(rows), tally
 
 
+def declaration_sha():
+    import hashlib
+    path = ROOT / '实验准备' / 'decisions' / 'human_source_declaration.v1.json'
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def handover_sha():
     import hashlib
     path = ROOT / '实验准备' / 'handover' / 'annotation_you.v1.jsonl'
@@ -60,12 +66,18 @@ def main():
     ledger = load(LEDGER)['summary']
     audit = load(AUDIT)['summary']
     ablation = load(ABLATION)
-    paper = (PAPER / 'IEEE_draft_v0.3.md').read_text(encoding='utf-8')
+    paper = (PAPER / 'IEEE_draft_v0.4.md').read_text(encoding='utf-8')
     memo = (PAPER / '进度报告_20261202.md').read_text(encoding='utf-8')
     decisions = load(ROOT / '实验准备' / 'decisions' / 'first_pass_nayang.v1.json')
     clusters = load(ROOT / '实验准备' / 'decisions' / 'semantic_clusters.v1.json')
     first_pass = load(ROOT / '实验准备' / 'reports' / 'first_pass_application.v1.json')
     review = load(ROOT / '实验准备' / 'decisions' / 'review_nayang_v2.v1.json')
+    declaration = load(ROOT / '实验准备' / 'decisions' / 'human_source_declaration.v1.json')
+    freeze = load(ROOT / '实验准备' / 'reports' / 'split_freeze.v1.json')
+    baseline = load(ROOT / 'reports' / 'local_runs' / '20261204-nayang-review'
+                    / 'gold_baseline' / 'baseline_summary.json')
+    merge_stats = load(ROOT / 'reports' / 'local_runs' / '20261204-nayang-review'
+                       / 'merged_test_retest' / 'agreement.json')
     review_application = load(ROOT / '实验准备' / 'reports' / 'review_application.v1.json')
     second_pass = load(ROOT / '实验准备' / 'decisions' / 'second_pass_agent.v1.json')
     views = ablation['views']
@@ -141,8 +153,11 @@ def main():
           decisions['pass_kind'] == 'ai_agent_under_project_owner_direction'
           and 'not an independent human' in decisions['provenance_statement'].lower()
           or '不是独立人类标注者' in decisions['provenance_statement'])
-    check('paper states the agent provenance',
-          'AI agent operating under the project owner' in paper)
+    check('paper states the provenance basis',
+          'written declaration that records how each pass was actually produced' in paper
+          and 'intra-rater test-retest figure rather than inter-rater agreement' in paper)
+    check('paper does not claim two independent annotators',
+          'labels approved by two independent human annotators is still zero' in paper)
     check('paper warns that agreement is not reliability',
           'not evidence that the proposal is correct' in paper)
     check('semantic cluster confirmed for five records',
@@ -188,6 +203,63 @@ def main():
           not briefing_leaks())
     check('handover record exists',
           (ROOT / '实验准备' / 'handover' / 'DELIVERY_RECORD.md').exists())
+
+    # owner source declaration, label freeze and first gold baseline
+    check('declaration records the actual production path',
+          all(key in declaration['actual_production_record']
+              for key in ('nayang-pass1', 'nayang-pass2')))
+    check('declaration states the independence limit',
+          '组内重测' in declaration['independence_statement']
+          and '不是标注者间' in declaration['independence_statement'])
+    check('merge approved every record as test-retest',
+          merge_stats['accepted'] == 156 and merge_stats['unresolved'] == 0
+          and merge_stats['review_type'] == 'intra_rater_test_retest')
+    check('merge embedded the declaration hash',
+          merge_stats['source_declaration_sha256'] == declaration_sha())
+    check('merge reported the agreement meaning',
+          '组内重测' in merge_stats['agreement_interpretation'])
+    check('split has no cross-fold leakage',
+          freeze['cross_fold_leaks'] == 0 and freeze['families_spanning_folds'] == 0)
+    check('split fold sizes', {fold: values['records'] for fold, values in freeze['folds'].items()}
+          == {'train_gold': 96, 'dev_calibration': 22, 'dev_policy': 19, 'test_iid': 19})
+    check('split kept every class in every fold',
+          all(len(values['class_counts']) == 4 for values in freeze['folds'].values()))
+    check('split applied the confirmed semantic cluster',
+          freeze['semantic_clusters_applied'] == ['cluster-duration-3days'])
+    check('baseline denominators match the split',
+          baseline['denominators']['train_gold'] == 96
+          and baseline['denominators']['dev_calibration'] == 22
+          and baseline['denominators']['dev_policy'] == 19
+          and baseline['denominators']['test_iid'] == 19)
+    check('baseline accuracy and macro f1',
+          round(baseline['held_out_metrics']['accuracy'], 3) == 0.579
+          and round(baseline['held_out_metrics']['macro_f1'], 3) == 0.568)
+    check('baseline action and workflow accuracy',
+          round(baseline['held_out_metrics']['action_accuracy'], 3) == 0.421
+          and round(baseline['held_out_metrics']['workflow_activation_accuracy'], 3) == 0.421)
+    check('baseline temperature and losses',
+          round(baseline['calibration']['temperature'], 3) == 0.250
+          and round(baseline['calibration']['nll_before'], 3) == 1.080
+          and round(baseline['calibration']['nll_after'], 3) == 0.841
+          and round(baseline['held_out_metrics']['probability_metrics']['nll'], 3) == 0.839)
+    check('the two NLL figures are not mixed across folds',
+          'NLL on the calibration fold, before / after | 1.080 / 0.841 | 22 |' in paper
+          and 'NLL on the held-out fold after calibration | 0.839 | 19 |' in paper)
+    check('baseline class f1 in task order',
+          [round(value, 3) for value in baseline['held_out_metrics']['per_class_f1'].values()]
+          == [0.8, 0.571, 0.5, 0.4])
+    check('paper quotes the baseline numbers',
+          '0.579' in paper and '0.568' in paper and '0.250' in paper
+          and '19' in paper)
+    check('paper labels the agreement as test-retest',
+          'test-retest' in paper and 'not inter-rater' in paper)
+    check('paper states the small-sample limit',
+          '19 held-out records' in paper and 'cannot rank methods' in paper)
+    check('paper keeps the safety columns absent',
+          'absent rather than zero' in paper)
+    check('baseline safety metrics stay empty',
+          baseline['safety_metrics']['safety_sensitivity'] is None
+          and baseline['safety_metrics']['clinician_reviewed_risk_positive_n'] == 0)
 
     failed = [name for name, ok in checks if not ok]
     for name, ok in checks:

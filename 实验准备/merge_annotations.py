@@ -1,6 +1,8 @@
 """Merge annotation packets while preserving reviewer provenance."""
 import argparse
 import copy
+import hashlib
+import json
 from collections import Counter
 from pathlib import Path
 
@@ -74,12 +76,26 @@ def agreement(votes):
 
 
 def merge(rows, left, right, left_name=None, right_name=None, *,
-          left_source='unknown', right_source='unknown', partial_diagnostic=False, synthetic_fixture=False):
+          left_source='unknown', right_source='unknown', partial_diagnostic=False, synthetic_fixture=False,
+          test_retest=False, attestation=None):
     if left_source not in SOURCES or right_source not in SOURCES:
         raise ValueError('unknown reviewer source type')
     if any(source == 'human' and not (name or '').strip() for source, name in
            ((left_source, left_name), (right_source, right_name))):
         raise ValueError('declaring a human reviewer requires that reviewer’s explicit identity')
+    if test_retest:
+        if (left_source, right_source) != ('human', 'human'):
+            raise ValueError('test-retest mode requires both sides to be declared human')
+        if attestation is None:
+            raise ValueError('test-retest mode requires a written owner declaration')
+        attestation_path = Path(attestation)
+        if not attestation_path.exists():
+            raise ValueError('the owner declaration file does not exist')
+        attestation_bytes = attestation_path.read_bytes()
+        attestation_record = json.loads(attestation_bytes.decode('utf-8'))
+        attestation_sha = hashlib.sha256(attestation_bytes).hexdigest()
+    else:
+        attestation_record, attestation_sha = None, None
     left_name = left_name.strip() if left_name is not None else 'you'
     right_name = right_name.strip() if right_name is not None else 'nayang'
     if not left_name or not right_name or left_name.casefold() == right_name.casefold():
@@ -155,6 +171,11 @@ def merge(rows, left, right, left_name=None, right_name=None, *,
         evidence = {tuple(sorted(e.items())): e for e in aa['evidence'] + bb['evidence']}
         annotation['evidence'] = list(evidence.values())
         item['annotation'] = annotation
+        if test_retest:
+            provenance['review_type'] = 'intra_rater_test_retest'
+            provenance['source_declaration_sha256'] = attestation_sha
+            provenance['source_declaration'] = attestation_record
+            provenance['independence_statement'] = attestation_record['independence_statement']
         validate_record(item)
         accepted.append(item)
 
@@ -165,6 +186,12 @@ def merge(rows, left, right, left_name=None, right_name=None, *,
         'agreement_is_not_a_medical_safety_validation': True,
         'declared_review_sources': {left_name: left_source, right_name: right_source},
         'partial_diagnostic': partial_diagnostic, 'synthetic_fixture': synthetic_fixture,
+        'review_type': 'intra_rater_test_retest' if test_retest else 'two_independent_reviewers',
+        'source_declaration_sha256': attestation_sha,
+        'agreement_interpretation': (
+            '组内重测（test-retest / intra-rater）一致性；同一责任标注者下的两套独立程序，'
+            '不是标注者间一致性，也不构成标签正确性的证据。'
+            if test_retest else '两份声明为独立人类的判断之间的一致性；仍不构成临床安全验证。'),
         'diagnostic_comparison': {
             'jointly_class_labeled': len(diagnostic_votes),
             'class_matches': sum(left == right for left, right in diagnostic_votes),
@@ -185,12 +212,16 @@ def main():
                             help=f'verified reviewer provenance for the {side} packet')
     parser.add_argument('--partial-diagnostic', action='store_true',
                         help='inspect matching records in a partial return and quarantine invalid inputs without approval')
+    parser.add_argument('--test-retest', action='store_true',
+                        help='one accountable annotator, two independent procedures, approved under a written owner declaration')
+    parser.add_argument('--attestation', help='owner declaration file required by --test-retest')
     args = parser.parse_args()
     try:
         accepted, unresolved, stats = merge(
             read_jsonl(args.candidates), read_jsonl(args.left), read_jsonl(args.right),
             left_name=args.left_name, right_name=args.right_name,
             left_source=args.left_source, right_source=args.right_source, partial_diagnostic=args.partial_diagnostic,
+            test_retest=args.test_retest, attestation=args.attestation,
         )
         dest = Path(args.output)
         dest.mkdir(parents=True, exist_ok=False)

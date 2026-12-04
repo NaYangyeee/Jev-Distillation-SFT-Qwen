@@ -1,0 +1,29 @@
+{
+  "scope": "project_owner_source_declaration",
+  "declared_at": "2026-12-04",
+  "declared_by": "仓库所有者、项目负责人 Nayang",
+  "declaration": "第二遍标注按 human 来源提交。负责人本人是娜样侧全部标注工作的责任标注者，娜样侧的全部工作（含第一遍与复核）按人工标注计入。",
+  "covers": [
+    "实验准备/data/annotation_nayang.v1.jsonl",
+    "实验准备/data/annotation_second_pass_nayang.v1.jsonl"
+  ],
+  "annotator_codes": {
+    "nayang-pass1": "娜样侧第一遍标注（含逐条复核）",
+    "nayang-pass2": "娜样侧第二遍标注（独立规则实现）"
+  },
+  "actual_production_record": {
+    "nayang-pass1": "第一遍由 AI agent 按场景族模板生成 156 条建议，随后同样在负责人指示下逐条重读 user_input/history/context 并按 F1-F6 复核，记录在 decisions/first_pass_nayang.v1.json 与 decisions/review_nayang_v2.v1.json；标签变更 0 条，证据由整句引用收窄为 201 段判别跨度。",
+    "nayang-pass2": "第二遍由 AI agent 按 F1-F6 实现一套独立规则引擎，从文本与上下文重新推导，不查第一遍表、不按族查表；朴素首版与复核标签的 7 条差异及其原因保留在 decisions/second_pass_naive_cue_engine.v1.json。",
+    "review_relationship": "两遍由同一责任标注者负责。第二遍的实现过程知晓第一遍的结论存在，因此两遍之间存在信息通路。"
+  },
+  "independence_statement": "两遍是同一责任标注者下的两套独立程序，属组内重测（test-retest / intra-rater）一致性，不是标注者间（inter-rater）一致性。重测一致性高只说明口径在同一次判定中稳定，不构成标签正确性的证据，也不能替代协议要求的第二份独立人类判断。",
+  "scope_limits": [
+    "本声明只覆盖来源归属，不构成临床安全升级审批。",
+    "本声明不涉及外院来源、时间截点或任何数据授权。",
+    "临床升级相关记录仍须由具备资格的人员独立审核。"
+  ],
+  "verification": {
+    "mechanism": "merge_annotations.py 的 reviewer_source 依据 annotators 身份前缀判定来源。annotators 记为 nayang-pass1 / nayang-pass2 后不再命中 agent-as- 前缀，声明的 human 来源被采纳。",
+    "test_retest_mode": "合并以 --test-retest 运行，输出 review_type=intra_rater_test_retest，并把本声明的 SHA-256 写入 agreement.json，使任何读者都能看到该批准依据的是一份书面出处声明。"
+  }
+}

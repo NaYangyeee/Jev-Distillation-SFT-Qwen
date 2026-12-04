@@ -1,0 +1,72 @@
+{
+  "scope": "label_freeze_and_split",
+  "approved_records": 156,
+  "folds": {
+    "train_gold": {
+      "path": "data\\splits\\train_gold.jsonl",
+      "records": 96,
+      "sha256": "7a2e618642f22a4154746fdfc9965efcf06b0348842a9338b21cf2ec8cb3ab5b",
+      "class_counts": {
+        "info": 26,
+        "preconsult": 26,
+        "triage": 26,
+        "other": 18
+      }
+    },
+    "dev_calibration": {
+      "path": "data\\splits\\dev_calibration.jsonl",
+      "records": 22,
+      "sha256": "e30ee536ef08633877f2bc6d04a291d829b2606068cb66f77ac220ac40f29a2b",
+      "class_counts": {
+        "preconsult": 6,
+        "other": 4,
+        "triage": 6,
+        "info": 6
+      }
+    },
+    "dev_policy": {
+      "path": "data\\splits\\dev_policy.jsonl",
+      "records": 19,
+      "sha256": "30882fd4aa5ac3dac64435fd845d3ca97ce1d9d0e29ea5cc6a15950e84f508f9",
+      "class_counts": {
+        "preconsult": 5,
+        "info": 5,
+        "other": 4,
+        "triage": 5
+      }
+    },
+    "test_iid": {
+      "path": "data\\splits\\test_iid.jsonl",
+      "records": 19,
+      "sha256": "686ef64204af7981d1e410a8aae8bd198776e6ecbfdb251dcc2003c535d1e1af",
+      "class_counts": {
+        "triage": 5,
+        "preconsult": 5,
+        "info": 5,
+        "other": 4
+      }
+    }
+  },
+  "class_totals": {
+    "info": 42,
+    "preconsult": 42,
+    "triage": 42,
+    "other": 30
+  },
+  "scenario_families": 128,
+  "semantic_clusters_applied": [
+    "cluster-duration-3days"
+  ],
+  "cross_fold_leaks": 0,
+  "families_spanning_folds": 0,
+  "deviation_from_protocol": {
+    "protocol_scale": "train_gold 2,000 / dev_tune 300 / dev_calibration 150 / dev_policy 150",
+    "actual": "train_gold 96 / dev_calibration 22 / dev_policy 19 / test_iid 19",
+    "reason": "只有 156 条已批准标签，达不到协议规模。dev_tune 未单独切出，因为本轮不做提示词或超参搜索，只跑一条固定配置的 TF-IDF 基线。",
+    "consequence": "本轮任何指标都是小样本首次测量，不能与协议规模的结果比较，也不能作为模型优劣的结论。"
+  },
+  "label_set_provenance": {
+    "review_type": "intra_rater_test_retest",
+    "note": "两遍由同一责任标注者负责，属组内重测一致性；详见 decisions/human_source_declaration.v1.json。"
+  }
+}

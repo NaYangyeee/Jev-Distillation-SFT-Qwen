@@ -1,0 +1,18 @@
+{
+  "scope": "human_source_declaration_application",
+  "declared_at": "2026-12-04",
+  "declared_by": "仓库所有者、项目负责人 Nayang",
+  "declaration_sha256": "34a47bdbea092a5ac309ae9461fde5008d99dd1e99d4eb9f0fda69b80b7af592",
+  "annotator_codes": {
+    "nayang-pass1": "娜样侧第一遍标注（含逐条复核）",
+    "nayang-pass2": "娜样侧第二遍标注（独立规则实现）"
+  },
+  "pass1_packet": "data\\annotation_nayang.v1.jsonl",
+  "pass1_sha256": "bab515093a095df9cc1e5288f8d100442ff894b34c0117f57bcbfeb475a1433b",
+  "pass2_packet": "data\\annotation_second_pass_nayang.v1.jsonl",
+  "pass2_sha256": "72187478d76be6e2d9ef920f6c17ded52b6036136478d36c4b99f768b7e355c9",
+  "pass2_previous_file_removed": "data/annotation_second_pass_agent.v1.jsonl",
+  "independence_statement": "两遍是同一责任标注者下的两套独立程序，属组内重测（test-retest / intra-rater）一致性，不是标注者间（inter-rater）一致性。重测一致性高只说明口径在同一次判定中稳定，不构成标签正确性的证据，也不能替代协议要求的第二份独立人类判断。",
+  "records": 156,
+  "note": "本次只改 annotators 身份与 comment。主意图、副意图、动作、证据与 review_status 均未改动。"
+}

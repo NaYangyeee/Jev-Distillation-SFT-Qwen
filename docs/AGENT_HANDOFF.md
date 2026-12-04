@@ -140,3 +140,33 @@ Canonical candidates, the second-side packet and the formal results registry ret
 fingerprints. No teacher call, no training run, no deployment.
 
 Read [the 2026-12-04 progress report](paper/进度报告_20261204_首遍复核与交付.md) for the full record.
+
+## Owner source declaration, label freeze and first gold baseline on 2026-12-04
+
+The project owner ruled that the project lead is the accountable annotator for the Nayang-side work and that both passes
+are submitted as human source. The ruling is stored as a written declaration at
+`实验准备/decisions/human_source_declaration.v1.json`, which also records how each pass was actually produced and states
+the independence limit: two procedures under one accountable annotator, where the second knew the first, is an intra-rater
+test-retest figure and not inter-rater agreement.
+
+The merge gained a `--test-retest` mode for this case. It requires both sides declared human and a written declaration
+file, refuses to run without one, and embeds the declaration hash plus the independence statement into every approved
+record. With both sides declared agent the guard still holds: zero approvals and null agreement statistics.
+
+The 156 approved records were frozen and split by scenario family with the one confirmed semantic cluster kept
+indivisible. Every fold carries an exact per-class quota, no family spans a fold and the cross-fold leakage audit is
+empty. The folds are train_gold 96, dev_calibration 22, dev_policy 19 and test_iid 19, which is far below the protocol
+budget of 2,000 and 600; the deviation is recorded with its consequence.
+
+The first gold-label CPU baseline ran through the protocol chain: fit on the training fold, temperature on the calibration
+fold, routing threshold on the policy fold, score the held-out fold once. The held-out fold gives accuracy 0.579, macro
+F1 0.568, action and workflow accuracy 0.421 on 19 records, with a fitted temperature of 0.250 and NLL falling from 1.080
+to 0.839. These are small-sample first measurements on a 19-record fold. They locate the starting point and show which
+errors the lexical model makes; they cannot rank methods, support a claim about distillation, or say anything about
+clinical behaviour, an external hospital, a later time period, or safety. There are no clinician-reviewed safety labels,
+so the safety columns are absent rather than zero.
+
+Root tests passed (8), research tests passed (38), candidate validation was clean, and both synthetic regressions
+reproduced the same model fingerprints and calibrated metrics. No teacher call, no training run, no deployment.
+
+Read [the 2026-12-04 progress report](paper/进度报告_20261204_首遍复核与交付.md) for the full record.

@@ -362,13 +362,13 @@ def main():
     args = parser.parse_args()
 
     manifest = []
-    paper_path = PAPER / 'IEEE_draft_v0.3.md'
+    paper_path = PAPER / 'IEEE_draft_v0.4.md'
     blocks = parse_markdown(paper_path)
     title = next(block['text'] for block in blocks if block['type'] == 'title')
-    payload = save(paper_document(blocks, title), 'IEEE论文初稿_v0.3')
-    manifest.append({'source': paper_path.name, 'output': 'IEEE论文初稿_v0.3.docx',
+    payload = save(paper_document(blocks, title), 'IEEE论文初稿_v0.4')
+    manifest.append({'source': paper_path.name, 'output': 'IEEE论文初稿_v0.4.docx',
                      'bytes': len(payload), 'sha256': sha256(payload),
-                     'byte_copy': 'IEEE论文初稿_v0.3.docx.bin'})
+                     'byte_copy': 'IEEE论文初稿_v0.4.docx.bin'})
 
     for name in args.memo:
         path = PAPER / name
