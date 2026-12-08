@@ -1,0 +1,62 @@
+{
+  "candidate_sha256": "bdfe261d9863937a17d516417778745811eb64dd2de7eb2faf6fcbc424711994",
+  "dev_family_ratio": 0.02,
+  "frozen_eval_sha256": "30b057029a9a8395e1a042c402a3dde4100397579e5286b97d8248432d6f847d",
+  "generator_proposal_diagnostics": {
+    "agree": 251,
+    "compared": 1008
+  },
+  "held_out_classifications": 72,
+  "kind": "mvp_teacher_fixture",
+  "label_counts": {
+    "dev": {
+      "info": 2,
+      "other": 2,
+      "preconsult": 2,
+      "triage": 3
+    },
+    "train": {
+      "info": 253,
+      "other": 236,
+      "preconsult": 249,
+      "triage": 261
+    }
+  },
+  "ledger_rows": 2160,
+  "output_directory": "distillation_mvp/runs/sft_mock",
+  "outputs": {
+    "clarify.jsonl": {
+      "rows": 60,
+      "sha256": "4c1c539239a540717d3e29794900b3b28fb30e68dec8fc5fc26cdd0c9c8fce80"
+    },
+    "dev.jsonl": {
+      "rows": 9,
+      "sha256": "d51b8dd3a8aa6421db7814b12b9dba51e1a68db526fec16647801bee2c216ece"
+    },
+    "high_risk.jsonl": {
+      "rows": 60,
+      "sha256": "8611a5a2c67f009c366657f591d34c4020bbbfa9d23e1e5a196d4bc08da11cfa"
+    },
+    "quarantine.jsonl": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "train.jsonl": {
+      "rows": 999,
+      "sha256": "2de995a4afa12b6052122686ea68ba5ab2780b899e8238b4d9b50a29303d2914"
+    }
+  },
+  "policy_version": "jev-mvp-f1f6-v1",
+  "quarantine_reasons": {},
+  "seed": "jev-mvp-20261207",
+  "system_prompt_sha256": "639e500fa76ff8370f193f1df6fb9bd8390fba2257615a0ba760a7bc1a8620ba",
+  "teacher_ledger_sha256": "a150214ba231acd09cea22ed2a32d455505e3fabab8f0f8c4a3b16c934be1b96",
+  "teacher_source": "jev_mock",
+  "validation": {
+    "artifact_hashes_counts_rechecked": true,
+    "dataset_unit_tests_passed": 6,
+    "default_live_export_excluded_mock_rows": 1008,
+    "family_overlap": 0,
+    "genuine_teacher_pseudo_rows": 0
+  }
+}

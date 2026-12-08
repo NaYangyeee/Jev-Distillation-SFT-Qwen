@@ -2,7 +2,13 @@
 
 Handoff date: 2026-11-24. Repository owner: terrense. Nayang is the incoming project lead.
 
-## Current continuation point
+## Track A continuation point — 2026-12-07
+
+Track A is the immediate delivery path. Use the [MVP runbook](../distillation_mvp/README.md), frozen policy and evaluation files. Codex or Claude authors synthetic queries. JEV predictions become single-teacher pseudo-labels after checks. Use Qwen3-8B QLoRA for E1–E3 and the original short-prompt model for E0. Nayang authorizes the five-request JEV smoke test, scale-up budgets and GPU use separately.
+
+Track B owns independent human references, external sites, calibration, the research protocol, the manuscript and clinical review. Track A engineering and teacher-agreement evaluation proceed with their own inputs and gates. Earlier runs and approvals keep their original scopes.
+
+## Track B annotation continuation recorded in December 2026
 
 - The [local annotation platform guide](ANNOTATION_PLATFORM_ZH.md) covers the browser-based blind labeling workflow, SQLite recovery, packet intake, verification, and follow-up tasks. Launch `start_annotation.bat` from the repository root and load the current 156-record blind packet.
 - [2026-12-03 annotation intake progress](paper/进度报告_20261203_标注接收.md) records the CLI hardening and current packet check. No eligible second-side return or receipt was found in this checkout. M.1 still needs actual return evidence. The intake diagnostic can use an eligible subset without waiting for the 22 new scenes.
@@ -35,7 +41,9 @@ The current work is data/experiment preparation. The owner previously reserved a
 | archive/prior_deliveries/ | Historical ZIP deliveries, not the current working instructions |
 | audit/ | Upload scope, hashes and restored binary provenance |
 
-## Three policy versions — do not silently mix them
+## Policy versions and their scope
+
+- `jev-mvp-f1f6-v1`: frozen Track A hard-label policy, with separate clarification and risk challenges. [Policy file](../distillation_mvp/policy.json)
 
 - `hospital-intent-v0.1-draft`: frozen pilot. It incorrectly treated isolated fragments asother; retain only as history.
 - `hospital-intent-v0.2-draft`: root pipeline; isolated fragments are kept in a clarification pool instead ofother.

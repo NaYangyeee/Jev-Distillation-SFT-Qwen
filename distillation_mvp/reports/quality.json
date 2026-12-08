@@ -1,0 +1,183 @@
+{
+  "policy_version": "jev-mvp-f1f6-v1",
+  "policy_sha256": "039b500c513aa18ca35f17c85967c1f207fa4359ffa35f8e24e6a3f62c3950a2",
+  "raw_candidate_count": 1200,
+  "valid_candidate_count": 1200,
+  "classification_count": 1080,
+  "valid_family_count": 400,
+  "by_proposal": {
+    "triage": 270,
+    "preconsult": 270,
+    "info": 270,
+    "other": 270
+  },
+  "by_disposition": {
+    "clarify": 60,
+    "classify": 1080,
+    "high_risk": 60
+  },
+  "by_batch": {
+    "t01": {
+      "raw": 90,
+      "valid": 90
+    },
+    "t02": {
+      "raw": 90,
+      "valid": 90
+    },
+    "t03": {
+      "raw": 90,
+      "valid": 90
+    },
+    "p01": {
+      "raw": 90,
+      "valid": 90
+    },
+    "p02": {
+      "raw": 90,
+      "valid": 90
+    },
+    "p03": {
+      "raw": 90,
+      "valid": 90
+    },
+    "i01": {
+      "raw": 90,
+      "valid": 90
+    },
+    "i02": {
+      "raw": 90,
+      "valid": 90
+    },
+    "i03": {
+      "raw": 90,
+      "valid": 90
+    },
+    "o01": {
+      "raw": 90,
+      "valid": 90
+    },
+    "o02": {
+      "raw": 90,
+      "valid": 90
+    },
+    "o03": {
+      "raw": 90,
+      "valid": 90
+    },
+    "c01": {
+      "raw": 60,
+      "valid": 60
+    },
+    "s01": {
+      "raw": 60,
+      "valid": 60
+    }
+  },
+  "classification_coverage": {
+    "negation": 135,
+    "hard_negative": 275,
+    "asr": 53,
+    "multi_intent": 67,
+    "context_switch": 47,
+    "multi_turn": 234,
+    "ellipsis": 58,
+    "colloquial": 172
+  },
+  "classification_coverage_by_proposal": {
+    "triage": {
+      "colloquial": 18,
+      "asr": 10,
+      "hard_negative": 12,
+      "multi_intent": 9,
+      "negation": 15,
+      "context_switch": 9,
+      "multi_turn": 15,
+      "ellipsis": 6
+    },
+    "preconsult": {
+      "ellipsis": 18,
+      "multi_turn": 168,
+      "negation": 27,
+      "asr": 13,
+      "context_switch": 9,
+      "hard_negative": 15,
+      "multi_intent": 9
+    },
+    "info": {
+      "negation": 51,
+      "hard_negative": 65,
+      "asr": 12,
+      "multi_intent": 37,
+      "context_switch": 5,
+      "multi_turn": 24,
+      "ellipsis": 28,
+      "colloquial": 88
+    },
+    "other": {
+      "colloquial": 66,
+      "negation": 42,
+      "hard_negative": 183,
+      "asr": 18,
+      "ellipsis": 6,
+      "multi_turn": 27,
+      "context_switch": 24,
+      "multi_intent": 12
+    }
+  },
+  "quarantine_count": 0,
+  "repairs": [
+    {
+      "batch": "p03",
+      "line": 88,
+      "id": "mvp-p03-30-1",
+      "changes": [
+        "normalized_tags"
+      ]
+    },
+    {
+      "batch": "p03",
+      "line": 89,
+      "id": "mvp-p03-30-2",
+      "changes": [
+        "normalized_tags"
+      ]
+    },
+    {
+      "batch": "p03",
+      "line": 90,
+      "id": "mvp-p03-30-3",
+      "changes": [
+        "normalized_tags"
+      ]
+    },
+    {
+      "batch": "t01",
+      "line": 47,
+      "id": "mvp-t01-16-2",
+      "changes": [
+        "trimmed_user_input"
+      ]
+    }
+  ],
+  "coverage_gaps": [],
+  "source_sha256": {
+    "c01.jsonl": "08396a3e60beaf56e9d5bc606ddb982bf981a8e392d8b3930fbe4ca5e5bd6583",
+    "i01.jsonl": "4c4d498d4aaddf7c5da5db9d01599ed10090f5964acc615de38cf57159502626",
+    "i02.jsonl": "febd1c3ffd52000ffd40f1e197d766e41826a51888baa5d15c76a76c2346f42e",
+    "i03.jsonl": "338d3f10d1810c3e5768e4f4c80068f61e49064382e73fceed63fa81e65c5956",
+    "o01.jsonl": "19592f0c87d715adae0958d7ccffd68e22cf0565ebace4e352e74b272d932040",
+    "o02.jsonl": "f4b3c659fde52440627f7068a94cf3db303961ed89129ac49cfa415a6a089226",
+    "o03.jsonl": "51040936770817cff670e2caef02fadebe25b30244b368b7a51a1f6a832be0bf",
+    "p01.jsonl": "cf5370e58ec48726a152bb028906b8b95e8e4c215fcf50cbd437c677e56e5a26",
+    "p02.jsonl": "cfe4db0d034aa7df39ef2929166bdd6c488720de59a568552e4778db14b4f019",
+    "p03.jsonl": "c2c0a416e222add707aed2f64e291333a79ee4a39526d81000b7a4e0cd1f2944",
+    "s01.jsonl": "6ae6411583c7413b7ab74965b46859aee7ef39d112980da7f08c3d8140f68b20",
+    "t01.jsonl": "a44afad736da64b07632328f2fb13a7d345f548d25614fd80e8d6e9db3775321",
+    "t02.jsonl": "276654ebfd1b6d58795e8fd49e310b95be99c3ba90d2ca153cfcbdfdf0b00cba",
+    "t03.jsonl": "15b4750f555131d9ed2df90448705e43bd72468298fac4b175c0db8ea4fc9512"
+  },
+  "validated_sha256": "bdfe261d9863937a17d516417778745811eb64dd2de7eb2faf6fcbc424711994",
+  "coverage_basis": "Author-assigned scenario and feature metadata, checked against the matrix. No clinical review or teacher prediction.",
+  "duplicates": "Exact normalized utterance, ordered history and context; repeated short turns with distinct history remain eligible."
+}

@@ -92,7 +92,8 @@ def validate(rows):
             raise ValueError(f"invalid text encoding or empty input: {row['id']}")
 
 
-def request_json(url, payload, key="", timeout=60, transport="urllib"):
+def request_json(url, payload, key="", timeout=60, transport="urllib", *, capture_response=False):
+    """Return decoded JSON, or (HTTP status, body text) when capture is requested."""
     if transport == "powershell":
         # Canonical public API via the same system HTTP client used in the smoke probe.
         # Secret is passed over stdin, never in the child command line or an on-disk file.
@@ -106,20 +107,34 @@ $x=[Console]::In.ReadToEnd() | ConvertFrom-Json -AsHashtable
 $h=@{}
 if ($x.key) {$h.Authorization='Bearer '+$x.key}
 $b=ConvertTo-Json -InputObject $x.payload -Depth 40 -Compress
+$options=@{}
+if ($x.capture_response) {$options.SkipHttpErrorCheck=$true}
 try {
- $r=Invoke-WebRequest -Method Post -Uri $x.url -Headers $h -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($b)) -MaximumRedirection 0 -TimeoutSec $x.timeout
+ $r=Invoke-WebRequest -Method Post -Uri $x.url -Headers $h -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($b)) -MaximumRedirection 0 -TimeoutSec $x.timeout @options
+ if ($x.capture_response) {[Console]::Out.WriteLine([int]$r.StatusCode)}
  [Console]::Out.Write($r.Content)
 } catch {
  $status=[int]$_.Exception.Response.StatusCode
+ if ($x.capture_response -and $status) {
+  [Console]::Out.WriteLine($status)
+  [Console]::Out.Write($_.ErrorDetails.Message)
+  exit 0
+ }
  [Console]::Error.Write('HTTP_'+$status)
  exit 1
 } finally {$h.Clear();$x.key=$null}
 '''
         r = subprocess.run([executable, "-NoProfile", "-NonInteractive", "-Command", script],
-                           input=json.dumps({"url": url, "payload": payload, "key": key, "timeout": timeout}, ensure_ascii=False),
+                           input=json.dumps({"url": url, "payload": payload, "key": key, "timeout": timeout,
+                                             "capture_response": capture_response}, ensure_ascii=False),
                            capture_output=True, text=True, encoding="utf-8", timeout=timeout+15)
         if r.returncode:
             raise RuntimeError(r.stderr.strip() if re.fullmatch(r"HTTP_\d+", r.stderr.strip()) else "transport_failed")
+        if capture_response:
+            status, separator, body = r.stdout.lstrip("\ufeff").partition("\n")
+            if not separator or not re.fullmatch(r"[1-5]\d\d", status):
+                raise RuntimeError("transport_failed")
+            return int(status), body
         return json.loads(r.stdout.lstrip("\ufeff"))
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, *args, **kwargs):
@@ -130,8 +145,13 @@ try {
     req = urllib.request.Request(url, data=json.dumps(payload, ensure_ascii=False).encode(), headers=headers)
     try:
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=timeout) as response:
+            if capture_response:
+                return response.status, response.read().decode("utf-8-sig", errors="replace")
             return json.load(response)
     except urllib.error.HTTPError as exc:
+        if capture_response:
+            with exc:
+                return exc.code, exc.read().decode("utf-8-sig", errors="replace")
         # Keep transport errors distinct from classification; do not retry billing/auth failures.
         raise RuntimeError(f"HTTP_{exc.code}") from None
 

@@ -1,0 +1,41 @@
+{
+  "live_valid_predictions": 1080,
+  "new_attempts": 1075,
+  "retries": 0,
+  "provider_credits_new": "1075",
+  "provider_credits_total": "1080",
+  "split_rows": {
+    "train": 999,
+    "dev": 9,
+    "clarify": 60,
+    "high_risk": 60,
+    "quarantine": 0
+  },
+  "train_label_counts": {
+    "info": 255,
+    "other": 248,
+    "preconsult": 246,
+    "triage": 250
+  },
+  "dev_label_counts": {
+    "other": 3,
+    "preconsult": 6
+  },
+  "frozen_eval_teacher_references": 72,
+  "train_dev_eval_family_overlap": 0,
+  "verified_manifest_sha256": "86a5b05802c36533f014bdd2057594784ae04eb7826eac0798d81ea8c1619285",
+  "local_training_modules_available": {
+    "torch": false,
+    "transformers": false,
+    "peft": false,
+    "datasets": false,
+    "bitsandbytes": false
+  },
+  "qwen3_8b_snapshot_in_default_hf_cache": false,
+  "published_evaluation_reference": {
+    "file": "teacher_eval_reference.jsonl",
+    "rows": 72,
+    "sha256": "f8b7f10208e01c6d2f61e5b5b64ba4b5ade17e0fac52dce4d5425a3645fa117b",
+    "raw_response_scope": "only verified intent choice from the captured response"
+  }
+}

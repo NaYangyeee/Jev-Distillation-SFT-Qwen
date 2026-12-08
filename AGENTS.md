@@ -1,5 +1,13 @@
 # JEV 项目长期协作规范：Claude / Codex
 
+## 当前优先级（2026-12-07）
+
+- **Track A — Offline Distillation MVP（最高优先级）**。在 `distillation_mvp/` 内完成 Codex/Claude 直接创作查询、JEV 单教师硬标签、自动筛选、SFT、Qwen3-8B QLoRA 和冻结集评测。先执行所有依赖已满足的工程工作。
+- **Track B — 正式研究**。负责人工金标、独立准确率、概率校准、正式论文及临床安全验证。既有研究资产按原来源、版本及日期保留。Track B 的标注、院点、协议和校准拥有独立依赖。
+- Track A 使用 `jev-mvp-f1f6-v1`。生成提案用于覆盖检查，真实 JEV 的合法 `prediction` 绑定输入指纹后才产生 `teacher_pseudo`。澄清与高风险挑战单独保留。Mock 和历史响应只做离线验证。
+- 真实请求和 GPU 运行分别由 Nayang 授权预算。Track A 采集显式传 `--budget`，分别记录 5 条 Smoke 与扩量的调用；旧版采集沿用自己的参数。
+- 跨 Agent 恢复时从 [MVP 运行入口](distillation_mvp/README.md) 和 [技术交接](docs/AGENT_HANDOFF.md) 开始。
+
 ## 1. 项目目标（Why）
 
 本项目旨在为中文医院智能体构建可靠的入口意图分类器，通过数据准备、教师模型标注、意图识别能力蒸馏及实验评测，形成可验证、可复现的研究与工程成果。

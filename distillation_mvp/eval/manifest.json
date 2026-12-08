@@ -1,0 +1,27 @@
+{
+  "candidate_rejections": {},
+  "candidate_sha256": "bdfe261d9863937a17d516417778745811eb64dd2de7eb2faf6fcbc424711994",
+  "families": 64,
+  "holdout_per_label_target": 18,
+  "kind": "frozen_synthetic_evaluation",
+  "outputs": {
+    "eval.jsonl": {
+      "rows": 192,
+      "sha256": "30b057029a9a8395e1a042c402a3dde4100397579e5286b97d8248432d6f847d"
+    }
+  },
+  "policy_version": "jev-mvp-f1f6-v1",
+  "scope_counts": {
+    "clarify": 60,
+    "high_risk": 60,
+    "teacher_agreement": 72
+  },
+  "seed": "jev-mvp-20261207",
+  "selection_proposal_counts": {
+    "info": 18,
+    "other": 18,
+    "preconsult": 18,
+    "triage": 18
+  },
+  "system_prompt_sha256": "639e500fa76ff8370f193f1df6fb9bd8390fba2257615a0ba760a7bc1a8620ba"
+}

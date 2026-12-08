@@ -1,0 +1,30 @@
+{
+  "source": "jev_mock",
+  "policy_version": "jev-mvp-f1f6-v1",
+  "candidate_count": 1200,
+  "excluded_by_disposition": {
+    "clarify": 60,
+    "high_risk": 60
+  },
+  "unique_classify_inputs": 1080,
+  "selected_unique_inputs": 1080,
+  "selected_candidate_statuses": {
+    "ok": 1080
+  },
+  "max_attempts_this_run": 1080,
+  "attempts_this_run": 1080,
+  "live_attempts_this_run": 0,
+  "attempts_in_ledger": 1080,
+  "attempt_results_this_run": {
+    "ok": 1080
+  },
+  "stopped_for": null,
+  "usage_tokens_in_ledger": {},
+  "responses_with_provider_credits_field": 0,
+  "responses_with_provider_charged_amount": 0,
+  "provider_credits_charged_in_ledger": null,
+  "last_reported_provider_credits_remaining": null,
+  "configured_cost_currency": null,
+  "estimated_max_cost_this_run": null,
+  "estimated_cost_for_attempts_this_run": null
+}

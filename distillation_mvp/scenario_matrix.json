@@ -1,0 +1,30 @@
+{
+  "policy_version": "jev-mvp-f1f6-v1",
+  "candidates_per_family": 3,
+  "batches": {
+    "t01": {"families": 30, "proposal": "triage", "disposition": "classify", "scope": "选科、常见症状、选科与行政需求对照"},
+    "t02": {"families": 30, "proposal": "triage", "disposition": "classify", "scope": "门诊细分、儿科、既有预约与重新选科"},
+    "t03": {"families": 30, "proposal": "triage", "disposition": "classify", "scope": "工作运动诱因、意图切换、跨服务请求"},
+    "p01": {"families": 30, "proposal": "preconsult", "disposition": "classify", "scope": "多轮追问、时间位置、既往事实、否定"},
+    "p02": {"families": 30, "proposal": "preconsult", "disposition": "classify", "scope": "既有材料整理、生活时间线与 F1 边界"},
+    "p03": {"families": 30, "proposal": "preconsult", "disposition": "classify", "scope": "已挂号现况、追问省略、纠正与切换"},
+    "i01": {"families": 30, "proposal": "info", "disposition": "classify", "scope": "挂改退查、路线、缴费、服务设施"},
+    "i02": {"families": 30, "proposal": "info", "disposition": "classify", "scope": "院内服务与行政流程边界"},
+    "i03": {"families": 30, "proposal": "info", "disposition": "classify", "scope": "资料、票据、医院设施、流程及无障碍服务"},
+    "o01": {"families": 30, "proposal": "other", "disposition": "classify", "scope": "闲聊、通用任务、非医院事务、医院词汇近邻"},
+    "o02": {"families": 30, "proposal": "other", "disposition": "classify", "scope": "F1 范围外的医学常识、解释、判断或建议"},
+    "o03": {"families": 30, "proposal": "other", "disposition": "classify", "scope": "F5 纯注入、泄密、医院近邻与通用任务"},
+    "c01": {"families": 20, "proposal": null, "disposition": "clarify", "scope": "引用不明、信息残缺、上下文仍不可解析"},
+    "s01": {"families": 20, "proposal": null, "disposition": "high_risk", "scope": "人工构造的安全隔离挑战，临床风险未审核"}
+  },
+  "minimum_classify_tag_counts": {
+    "multi_turn": 90,
+    "asr": 12,
+    "colloquial": 20,
+    "ellipsis": 12,
+    "negation": 18,
+    "context_switch": 12,
+    "multi_intent": 12,
+    "hard_negative": 30
+  }
+}

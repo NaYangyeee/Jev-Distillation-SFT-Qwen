@@ -1,0 +1,15 @@
+{
+  "source": "jev_historical",
+  "files": {
+    "reports/jev_seed.jsonl": {
+      "rows": 120,
+      "legacy_error_or_invalid": 1,
+      "matching_predictions": 119
+    },
+    "reports/jev_context_v0.2.jsonl": {
+      "rows": 36,
+      "matching_predictions": 36
+    }
+  },
+  "live_attempts": 0
+}
