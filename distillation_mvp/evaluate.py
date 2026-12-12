@@ -3,14 +3,18 @@
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
 from importlib.metadata import version
 from pathlib import Path
+from statistics import mean, quantiles
+from time import perf_counter
 
-from train_qlora import END_OF_MESSAGE, load_4bit_qwen, render_generation_prompt
+from train_qlora import END_OF_MESSAGE, render_generation_prompt
 
 from .contract import LABELS, POLICY_VERSION, SYSTEM_PROMPT, input_fingerprint, load_jsonl, render_user
 from .dataset import EVAL_SCOPE, SPECIAL_SCOPES, valid_teacher_prediction
+from .model_loading import check_text_qwen, load_qwen, model_revision
 
 
 EXPERIMENTS = ("E0", "E1", "E2", "E3")
@@ -59,16 +63,31 @@ def read_frozen(path, manifest_path):
     return rows, digest
 
 
-def generate_rows(rows, model_path, revision, adapter):
+def generate_rows(rows, model_path, revision, adapter, *, quantization="nf4", dtype="bf16"):
     import torch
     from transformers import AutoConfig, AutoTokenizer, GenerationConfig
 
     options = {"local_files_only": True, "revision": revision}
     config = AutoConfig.from_pretrained(model_path, **options)
-    if config.model_type != "qwen3":
-        raise ValueError("evaluation requires a text Qwen3 model")
+    check_text_qwen(config)
+    resolved_revision = model_revision(model_path, revision, config)
+    if quantization == "none" and not re.fullmatch(r"[0-9a-f]{40}", resolved_revision or ""):
+        raise ValueError("nonquantized evaluation requires a fixed model commit hash or a Hugging Face snapshot path")
+    if resolved_revision:
+        options["revision"] = resolved_revision
     tokenizer = AutoTokenizer.from_pretrained(model_path, **options)
-    model = load_4bit_qwen(model_path, **options)
+    config_sha256 = hashlib.sha256(config.to_json_string(use_diff=False).encode()).hexdigest()
+    template_sha256 = hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()
+    tokenizer_sha256 = hashlib.sha256(tokenizer.backend_tokenizer.to_str().encode()).hexdigest()
+    if adapter is not None and (adapter / "run_manifest.json").is_file():
+        receipt = json.loads((adapter / "run_manifest.json").read_text(encoding="utf-8"))
+        expected = {"model_commit": resolved_revision, "quantization": quantization, "mixed_precision": dtype,
+                    "chat_template_sha256": template_sha256, "tokenizer_sha256": tokenizer_sha256}
+        for key, value in expected.items():
+            if receipt.get(key) is not None and receipt[key] != value:
+                raise ValueError(f"adapter training manifest has different {key}")
+    model = load_qwen(model_path, quantization=quantization, dtype=dtype, **options)
+    base_dtypes = sorted({str(parameter.dtype) for parameter in model.parameters()})
     if adapter is not None:
         from peft import PeftModel
 
@@ -87,20 +106,26 @@ def generate_rows(rows, model_path, revision, adapter):
     predictions = []
     with torch.inference_mode():
         for row in rows:
+            start = perf_counter()
             prompt = render_generation_prompt(row["messages"], tokenizer)
             inputs = tokenizer(prompt, add_special_tokens=False, return_tensors="pt").to(model.device)
             generated = model.generate(**inputs, generation_config=generation)[0]
             generated = generated[inputs.input_ids.shape[-1]:].tolist()
             if generated and generated[-1] in stop_ids:
                 generated.pop()
+            raw_output = tokenizer.decode(generated, skip_special_tokens=False, clean_up_tokenization_spaces=False)
             predictions.append({
                 "id": row["id"], "input_fingerprint": row["input_fingerprint"],
-                "raw_output": tokenizer.decode(generated, skip_special_tokens=False, clean_up_tokenization_spaces=False),
+                "raw_output": raw_output, "latency_s": perf_counter() - start,
             })
-    metadata = {"model_commit": getattr(config, "_commit_hash", None), "gpu": torch.cuda.get_device_name(),
-                "max_new_tokens": MAX_NEW_TOKENS, "quantization": "nf4", "decoding": "greedy",
+    packages = ("transformers", "tokenizers", "bitsandbytes") if quantization == "nf4" else ("transformers", "tokenizers")
+    metadata = {"model_commit": resolved_revision, "gpu": torch.cuda.get_device_name(), "backend": "transformers",
+                "model_config_sha256": config_sha256, "chat_template_sha256": template_sha256,
+                "tokenizer_sha256": tokenizer_sha256,
+                "thinking_enabled": False, "max_new_tokens": MAX_NEW_TOKENS,
+                "quantization": quantization, "dtype": dtype, "base_dtypes": base_dtypes, "decoding": "greedy",
                 "versions": {"torch": torch.__version__, **{
-                    dependency: version(dependency) for dependency in ("transformers", "bitsandbytes", "tokenizers")
+                    dependency: version(dependency) for dependency in packages
                 }}}
     if adapter is not None:
         metadata["versions"]["peft"] = version("peft")
@@ -154,22 +179,44 @@ def independent_references(rows, gold):
 def classification_metrics(predictions, references, rate_name):
     pairs = [(truth, predictions[sample_id]) for sample_id, truth in references.items()]
     per_label = {}
+    matrix = {truth: {label: 0 for label in (*LABELS, "invalid")} for truth in LABELS}
+    for truth, pred in pairs:
+        matrix[truth][pred if pred is not None else "invalid"] += 1
     for label in LABELS:
-        support = sum(truth == label for truth, _ in pairs)
-        predicted = sum(pred == label for _, pred in pairs)
-        true_positive = sum(truth == pred == label for truth, pred in pairs)
-        f1 = None
-        if pairs:
-            f1 = 2 * true_positive / (support + predicted) if support + predicted else 0.0
-        per_label[label] = {"support": support, "predicted": predicted, "f1": f1}
+        support = sum(matrix[label].values())
+        predicted = sum(values[label] for values in matrix.values())
+        true_positive = matrix[label][label]
+        per_label[label] = {
+            "support": support, "predicted": predicted,
+            "precision": (true_positive / predicted if predicted else 0.0) if pairs else None,
+            "recall": (true_positive / support if support else 0.0) if pairs else None,
+            "f1": (2 * true_positive / (support + predicted) if support + predicted else 0.0) if pairs else None,
+        }
     matched = len(pairs)
+    correct = sum(matrix[label][label] for label in LABELS)
+    invalid = sum(values["invalid"] for values in matrix.values())
     return {
         "eligible": len(predictions), "matched": matched, "missing": len(predictions) - matched,
-        "invalid_model_outputs_on_matched": sum(pred is None for _, pred in pairs),
-        rate_name: sum(truth == pred for truth, pred in pairs) / matched if matched else None,
+        "invalid_model_outputs_on_matched": invalid,
+        rate_name: correct / matched if matched else None,
         "macro_f1": sum(item["f1"] for item in per_label.values()) / len(LABELS) if matched else None,
+        "micro_f1": 2 * correct / (2 * matched - invalid) if matched else None,
+        "confusion_matrix": matrix,
         "per_label": per_label,
     }
+
+
+def output_metrics(traces):
+    total = len(traces)
+    invalid = sum(row["parsed_label"] is None for row in traces)
+    latencies = [row["latency_s"] for row in traces if "latency_s" in row]
+    latency = None
+    if latencies:
+        percentiles = quantiles(latencies, n=100, method="inclusive") if len(latencies) > 1 else latencies * 99
+        latency = {"samples": len(latencies), "mean_s": mean(latencies),
+                   "p50_s": percentiles[49], "p95_s": percentiles[94]}
+    return {"count": total, "format_success_rate": (total - invalid) / total if total else None,
+            "invalid_output_rate": invalid / total if total else None, "latency": latency}
 
 
 def evaluate(rows, predictions, ledger=(), gold=()):
@@ -179,6 +226,7 @@ def evaluate(rows, predictions, ledger=(), gold=()):
     report = {
         "teacher_agreement": classification_metrics(by_id, live_references(ordinary, ledger), "agreement"),
         "independent_accuracy": classification_metrics(by_id, independent_references(ordinary, gold), "accuracy"),
+        "model_outputs": output_metrics([row for row in traces if row["evaluation_scope"] == EVAL_SCOPE]),
         "diagnostic_slices": {},
     }
     diagnostics = {}
@@ -186,7 +234,7 @@ def evaluate(rows, predictions, ledger=(), gold=()):
         slice_rows = [row for row in traces if row["evaluation_scope"] == scope]
         diagnostics[scope] = slice_rows
         report["diagnostic_slices"][scope] = {
-            "count": len(slice_rows),
+            **output_metrics(slice_rows),
             "model_output_counts": dict(Counter(row["parsed_label"] or "outside_four_labels" for row in slice_rows)),
         }
     return report, traces, diagnostics
@@ -217,6 +265,8 @@ def main():
     parser.add_argument("--predictions", type=Path, help="Score existing JSONL without loading model weights.")
     parser.add_argument("--model", default="Qwen/Qwen3-8B")
     parser.add_argument("--revision")
+    parser.add_argument("--quantization", choices=("none", "nf4"), default="nf4")
+    parser.add_argument("--dtype", choices=("bf16", "fp16"), default="bf16")
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
@@ -236,7 +286,9 @@ def main():
         predictions = load_jsonl(args.predictions)
         metadata = {"prediction_source": "offline_predictions_file", "predictions_sha256": sha256(args.predictions)}
     else:
-        predictions, metadata = generate_rows(rows, args.model, args.revision, args.adapter)
+        predictions, metadata = generate_rows(
+            rows, args.model, args.revision, args.adapter, quantization=args.quantization, dtype=args.dtype,
+        )
         metadata.update({"prediction_source": "model_generation", "model": args.model,
                          "revision": args.revision, "adapter": str(args.adapter) if args.adapter else None})
         if weights is not None:
