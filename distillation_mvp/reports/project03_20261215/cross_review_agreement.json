@@ -1,0 +1,35 @@
+{
+  "reviewed_rows": 100,
+  "same_intent": 100,
+  "different_intent": 0,
+  "agreement_rate": 1.0,
+  "excluding_rows_whose_proposal_was_seen_in_advance": {
+    "rows": 95,
+    "same_intent": 95,
+    "agreement_rate": 1.0
+  },
+  "flagged_by_reviewer": 0,
+  "arbitration_queue_rows": 0,
+  "policy_gaps": 4,
+  "policy_gap_rows": 9,
+  "human_decisions_required": 4,
+  "cross_review_label_counts": {
+    "info": 25,
+    "preconsult": 25,
+    "other": 25,
+    "triage": 25
+  },
+  "generator_proposal_counts": {
+    "info": 25,
+    "preconsult": 25,
+    "other": 25,
+    "triage": 25
+  },
+  "confusion": {
+    "info->info": 25,
+    "other->other": 25,
+    "preconsult->preconsult": 25,
+    "triage->triage": 25
+  },
+  "caveat": "Agreement between two readings of the same utterance. The class stratum of every GPT family was inferable from the committed GPT tranche report before the review started, so this rate is not independent teacher evidence and must not be read as business accuracy."
+}

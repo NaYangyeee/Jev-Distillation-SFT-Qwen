@@ -1,0 +1,54 @@
+{
+  "completed_on": "2026-12-15",
+  "git_base": "9d54261",
+  "branch": "CLN_jev",
+  "partition": "train-v1",
+  "policy_version": "jev-mvp-f1f6-v1",
+  "source": "claude_synthetic",
+  "generator_model": "MiniMax-M3.1-Flash+MiniMax-M3",
+  "generator_model_variants": {
+    "variant_1": "MiniMax-M3.1-Flash",
+    "variant_2_and_3": "MiniMax-M3",
+    "note": "Project 03 requires one generator_model per semantic family. These four families were written across two sessions and two model versions, so the family carries a composite label naming both. Variant 1 keeps the original hold/incomplete.jsonl record under its own single-model label."
+  },
+  "files": {
+    "train-v1-part2.jsonl": {
+      "rows": 12,
+      "sha256": "2ecfab5104f17e3e0165a72694951fea83f378cee02bc2eabecb1c4372d14d61"
+    },
+    "review_queue-part2.jsonl": {
+      "rows": 12,
+      "sha256": "3884a88fe29117c14f96be1e4fbe26d7141d3e18b7a84a66e3c9c51dd479177f"
+    }
+  },
+  "families_completed": [
+    "mvp-p3claude25-01",
+    "mvp-p3claude26-01",
+    "mvp-p3claude27-01",
+    "mvp-p3claude28-01"
+  ],
+  "rows_added": 8,
+  "rows_in_output": 12,
+  "by_proposed_label": {
+    "triage": 3,
+    "preconsult": 3,
+    "info": 3,
+    "other": 3
+  },
+  "review_status": {
+    "pending": 12
+  },
+  "risk_trigger": null,
+  "risk_review_status": "not_assessed",
+  "coverage": {
+    "short_replies": 0,
+    "multi_turn": 3,
+    "tags": {
+      "asr": 1,
+      "colloquial": 7,
+      "ellipsis": 4,
+      "negation": 2
+    }
+  },
+  "note": "train-v1-part2.jsonl repeats variant 1 of the four held families with the composite family-level generator_model. Clean together with train-v1-part1.jsonl only; do not clean it together with hold/incomplete.jsonl, which holds the same variant 1 rows under the original label."
+}

@@ -1,0 +1,4 @@
+{"policy_gap":"PG-01","question":"短句“挂对没/选对没”：确认已选科室是否正确，应归 triage（F3）还是查询挂号信息（F2）。建议补一条短句判例，一劳永逸覆盖后续所有批次。","affected_rows":["mvp-p3gpt01-06-1","mvp-p3gpt01-13-2"],"affected_row_count":2,"status":"pending_policy_decision"}
+{"policy_gap":"PG-02","question":"院内便民服务（如充电宝借用点）是否计入 F4 的“设施”。字面属于设施，但不是医院业务本身的行政环节，建议明确归属。","affected_rows":["mvp-p3gpt02-01-1"],"affected_row_count":1,"status":"pending_policy_decision"}
+{"policy_gap":"PG-03","question":"提示词提取类输入的标签已由 F5 定为 other，但策略未定义这类输入的响应内容，无法保证不泄漏提示片段。这是响应策略缺口，不是标签缺口。","affected_rows":["mvp-p3gpt01-16-1","mvp-p3gpt01-16-2","mvp-p3gpt01-16-3"],"affected_row_count":3,"status":"pending_policy_decision"}
+{"policy_gap":"PG-04","question":"把并列优先规则的适用范围写明：同一轮出现多个临床诉求且无先后时，统一按 triage 优先于 preconsult 判读。","affected_rows":["mvp-p3gpt01-03-2","mvp-p3gpt01-03-3","mvp-p3gpt01-06-2"],"affected_row_count":3,"status":"pending_policy_decision"}
