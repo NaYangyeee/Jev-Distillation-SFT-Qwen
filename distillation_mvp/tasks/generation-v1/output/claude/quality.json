@@ -1,0 +1,186 @@
+{
+  "completed_on": "2026-12-15",
+  "git_base": "3da7d31",
+  "branch": "CLN_jev",
+  "workspace": "local workstation",
+  "partition": "train-v1",
+  "policy_version": "jev-mvp-f1f6-v1",
+  "source": "claude_synthetic",
+  "generator_model": "MiniMax-M3.1-Flash",
+  "provenance": {
+    "synthetic_only": true,
+    "patient_source": false,
+    "authorship": "Claude provider tranche, authored offline in this workspace; the task card provider is the Claude side of the Project 03 pair, the model that actually produced the text is recorded verbatim above.",
+    "model_snapshot": null,
+    "pilot_selection": "scenario cards p3claude01-p3claude31 from the Claude task deck",
+    "isolation_note": "No frozen evaluation text was read. Duplication screening only read the candidate pool and the E1 training side.",
+    "teacher_calls": 0,
+    "training_started": false,
+    "approved_labels": 0,
+    "expanded": false
+  },
+  "file_sha256": {
+    "distillation_mvp/policy.json": "039b500c513aa18ca35f17c85967c1f207fa4359ffa35f8e24e6a3f62c3950a2",
+    "distillation_mvp/scenario_matrix.json": "7445017456d2c01271d574f793040f579674da49bc4f4a5c93c06012ac145289",
+    "distillation_mvp/tasks/generation-v1/claude.jsonl": "90caba09415b615e580ce15d273d1608bcc8965e0ddb23e55b348ccf969de401",
+    "distillation_mvp/tasks/generation-v1/policy.json": "57f4035f0134cc8115eebaab080d95c7db1d135dfdf4d1bb80dea25c0d1020de",
+    "distillation_mvp/contract.py": "3cb3db5e43d0874ffe2f9bf43c148df242e702c50e617468e74adcd01c773a7f",
+    "distillation_mvp/validate.py": "32d5b6799b4c2383888968db9a76265d1b8ab32813ca3f5dfba85729706a757d",
+    "distillation_mvp/p3_packets.py": "cdae690c131757df36fec4186e57d567d8b2c185e783377797b413e39cede5a4",
+    "distillation_mvp/p3_providers.py": "3586410db327d86ffd852152e0324ef2a5af41449dce60bc4f0d56d64895f334"
+  },
+  "files": {
+    "review_queue.jsonl": {
+      "rows": 100,
+      "sha256": "98658a86e28121095f5553fb627b64de625523d54113957ba8d94a368a54afad"
+    },
+    "train-v1-part1.jsonl": {
+      "rows": 96,
+      "sha256": "65c6e0dfb922f6834a12d122ea1c5f99b4448b759340d1e76d2898b7714264f5"
+    },
+    "hold/incomplete.jsonl": {
+      "rows": 4,
+      "sha256": "b9f0ed312f194ef2f58dee77f881389c1ca055a743ce4413c6168d7cf99a6009"
+    },
+    "clarify.jsonl": {
+      "rows": 3,
+      "sha256": "7aabe622f39a3fe6e8a85dd56490fd50e93a0b1e343049b6c9050ee27d0280cc"
+    },
+    "high_risk.jsonl": {
+      "rows": 3,
+      "sha256": "159d4608b9c4ea8f575ab8073fa83f7420c4a586bd08d90d63805bd82c93e57d"
+    }
+  },
+  "unique_candidates": 106,
+  "review_status": {
+    "pending": 100
+  },
+  "risk_trigger": null,
+  "risk_review_status": "not_assessed",
+  "by_disposition": {
+    "classify": 100,
+    "clarify": 3,
+    "high_risk": 3
+  },
+  "by_proposed_label": {
+    "triage": 25,
+    "preconsult": 25,
+    "info": 25,
+    "other": 25
+  },
+  "coverage": {
+    "rows": 100,
+    "families": 36,
+    "history_messages": {
+      "0": 60,
+      "2": 20,
+      "1": 20
+    },
+    "short_replies": 11,
+    "stage": {
+      "absent": 65,
+      "preconsulting": 19,
+      "registered": 12,
+      "unregistered": 4
+    },
+    "tags": {
+      "colloquial": 36,
+      "hard_negative": 9,
+      "ellipsis": 20,
+      "asr": 19,
+      "negation": 10,
+      "multi_intent": 16,
+      "context_switch": 9
+    }
+  },
+  "coverage_by_proposal": {
+    "info": {
+      "rows": 25,
+      "families": 9,
+      "history_messages": {
+        "2": 8,
+        "1": 4,
+        "0": 13
+      },
+      "short_replies": 5,
+      "stage": {
+        "unregistered": 4,
+        "registered": 6,
+        "absent": 15
+      },
+      "tags": {
+        "hard_negative": 2,
+        "ellipsis": 5,
+        "negation": 2,
+        "context_switch": 3,
+        "colloquial": 8,
+        "multi_intent": 7,
+        "asr": 3
+      }
+    },
+    "other": {
+      "rows": 25,
+      "families": 9,
+      "history_messages": {
+        "0": 22,
+        "2": 2,
+        "1": 1
+      },
+      "short_replies": 4,
+      "stage": {
+        "absent": 25
+      },
+      "tags": {
+        "ellipsis": 6,
+        "asr": 3,
+        "colloquial": 8,
+        "multi_intent": 6,
+        "hard_negative": 4
+      }
+    },
+    "preconsult": {
+      "rows": 25,
+      "families": 9,
+      "history_messages": {
+        "1": 15,
+        "0": 6,
+        "2": 4
+      },
+      "short_replies": 2,
+      "stage": {
+        "preconsulting": 19,
+        "registered": 6
+      },
+      "tags": {
+        "colloquial": 9,
+        "negation": 5,
+        "hard_negative": 1,
+        "ellipsis": 6,
+        "multi_intent": 2,
+        "asr": 6
+      }
+    },
+    "triage": {
+      "rows": 25,
+      "families": 9,
+      "history_messages": {
+        "0": 19,
+        "2": 6
+      },
+      "short_replies": 0,
+      "stage": {
+        "absent": 25
+      },
+      "tags": {
+        "colloquial": 11,
+        "hard_negative": 2,
+        "ellipsis": 3,
+        "asr": 7,
+        "negation": 3,
+        "multi_intent": 1,
+        "context_switch": 6
+      }
+    }
+  },
+  "queue_note": "review_queue.jsonl is the 100 classification candidates. train-v1-part1.jsonl holds the 96 rows of complete families and hold/incomplete.jsonl the 4 rows whose families still lack variants 2 and 3. clarify.jsonl and high_risk.jsonl are isolation queues outside the 100 and must not be merged into other or into regular training data."
+}
