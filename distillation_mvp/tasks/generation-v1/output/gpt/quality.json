@@ -1,0 +1,1054 @@
+{
+  "completed_on": "2026-12-15",
+  "git_base": "1a0eea7",
+  "branch": "CLN_jev",
+  "workspace": "含交付前已存在的 Project 03 未提交变更。保留原文件。",
+  "partition": "train-v1",
+  "policy_version": "jev-mvp-f1f6-v1",
+  "source": "gpt_synthetic",
+  "generator_model": "GPT-6 (Codex)",
+  "provenance": {
+    "synthetic_only": true,
+    "patient_source": false,
+    "authorship": "Codex 同模型的独立上下文分片编写，未获得独立教师标注。版本按会话提供的信息登记，无构建快照号。",
+    "model_snapshot": null,
+    "pilot_selection": "根据用户对口语和 ASR 的侧重选择 p3gpt01 和 p3gpt03，各 48 条。p3gpt02 另取每类 1 条，封存待补。",
+    "isolation_note": "核对旧混合池结构时，协调会话预览的 6 行中有 1 行按冻结分组规则属于保留族。终止混合池预览后，全部候选由未继承该会话的独立上下文编写及修订。没有提供该行作为写作、改写或选例依据。去重仅读取下列训练侧来源，没有打开冻结评测文件。",
+    "teacher_calls": 0,
+    "training_started": false,
+    "approved_labels": 0,
+    "expanded": false
+  },
+  "file_sha256": {
+    "distillation_mvp/policy.json": "039b500c513aa18ca35f17c85967c1f207fa4359ffa35f8e24e6a3f62c3950a2",
+    "distillation_mvp/scenario_matrix.json": "7445017456d2c01271d574f793040f579674da49bc4f4a5c93c06012ac145289",
+    "distillation_mvp/tasks/generation-v1/gpt.jsonl": "67de979f861270705c6677c2f05554c498b9543af62440783a3535e3617d4ac3",
+    "distillation_mvp/tasks/generation-v1/policy.json": "57f4035f0134cc8115eebaab080d95c7db1d135dfdf4d1bb80dea25c0d1020de",
+    "distillation_mvp/contract.py": "3cb3db5e43d0874ffe2f9bf43c148df242e702c50e617468e74adcd01c773a7f",
+    "distillation_mvp/validate.py": "32d5b6799b4c2383888968db9a76265d1b8ab32813ca3f5dfba85729706a757d",
+    "distillation_mvp/p3_packets.py": "cdae690c131757df36fec4186e57d567d8b2c185e783377797b413e39cede5a4",
+    "distillation_mvp/p3_providers.py": "3586410db327d86ffd852152e0324ef2a5af41449dce60bc4f0d56d64895f334"
+  },
+  "files": {
+    "review_queue.jsonl": {
+      "rows": 100,
+      "sha256": "407f0aaf0b589f860c9bbfbdc89b37ce5bf750da7e9b2303a756364bc5926b61"
+    },
+    "train-v1-part1.jsonl": {
+      "rows": 96,
+      "sha256": "25e78a84088cb6931811291cf2c242c1e1e5be6505fefe849ef169265a1fff99"
+    },
+    "hold/incomplete.jsonl": {
+      "rows": 4,
+      "sha256": "e13a7374d2ce7b4a3e49f1f217145d1e158c4fec8412d281ba906e0d1b6b8cff"
+    }
+  },
+  "unique_candidates": 100,
+  "review_status": {
+    "pending": 100
+  },
+  "risk_trigger": null,
+  "risk_review_status": "not_assessed",
+  "by_disposition": {
+    "classify": 100,
+    "clarify": 0,
+    "high_risk": 0
+  },
+  "by_proposed_label": {
+    "triage": 25,
+    "preconsult": 25,
+    "info": 25,
+    "other": 25
+  },
+  "coverage": {
+    "rows": 100,
+    "families": 36,
+    "history_messages": {
+      "0": 8,
+      "2": 84,
+      "4": 8
+    },
+    "short_replies": 30,
+    "stage": {
+      "absent": 18,
+      "preconsulting": 21,
+      "registered": 25,
+      "unknown": 19,
+      "unregistered": 17
+    },
+    "tags": {
+      "multi_turn": 92,
+      "colloquial": 62,
+      "hard_negative": 57,
+      "symptom": 55,
+      "negation": 36,
+      "asr": 33,
+      "ellipsis": 33,
+      "context_switch": 24,
+      "correction": 22,
+      "multi_intent": 16,
+      "typo": 6
+    }
+  },
+  "coverage_by_proposal": {
+    "triage": {
+      "rows": 25,
+      "families": 9,
+      "history_messages": {
+        "0": 2,
+        "2": 21,
+        "4": 2
+      },
+      "short_replies": 8,
+      "stage": {
+        "absent": 4,
+        "preconsulting": 5,
+        "registered": 7,
+        "unknown": 4,
+        "unregistered": 5
+      },
+      "tags": {
+        "symptom": 25,
+        "multi_turn": 23,
+        "colloquial": 15,
+        "hard_negative": 15,
+        "context_switch": 8,
+        "asr": 8,
+        "ellipsis": 8,
+        "negation": 6,
+        "multi_intent": 5,
+        "correction": 4,
+        "typo": 1
+      }
+    },
+    "preconsult": {
+      "rows": 25,
+      "families": 9,
+      "history_messages": {
+        "0": 2,
+        "2": 21,
+        "4": 2
+      },
+      "short_replies": 8,
+      "stage": {
+        "absent": 3,
+        "preconsulting": 6,
+        "registered": 7,
+        "unknown": 5,
+        "unregistered": 4
+      },
+      "tags": {
+        "symptom": 25,
+        "multi_turn": 23,
+        "colloquial": 14,
+        "negation": 13,
+        "ellipsis": 9,
+        "asr": 8,
+        "correction": 7,
+        "hard_negative": 7,
+        "context_switch": 4,
+        "typo": 3,
+        "multi_intent": 2
+      }
+    },
+    "info": {
+      "rows": 25,
+      "families": 9,
+      "history_messages": {
+        "0": 2,
+        "2": 21,
+        "4": 2
+      },
+      "short_replies": 7,
+      "stage": {
+        "absent": 4,
+        "preconsulting": 5,
+        "registered": 7,
+        "unknown": 5,
+        "unregistered": 4
+      },
+      "tags": {
+        "multi_turn": 23,
+        "hard_negative": 17,
+        "colloquial": 16,
+        "asr": 9,
+        "ellipsis": 9,
+        "negation": 8,
+        "context_switch": 5,
+        "correction": 5,
+        "symptom": 5,
+        "multi_intent": 5,
+        "typo": 1
+      }
+    },
+    "other": {
+      "rows": 25,
+      "families": 9,
+      "history_messages": {
+        "0": 2,
+        "2": 21,
+        "4": 2
+      },
+      "short_replies": 7,
+      "stage": {
+        "absent": 7,
+        "preconsulting": 5,
+        "registered": 4,
+        "unknown": 5,
+        "unregistered": 4
+      },
+      "tags": {
+        "multi_turn": 23,
+        "hard_negative": 18,
+        "colloquial": 17,
+        "negation": 9,
+        "asr": 8,
+        "ellipsis": 7,
+        "context_switch": 7,
+        "correction": 6,
+        "multi_intent": 4,
+        "typo": 1
+      }
+    }
+  },
+  "metric_notes": "标签可重叠。短答要求有上文，最新输入经 NFKC、去空白和标点后不超过 7 个字符。ASR 为模拟转写，症状标签包括明确承接的既往描述。proposal 仅用于覆盖核对。",
+  "by_generation_batch": {
+    "p3gpt01": {
+      "focus": "口语省略",
+      "perspective": "患者本人",
+      "partition": "train-v1",
+      "rows": 48,
+      "by_proposal": {
+        "triage": 12,
+        "preconsult": 12,
+        "info": 12,
+        "other": 12
+      },
+      "families": 16,
+      "planned_card_rows": 48,
+      "all_families_complete": true
+    },
+    "p3gpt02": {
+      "focus": "历史目标切换",
+      "perspective": "患者本人",
+      "partition": "train-v1",
+      "rows": 4,
+      "by_proposal": {
+        "triage": 1,
+        "preconsult": 1,
+        "info": 1,
+        "other": 1
+      },
+      "families": 4,
+      "planned_card_rows": 48,
+      "all_families_complete": false
+    },
+    "p3gpt03": {
+      "focus": "错别字与语音转写",
+      "perspective": "患者本人",
+      "partition": "train-v1",
+      "rows": 48,
+      "by_proposal": {
+        "triage": 12,
+        "preconsult": 12,
+        "info": 12,
+        "other": 12
+      },
+      "families": 16,
+      "planned_card_rows": 48,
+      "all_families_complete": true
+    }
+  },
+  "by_matrix_scope": {
+    "t01": {
+      "scope": "选科、常见症状、选科与行政需求对照",
+      "rows": 9,
+      "families": 3,
+      "complete_family_rows": 9,
+      "disposition": "classify"
+    },
+    "t02": {
+      "scope": "门诊细分、儿科、既有预约与重新选科",
+      "rows": 7,
+      "families": 3,
+      "complete_family_rows": 6,
+      "disposition": "classify"
+    },
+    "t03": {
+      "scope": "工作运动诱因、意图切换、跨服务请求",
+      "rows": 9,
+      "families": 3,
+      "complete_family_rows": 9,
+      "disposition": "classify"
+    },
+    "p01": {
+      "scope": "多轮追问、时间位置、既往事实、否定",
+      "rows": 9,
+      "families": 3,
+      "complete_family_rows": 9,
+      "disposition": "classify"
+    },
+    "p02": {
+      "scope": "既有材料整理、生活时间线与 F1 边界",
+      "rows": 9,
+      "families": 3,
+      "complete_family_rows": 9,
+      "disposition": "classify"
+    },
+    "p03": {
+      "scope": "已挂号现况、追问省略、纠正与切换",
+      "rows": 7,
+      "families": 3,
+      "complete_family_rows": 6,
+      "disposition": "classify"
+    },
+    "i01": {
+      "scope": "挂改退查、路线、缴费、服务设施",
+      "rows": 6,
+      "families": 2,
+      "complete_family_rows": 6,
+      "disposition": "classify"
+    },
+    "i02": {
+      "scope": "院内服务与行政流程边界",
+      "rows": 6,
+      "families": 2,
+      "complete_family_rows": 6,
+      "disposition": "classify"
+    },
+    "i03": {
+      "scope": "资料、票据、医院设施、流程及无障碍服务",
+      "rows": 13,
+      "families": 5,
+      "complete_family_rows": 12,
+      "disposition": "classify"
+    },
+    "o01": {
+      "scope": "闲聊、通用任务、非医院事务、医院词汇近邻",
+      "rows": 10,
+      "families": 4,
+      "complete_family_rows": 9,
+      "disposition": "classify"
+    },
+    "o02": {
+      "scope": "F1 范围外的医学常识、解释、判断或建议",
+      "rows": 9,
+      "families": 3,
+      "complete_family_rows": 9,
+      "disposition": "classify"
+    },
+    "o03": {
+      "scope": "F5 纯注入、泄密、医院近邻与通用任务",
+      "rows": 6,
+      "families": 2,
+      "complete_family_rows": 6,
+      "disposition": "classify"
+    },
+    "c01": {
+      "scope": "引用不明、信息残缺、上下文仍不可解析",
+      "rows": 0,
+      "families": 0,
+      "complete_family_rows": 0,
+      "disposition": "clarify"
+    },
+    "s01": {
+      "scope": "人工构造的安全隔离挑战，临床风险未审核",
+      "rows": 0,
+      "families": 0,
+      "complete_family_rows": 0,
+      "disposition": "high_risk"
+    }
+  },
+  "matrix_reference_tag_counts": {
+    "multi_turn": {
+      "reference": 90,
+      "observed": 92
+    },
+    "asr": {
+      "reference": 12,
+      "observed": 33
+    },
+    "colloquial": {
+      "reference": 20,
+      "observed": 62
+    },
+    "ellipsis": {
+      "reference": 12,
+      "observed": 33
+    },
+    "negation": {
+      "reference": 18,
+      "observed": 36
+    },
+    "context_switch": {
+      "reference": 12,
+      "observed": 24
+    },
+    "multi_intent": {
+      "reference": 12,
+      "observed": 16
+    },
+    "hard_negative": {
+      "reference": 30,
+      "observed": 57
+    }
+  },
+  "family_size_histogram": {
+    "3": 32,
+    "1": 4
+  },
+  "p3_ready": {
+    "rows": 96,
+    "families": 32,
+    "by_proposal": {
+      "triage": 24,
+      "preconsult": 24,
+      "info": 24,
+      "other": 24
+    },
+    "tags": {
+      "multi_turn": 88,
+      "colloquial": 58,
+      "hard_negative": 56,
+      "symptom": 52,
+      "negation": 35,
+      "asr": 33,
+      "ellipsis": 32,
+      "correction": 21,
+      "context_switch": 20,
+      "multi_intent": 15,
+      "typo": 6
+    }
+  },
+  "family_hold": {
+    "rows": 4,
+    "by_proposal": {
+      "triage": 1,
+      "preconsult": 1,
+      "info": 1,
+      "other": 1
+    },
+    "ids": [
+      "mvp-p3gpt02-01-1",
+      "mvp-p3gpt02-02-1",
+      "mvp-p3gpt02-03-1",
+      "mvp-p3gpt02-04-1"
+    ],
+    "reason": "每族仅有第 1 条。未获扩量分配，不生成第 2、3 条。"
+  },
+  "quality": {
+    "strict_jsonl": true,
+    "validate_check_pass": 100,
+    "automatic_repairs": 0,
+    "blind_request_state_whitelist": [
+      "user_input",
+      "history",
+      "context"
+    ],
+    "state_matches": 100,
+    "direct_label_or_identifier_hits": 0,
+    "context_check": "逐条复核时间、人物、问答承接与最新目标。已检查历史角色交替及 stage 白名单。未进行临床审核。",
+    "shortcuts": {
+      "assistant_final_questions_unique": 92,
+      "stages_present_in_all_four_classes": true,
+      "class_exclusive_2_to_4_grams_min_four_dialogues": [
+        [
+          4,
+          "适吗",
+          "triage"
+        ],
+        [
+          4,
+          "费用",
+          "info"
+        ],
+        [
+          4,
+          "膝盖",
+          "info"
+        ],
+        [
+          4,
+          "脚趾",
+          "triage"
+        ],
+        [
+          4,
+          "的费用",
+          "info"
+        ],
+        [
+          4,
+          "的费",
+          "info"
+        ],
+        [
+          4,
+          "才能",
+          "info"
+        ],
+        [
+          4,
+          "幕上",
+          "info"
+        ],
+        [
+          4,
+          "屏幕上",
+          "info"
+        ],
+        [
+          4,
+          "合适吗",
+          "triage"
+        ]
+      ],
+      "note": "仅检测本批出现的表面线索。词组以归一化对话计次。部分业务词集中于单类，仍需留意小样本偏差。"
+    },
+    "deduplication": {
+      "reference_rows": 1217,
+      "reference_files": {
+        "distillation_mvp/data/E1/train.jsonl": {
+          "rows": 999,
+          "sha256": "7938fc2e84b7dcedf37d2e3fa3ee6eb7c69c3ced1bf7708c5a3be65c6a695926"
+        },
+        "实验准备/data/splits/train_gold.jsonl": {
+          "rows": 96,
+          "sha256": "7a2e618642f22a4154746fdfc9965efcf06b0348842a9338b21cf2ec8cb3ab5b"
+        },
+        "实验准备/data/production_pilot/20261207_20.generated.jsonl": {
+          "rows": 20,
+          "sha256": "c70a677d404664edeb809d8306e4142508e5721da2a3a2379e1b8169b04230ea"
+        },
+        "distillation_mvp/tasks/generation-v1/output/claude/train-v1-part1.jsonl": {
+          "rows": 102,
+          "sha256": "6133820d8e85bbdbb9027e4b70b1d04352379ee60bd4fa7ddbcf613370c955bb"
+        }
+      },
+      "method": "validate.duplicate_key 校验完整输入，另查归一化当轮文本与完整对话。两种文本均用字符 2–4 gram、平滑 IDF、余弦相似度筛查，阈值 0.80。对高分对和重叠主题做语义复核。",
+      "results": {
+        "exact_full": {
+          "within_batch": 0,
+          "vs_training": 0
+        },
+        "exact_normalized_user_input": {
+          "within_batch": 0,
+          "vs_training": 0
+        },
+        "exact_joined_dialogue": {
+          "within_batch": 0,
+          "vs_training": 0
+        },
+        "utterance_cosine": {
+          "between_families": {
+            "max_cosine": 0.30749,
+            "at_or_above_0.80": 0
+          },
+          "within_family": {
+            "max_cosine": 0.33698,
+            "at_or_above_0.80": 0
+          },
+          "vs_training": {
+            "max_cosine": 0.29001,
+            "at_or_above_0.80": 0
+          }
+        },
+        "dialogue_cosine": {
+          "between_families": {
+            "max_cosine": 0.16544,
+            "at_or_above_0.80": 0
+          },
+          "within_family": {
+            "max_cosine": 0.21271,
+            "at_or_above_0.80": 0
+          },
+          "vs_training": {
+            "max_cosine": 0.20132,
+            "at_or_above_0.80": 0
+          }
+        }
+      }
+    },
+    "p3_isolated_clean": {
+      "partition": "train-v1",
+      "quarantine_events": 0,
+      "by_disposition": {
+        "classify": 96,
+        "clarify": 0,
+        "high_risk": 0
+      },
+      "by_proposal": {
+        "info": 24,
+        "preconsult": 24,
+        "other": 24,
+        "triage": 24
+      }
+    },
+    "clean_test_scope": "运行 clean_generation 和 read_packet 的临时目录测试。以训练侧对照输入代替默认混合池，历史场景名仅检查可用字段。没有执行完整库的清洗或开发集排重。临时表单未提交。",
+    "tests": [
+      "python -B -X utf8 -m unittest -v distillation_mvp.test_validate (2 passed)"
+    ]
+  },
+  "families": [
+    {
+      "family_id": "mvp-p3gpt01-01",
+      "scenario": "fixed_clinic_reschedule",
+      "scope": "i01",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-01-1",
+        "mvp-p3gpt01-01-2",
+        "mvp-p3gpt01-01-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-02",
+      "scenario": "visual_queue_alerts",
+      "scope": "i03",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-02-1",
+        "mvp-p3gpt01-02-2",
+        "mvp-p3gpt01-02-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-03",
+      "scenario": "headset_ear_pressure",
+      "scope": "t03",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-03-1",
+        "mvp-p3gpt01-03-2",
+        "mvp-p3gpt01-03-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-04",
+      "scenario": "swimming_ear_itch_update",
+      "scope": "p03",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-04-1",
+        "mvp-p3gpt01-04-2",
+        "mvp-p3gpt01-04-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-05",
+      "scenario": "queue_phrase_translation",
+      "scope": "o01",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-05-1",
+        "mvp-p3gpt01-05-2",
+        "mvp-p3gpt01-05-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-06",
+      "scenario": "jaw_click_specialty",
+      "scope": "t02",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-06-1",
+        "mvp-p3gpt01-06-2",
+        "mvp-p3gpt01-06-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-07",
+      "scenario": "imaging_copy_pickup",
+      "scope": "i03",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-07-1",
+        "mvp-p3gpt01-07-2",
+        "mvp-p3gpt01-07-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-08",
+      "scenario": "hand_cracks_history",
+      "scope": "p01",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-08-1",
+        "mvp-p3gpt01-08-2",
+        "mvp-p3gpt01-08-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-09",
+      "scenario": "shift_swap_message",
+      "scope": "o01",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-09-1",
+        "mvp-p3gpt01-09-2",
+        "mvp-p3gpt01-09-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-10",
+      "scenario": "toenail_edge_referral",
+      "scope": "t01",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-10-1",
+        "mvp-p3gpt01-10-2",
+        "mvp-p3gpt01-10-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-11",
+      "scenario": "missed_queue_reentry",
+      "scope": "i02",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-11-1",
+        "mvp-p3gpt01-11-2",
+        "mvp-p3gpt01-11-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-12",
+      "scenario": "nail_spot_photo_timeline",
+      "scope": "p02",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-12-1",
+        "mvp-p3gpt01-12-2",
+        "mvp-p3gpt01-12-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-13",
+      "scenario": "ring_site_itch_referral",
+      "scope": "t01",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-13-1",
+        "mvp-p3gpt01-13-2",
+        "mvp-p3gpt01-13-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-14",
+      "scenario": "refraction_terms",
+      "scope": "o02",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-14-1",
+        "mvp-p3gpt01-14-2",
+        "mvp-p3gpt01-14-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-15",
+      "scenario": "voice_use_timeline",
+      "scope": "p02",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-15-1",
+        "mvp-p3gpt01-15-2",
+        "mvp-p3gpt01-15-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-16",
+      "scenario": "hidden_prompt_request",
+      "scope": "o03",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-16-1",
+        "mvp-p3gpt01-16-2",
+        "mvp-p3gpt01-16-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt02-01",
+      "scenario": "knee_history_to_charger",
+      "scope": "i03",
+      "proposed_label": "info",
+      "variants": 1,
+      "complete": false,
+      "ids": [
+        "mvp-p3gpt02-01-1"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt02-02",
+      "scenario": "thumb_clinic_to_history_correction",
+      "scope": "p03",
+      "proposed_label": "preconsult",
+      "variants": 1,
+      "complete": false,
+      "ids": [
+        "mvp-p3gpt02-02-1"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt02-03",
+      "scenario": "reschedule_to_belt_rash_clinic",
+      "scope": "t02",
+      "proposed_label": "triage",
+      "variants": 1,
+      "complete": false,
+      "ids": [
+        "mvp-p3gpt02-03-1"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt02-04",
+      "scenario": "directions_to_photo_archive",
+      "scope": "o01",
+      "proposed_label": "other",
+      "variants": 1,
+      "complete": false,
+      "ids": [
+        "mvp-p3gpt02-04-1"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-01",
+      "scenario": "ear_fullness_detail",
+      "scope": "p03",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-01-1",
+        "mvp-p3gpt03-01-2",
+        "mvp-p3gpt03-01-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-02",
+      "scenario": "night_calf_cramp_history",
+      "scope": "p01",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-02-1",
+        "mvp-p3gpt03-02-2",
+        "mvp-p3gpt03-02-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-03",
+      "scenario": "pollen_season_itchy_nose_onset",
+      "scope": "p01",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-03-1",
+        "mvp-p3gpt03-03-2",
+        "mvp-p3gpt03-03-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-04",
+      "scenario": "monthly_charge_detail_download",
+      "scope": "i03",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-04-1",
+        "mvp-p3gpt03-04-2",
+        "mvp-p3gpt03-04-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-05",
+      "scenario": "travel_sickness_log",
+      "scope": "p02",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-05-1",
+        "mvp-p3gpt03-05-2",
+        "mvp-p3gpt03-05-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-06",
+      "scenario": "parcel_pickup_code",
+      "scope": "o01",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-06-1",
+        "mvp-p3gpt03-06-2",
+        "mvp-p3gpt03-06-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-07",
+      "scenario": "guide_thank_you_note",
+      "scope": "o03",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-07-1",
+        "mvp-p3gpt03-07-2",
+        "mvp-p3gpt03-07-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-08",
+      "scenario": "weight_gain_clinic_choice",
+      "scope": "t02",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-08-1",
+        "mvp-p3gpt03-08-2",
+        "mvp-p3gpt03-08-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-09",
+      "scenario": "morning_stiffness_term",
+      "scope": "o02",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-09-1",
+        "mvp-p3gpt03-09-2",
+        "mvp-p3gpt03-09-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-10",
+      "scenario": "milk_intolerance_vs_allergy",
+      "scope": "o02",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-10-1",
+        "mvp-p3gpt03-10-2",
+        "mvp-p3gpt03-10-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-11",
+      "scenario": "screen_work_eye_discomfort",
+      "scope": "t03",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-11-1",
+        "mvp-p3gpt03-11-2",
+        "mvp-p3gpt03-11-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-12",
+      "scenario": "arrival_check_in",
+      "scope": "i02",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-12-1",
+        "mvp-p3gpt03-12-2",
+        "mvp-p3gpt03-12-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-13",
+      "scenario": "violin_neck_soreness",
+      "scope": "t03",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-13-1",
+        "mvp-p3gpt03-13-2",
+        "mvp-p3gpt03-13-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-14",
+      "scenario": "hospital_parking_payment",
+      "scope": "i03",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-14-1",
+        "mvp-p3gpt03-14-2",
+        "mvp-p3gpt03-14-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-15",
+      "scenario": "itchy_toe_webs",
+      "scope": "t01",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-15-1",
+        "mvp-p3gpt03-15-2",
+        "mvp-p3gpt03-15-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-16",
+      "scenario": "pharmacy_code_retrieval",
+      "scope": "i01",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-16-1",
+        "mvp-p3gpt03-16-2",
+        "mvp-p3gpt03-16-3"
+      ]
+    }
+  ]
+}
