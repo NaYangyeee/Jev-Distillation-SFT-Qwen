@@ -1,5 +1,15 @@
 # Technical handoff for Nayang's Claude / Codex
 
+## Project 03 joint intake · 2026-12-16
+
+Start with the [joint report](../distillation_mvp/reports/project03_20261216/README.md), [commands](PROJECT03_JOINT.md), [reviewed file list](../distillation_mvp/reports/project03_20261216/CHANGES.md) and [task board](paper/任务分工表_下一轮.md). Prior sections below describe older cohorts.
+
+- The CLN_jev release builds on fba0e47 and the supplier correction b1aa8c9. Publication of this engineering snapshot was authorized separately. Keep local blind-review materials and unrelated edits out of Git.
+- Current replay is `distillation_mvp/runs/project-03/replay-r1-20261216`. Run `python -B -S -X utf8 -m distillation_mvp.p3_offline --current --output distillation_mvp/runs/project-03/next-replay` in a new directory. The verified overlay and log are in sibling `clean-publish-20261216`. 26 deterministic artifacts matched, 65 clean tests passed. All 139 distinct local CPU tests have passing evidence including two successful standalone checkpoint retries after an exit fault.
+- GPT 108 and Claude-side 36 entered the offline queue. 72 remain quarantined by family. No new training labels. The corrected bundle is internally claude-r1. Recompute the v2 request, verify the supplier log and v3 evidence. 20 variant-1 inputs were attributed to another model with identical fingerprints. Preserve all historical receipts. Use [followup.json](../distillation_mvp/reports/project03_20261216/followup.json) for the 24 unresolved families, including one awaiting risk review.
+- Active blind issuance lives under `distillation_mvp/runs/project-03/joint-r1-20261216`. The 36 GPT agent reviews of MiniMax rows are in a0d3/results. GPT 108 same-model reviews revalidated from acceptance-20261216/9d6f appear in supplementary. For GPT 108 cross-model review e5c4/public has three unsent handouts. Only one anonymous child folder per fresh reviewer. Keep private mappings and old reports out of reviewer contexts. Never mix returns from different issuances. Replay directories are for verification only.
+- No paid calls, formal training or changes to held-out data. Nayang must authorize future pushes, review routing, campaign budget, generation, training or final evaluation. Dev-v2 is plan only. R2 lacks five situation fields for every family and duplicates G2. Keep the 100-singleton legacy packager separate.
+
 Handoff date: 2026-11-24. Repository owner: terrense. Nayang is the incoming project lead.
 
 ## Track A continuation point — 2026-12-07

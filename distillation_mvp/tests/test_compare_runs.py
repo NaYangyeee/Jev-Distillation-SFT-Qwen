@@ -1,9 +1,15 @@
 import unittest
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from distillation_mvp.compare_runs import check_comparable, render_report
 from distillation_mvp.contract import POLICY_VERSION
 from distillation_mvp.evaluate import classification_metrics, output_metrics
+from distillation_mvp.contract import LABELS, load_jsonl
+from distillation_mvp.p3_dataset import E1, ROOT, export_dataset
+from distillation_mvp.tests.test_p3_dataset import fixture
+from distillation_mvp.training_runtime import sha256
 
 
 def comparable_pair():
@@ -31,6 +37,46 @@ def comparable_pair():
 
 
 class CompareRunTests(unittest.TestCase):
+    def test_paired_adapters_and_configuration_drift(self):
+        def simulated(key, label, **fields):
+            row = fixture(key, label, **fields)
+            row["teachers"]["jev"].update(
+                source="live", ledger_source="jev_live", http_status=200,
+                raw_response={"model": "jev", "answers": {"intent": {"choice": label}}})
+            for provider in ("gpt", "claude"):
+                row["teachers"][provider]["source"] = "manual_import"
+            return row
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            candidates = {r["id"]: r for r in load_jsonl(ROOT / "candidates/validated.jsonl")}
+            train = [simulated(r["id"], r["messages"][-1]["content"], **candidates[r["id"]])
+                     for r in load_jsonl(E1 / "train.jsonl")]
+            dev = [simulated(f"dev{i}", label) for i, label in enumerate(LABELS)]
+            manifests = export_dataset(train, dev, root, version="test", dev_version="dev1", compare_e1=True)
+            a, b = comparable_pair()
+            for arm, run in zip(("E1-control", "E1-C"), (a, b)):
+                manifest = manifests[arm]
+                run.update(experiment=arm, adapter=arm, adapter_sha256=sha256(root / arm / "train.jsonl"),
+                           evaluation_sha256=manifest["frozen_eval_sha256"], run_manifest_sha256="1" * 64,
+                           system_prompt_sha256=manifest["system_prompt_sha256"])
+                run["versions"]["peft"] = "test"
+                run["run_spec"] = {
+                    **{k: run[k] for k in ("model_commit", "model_config_sha256",
+                                           "tokenizer_sha256", "chat_template_sha256")},
+                    "arguments": {"seed": 42, "dtype": "bf16", "quantization": "none"},
+                    "data_sha256": {s: sha256(root / arm / f"{s}.jsonl") for s in ("train", "dev")},
+                    "data_manifest_sha256": sha256(root / arm / "manifest.json"),
+                }
+            self.assertIn("E1-C 教师参考混淆矩阵", render_report(a, b, [], paired_data=root))
+            b["run_spec"]["arguments"]["seed"] += 1
+            with self.assertRaisesRegex(ValueError, "configuration mismatch"):
+                check_comparable(a, b, paired_data=root)
+            b["run_spec"]["arguments"]["seed"] -= 1
+            (root / "E1-C/dev.jsonl").write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "dev digest"):
+                check_comparable(a, b, paired_data=root)
+
     def test_render_uses_distinct_denominators_and_null_independent_accuracy(self):
         e0, e1 = comparable_pair()
         report = render_report(e0, e1, [("E0", "baseline/metrics.json", "2" * 64)])

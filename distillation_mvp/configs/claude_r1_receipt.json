@@ -1,0 +1,257 @@
+{
+  "admission_changes": 0,
+  "archive_sha256": "fcc53dc4c84bd18bac3b4d0adf5c5af17e2891f6362bb8503dfb8c35ec467d05",
+  "families": {
+    "mvp-p3claude01-01": "c0ce677fc234ae895a0f4b3cca20731476107dca9fed4f8fd0b11aec6e49fa8b",
+    "mvp-p3claude01-02": "71a88ec8f4322f8a1e904e39bc1c9bcd483850c72c5a9bb4413a1bde0998071e",
+    "mvp-p3claude02-01": "13b216effe5f7a006fbbac7bdaae492e6c2bd25b3d158bab30d1304c4e6e36b3",
+    "mvp-p3claude03-01": "a2e0bbd59c798c0b59e1195a4eda6de10bff986ee190b3a9e2d8193692ccea7c",
+    "mvp-p3claude03-02": "e6de664c5b7c4b7cf18a0e77a92192dfdce2d58bf422a3b78ee6aa9ac2172492",
+    "mvp-p3claude04-01": "e25b6d6b9101f050bed1b66c7683c745a13be6348b2cdbb938d22322c72f900f",
+    "mvp-p3claude05-01": "eb75986f43698870239292812f5d3189419d2c786efed8452d2f886069851391",
+    "mvp-p3claude05-02": "7cccf010231aaf9a42982979aced38e10a8f90e0c052b88bf8257df59579d80a",
+    "mvp-p3claude06-01": "ec9dd5689bc8fac8c448f723ef063e840067e7f7ee83e41208cd0302dbda1411",
+    "mvp-p3claude06-02": "d08361c28a1e76e75683498ca221bf215b002d67c97df1fc79a83408b992e2b6",
+    "mvp-p3claude07-01": "63c5edec1e75d15a7aa51b664c1afd47f65d6768335a1f175b0975f2664aadb5",
+    "mvp-p3claude07-02": "84746487498af0cc26c75166fd526a55c166d48e5a88a24f186a5cd5c568f45a",
+    "mvp-p3claude07-03": "91f250f9538579633e66237a884d0e63d0afe63fd573f82a77d34b7abd904710",
+    "mvp-p3claude08-01": "24168aa38ea31be416a3b1e63d0325c10d3d067bca325a69714a8d5310a7e1ee",
+    "mvp-p3claude08-02": "e956a74f11034eaa87c91f534faf17b0e1c54532c2e6b5c863de8e05c1dc2121",
+    "mvp-p3claude09-01": "9afa96df6db5228e8cb83b69b0c5dc77bd4fb25ad5d7814058c539f0ff20fed6",
+    "mvp-p3claude09-02": "3a0645bc09b55ab1e5dc9f98335a0bedf7a24cd09eb6c00c178b2121bba1f7b9",
+    "mvp-p3claude09-03": "6fe7e3c7a1223eb2990573d4ba6318f4cd90b25f38523979dbdacf6a9157a0cc",
+    "mvp-p3claude10-01": "9cd4ee389a963bfc70a67f776045b4742c3ccff63b30ded5d1a149ca92a7ea54",
+    "mvp-p3claude10-02": "d77f4415001812d955bd412d30d62fdaa4525edf4d339ae6e373da1971358e5c",
+    "mvp-p3claude11-01": "094ded6ada1aa4bde74d33a7d8a37d4b20446db555049d9abfe607b0617b9cc8",
+    "mvp-p3claude11-02": "e70daaeaa05ba3e93c9edd2376322b4ef1f99a8a01669bd4925d957727d95fd1",
+    "mvp-p3claude12-01": "32ed8c1fd41e0ac135cba2b433834aa506da77d3ebe6d74c2a0572996a6d8867",
+    "mvp-p3claude12-02": "7f9d4f10a68be649e30c3930829a68c79c19a8b9cc610d221edd918145cef670",
+    "mvp-p3claude13-01": "759e79e4d5d0e748156dbf70fc92f535f951becdb1ca4b538d0ebb46f645020b",
+    "mvp-p3claude13-02": "d3f57e0c17ba005e4ec305a8aad1a1344acaa048b243e7e9384e7bdea854d9aa",
+    "mvp-p3claude14-01": "598866f82bf84e3ca640051debe058267a1fa4d86c52bac6b3493f137d2b4997",
+    "mvp-p3claude15-01": "a0cd7c07d3cfcbefa5cc0d656b94f30823c4e987c56892d47fc4ae535f8bef33",
+    "mvp-p3claude15-02": "c81976c1e472cd31cfae34a336be31d9e9b227fc9303606f3319d6ddfb38596c",
+    "mvp-p3claude16-01": "0786809c95166c07620d6c3c9e8d82ab4f416c44dc7002e3457ac7ca6a17d6b4",
+    "mvp-p3claude16-02": "55c3ddd5eab96b0fb8af59b33af889de9aa3e8968fb25262e1d56dcdeb646d7f",
+    "mvp-p3claude31-01": "2aca630643ad6d77eec0fe5417cd07cb561643f9c108052514211f45171db5ab"
+  },
+  "holds": {
+    "mvp-p3claude02-01": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude03-02": [
+      "scenario_drift_review"
+    ],
+    "mvp-p3claude05-02": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude06-01": [
+      "history_context_review"
+    ],
+    "mvp-p3claude06-02": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude07-02": [
+      "history_context_review",
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude07-03": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude08-01": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude08-02": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude09-02": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude09-03": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude10-01": [
+      "tag_review",
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude10-02": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude11-01": [
+      "scenario_drift_review",
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude11-02": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude12-01": [
+      "scenario_drift_review",
+      "clarification_review"
+    ],
+    "mvp-p3claude12-02": [
+      "scenario_drift_review",
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude13-01": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude13-02": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude14-01": [
+      "risk_review",
+      "scenario_drift_review"
+    ],
+    "mvp-p3claude15-02": [
+      "history_context_review",
+      "clarification_review",
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude16-01": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude16-02": [
+      "unchanged_input_reassigned_model"
+    ],
+    "mvp-p3claude31-01": [
+      "scenario_drift_review",
+      "unchanged_input_reassigned_model"
+    ]
+  },
+  "ledger": {
+    "changed_fields": {
+      "context": 2,
+      "generator_model": 96,
+      "history": 29,
+      "tags": 37,
+      "user_input": 76
+    },
+    "unchanged_inputs_claimed_rewritten": {
+      "mvp-p3claude02-01-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "3739e920e93cddc87ff933c6f69e5c596ca947acf4fbd07128c68d54395841d6",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude05-02-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "4c0daf7efda886faf88465386cf44cf8fcac8f5186c8fa565b972e22e00f3991",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude06-02-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "0ec8a1a88b1b125ff6a6f7d74723fff96e1098ddab8c4c1646271391d70a9bf6",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude07-02-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "3e5ae3b83df0a4ca69617161ae6ce212174824f710042b616561a2706650b890",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude07-03-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "73b1a5b29342a98ccd37563aa53235eda3fa112582897a5edb7510349be8d883",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude08-01-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "b66b1a92d6448d93fde997b22c7266a1b59b5abda29e851f120632be6b3d8659",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude08-02-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "f572f1662e2012e13a7b5b5d56b4808a5a50b46f6bcde57dd60089da2996e7f9",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude09-02-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "68fb9a354d0c40a0ba1bf43f24d456cf2eb38f0c1842f3ff62414ef8a68de830",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude09-03-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "6aa0338d10ea0eb3727ce454cc6f329d4cdbc7c9e335a9bf780a7bd39ae545e7",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude10-01-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "37b5f8e06538aa824e84c16632d774218231117b5e4e0e240bb1c638fa76b47d",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude10-02-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "50fae0791693314ecc9960d5c2abbb2becc7955757d79fbe3ab8d1eed08d29e9",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude11-01-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "b60f1fe278600bbf24d20bae9f352bc4a03ff4f6bcfd279efa57494189a206c9",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude11-02-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "b87c8d20a530760efd7f549c59cd642e90b3247ac59289541a4760903b727ea2",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude12-02-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "24e624df0ecbc30db5bada7cf79ba35fc63142f51c169b00451527fcfa75c9a9",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude13-01-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "446ed8b51ec59f4edb131c8d8d8f2c402faea9cfaa59b5925cea46206af12106",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude13-02-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "6285c937181ff8023674556ad6e8f81bc40ede0bd5ec513094e93c383a45620e",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude15-02-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "b389d11b2271e1bd7a77764168b278891962f0694743f0df2dd48fafd130df32",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude16-01-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "79c18c189beb52f1b3100cdb259978dbdf9d13fa1435f1044264a28bcc1d75da",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude16-02-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "40c4a572670c60301e3fdfbff2cef616086bdcbe770ba1d61cd03e44026a1f1c",
+        "previous": "MiniMax-M3.1-Flash"
+      },
+      "mvp-p3claude31-01-1": {
+        "declared": "MiniMax-M3",
+        "input_sha256": "b8725e0bd7ee36fe8a1ca991d2386c97d3ecf4ffcd2a53a55a70364ac1626fbd",
+        "previous": "MiniMax-M3.1-Flash"
+      }
+    }
+  },
+  "live_calls": 0,
+  "parent": {
+    "claude/quality-part2.json": "c72450f9f580eb7181ee4e41c237a0aa5b705b06e9698e1267180ab0a278de70",
+    "claude/quality.json": "0117a1819b4d871941ba2fedfa61eb0f2b4f0d690781d89eae27abf0b0ab67fa",
+    "gpt/quality.json": "1cf17cab178545c3c2c28cb8763a4546e4f798ba12d8955b1ace8a256b576397"
+  },
+  "provenance": {
+    "author": "Claude-side data quality owner (MiniMax-M3)",
+    "evidence": "Every variant was rewritten in this revision so the corrected family holds one business situation with one truthful generator model. The original first-tranche text is preserved in the change log and diff. Variant 1 was regenerated for the same reason: p3_revision requires one generator_model per corrected family.",
+    "generator_model": "MiniMax-M3",
+    "model_snapshot": null
+  },
+  "request_sha256": "9e09ff85d1d659da3c5a0df9dfded477eb4e8cdfe7833ddc031fcf9b86b35717",
+  "review_evidence_sha256": "bee585587c1da2c48cadb65e06405a06860f707ac40e965e1f9f564cbc02b922",
+  "review_status": "pending",
+  "sha256": {
+    "changes.jsonl": "2de74570a0f92e3d9fb6dc221f025ce76e874b27deeec17532f03c89481d0e06",
+    "manifest.json": "cab5b02b0d838010bb45493a4e96444ae72eac956bad15f341c1f6ed898da127",
+    "provenance.json": "cefefbc1fee300fcb4ded37000c01707b5127de6ecb3dd74d332e70f5ea6f0cb",
+    "review_queue.jsonl": "6a3a03d313c77f525216be9cb6a16382fa26230a6a2e15179b14f8a05c3e0d02",
+    "train-v1.jsonl": "e656d9a4efa9a84347add459695c3ba760a688d1c5a3f8cec82664f34bb72653"
+  },
+  "status": "acquisition_checked_pending_admission",
+  "trainable": 0,
+  "version": "claude-r1"
+}

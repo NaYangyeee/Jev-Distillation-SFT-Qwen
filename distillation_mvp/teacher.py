@@ -312,7 +312,9 @@ class Collector:
                 if row_id in candidate_ids:
                     raise ValueError("duplicate candidate id")
                 candidate_ids.add(row_id)
-                if row["policy_version"] != POLICY_VERSION or row.get("source") != "codex_synthetic":
+                if row["policy_version"] != POLICY_VERSION or row.get("source") not in (
+                    "codex_synthetic", "gpt_synthetic", "claude_synthetic",
+                ):
                     raise ValueError("candidate source or policy differs from the MVP contract")
                 disposition = row.get("disposition")
                 if disposition in {"clarify", "high_risk"}:

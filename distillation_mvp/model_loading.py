@@ -18,6 +18,11 @@ def check_text_qwen(config):
         raise ValueError(f"requires text Qwen3, found {config.model_type}")
     if getattr(config, "quantization_config", None) is not None:
         raise ValueError("requires the original unquantized Qwen3 checkpoint")
+    size = tuple(getattr(config, key, None) for key in (
+        "hidden_size", "num_hidden_layers", "intermediate_size", "num_attention_heads", "num_key_value_heads",
+    ))
+    if size != (2560, 36, 9728, 32, 8):
+        raise ValueError("Project 03 requires the Qwen3-4B text architecture")
 
 
 def load_qwen(model_path, *, quantization="nf4", dtype="bf16", **load_options):

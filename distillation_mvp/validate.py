@@ -39,7 +39,7 @@ def duplicate_key(row):
     )
 
 
-def check(raw_row, batch, plan):
+def check(raw_row, batch, plan, *, source="codex_synthetic"):
     if not isinstance(raw_row, dict) or not REQUIRED.issubset(raw_row):
         raise ValueError("missing_fields_or_non_object")
     row = dict(raw_row)
@@ -53,7 +53,7 @@ def check(raw_row, batch, plan):
         or row["generation_batch"] != batch
     ):
         raise ValueError("invalid_candidate_identity")
-    if row["source"] != "codex_synthetic" or row["policy_version"] != POLICY_VERSION:
+    if row["source"] != source or row["policy_version"] != POLICY_VERSION:
         raise ValueError("unexpected_source_or_policy")
     if row["proposal"] != plan["proposal"] or row["disposition"] != plan["disposition"]:
         raise ValueError("batch_proposal_or_disposition_mismatch")

@@ -18,8 +18,9 @@ OUT = ROOT / "distillation_mvp/tasks/generation-v1/output/claude"
 NEW = OUT / "train-v1-part1.jsonl"
 HOLD = OUT / "hold/incomplete.jsonl"
 REVIEW = OUT / "review_queue.jsonl"
-POOL = ROOT / "distillation_mvp/candidates/validated.jsonl"
-E1 = ROOT / "distillation_mvp/data/E1/train.jsonl"
+import sys
+sys.path.insert(0, str(ROOT))
+from distillation_mvp.p3_guard import train_pool
 
 
 def compact(value):
@@ -33,24 +34,11 @@ def rows(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
 
 
-def e1_texts():
-    output = []
-    for row in rows(E1):
-        try:
-            payload = json.loads(row["messages"][1]["content"])
-        except (KeyError, TypeError, json.JSONDecodeError):
-            continue
-        output.append((row["id"], compact(payload.get("user_input", "")),
-                       tuple(compact(turn["content"]) for turn in payload.get("history", []))))
-    return output
-
-
 def main():
     new = rows(NEW)
     hold = rows(HOLD)
     review = rows(REVIEW)
-    pool = rows(POOL)
-    e1 = e1_texts()
+    pool = train_pool()
     report = {
         "review_queue_rows": len(review),
         "complete_family_rows": len(new),
@@ -61,15 +49,12 @@ def main():
     # 1. duplicates
     pool_keys = {(compact(row["user_input"]), tuple(compact(t["content"]) for t in row["history"]))
                  for row in pool}
-    e1_keys = {(text, history) for _, text, history in e1}
     everything = new + hold
     exact_pool = [row["id"] for row in everything
                   if (compact(row["user_input"]), tuple(compact(t["content"]) for t in row["history"])) in pool_keys]
-    exact_e1 = [row["id"] for row in everything
-                if (compact(row["user_input"]), tuple(compact(t["content"]) for t in row["history"])) in e1_keys]
     internal = [row["id"] for row in everything
                 if sum(compact(r["user_input"]) == compact(row["user_input"]) for r in everything) > 1]
-    report["exact_duplicates"] = {"vs_candidate_pool": exact_pool, "vs_e1_train": exact_e1, "internal": internal}
+    report["exact_duplicates"] = {"vs_e1_train": exact_pool, "internal": internal}
 
     # near duplicates against the training-side pool
     pool_texts = [compact(row["user_input"]) for row in pool]

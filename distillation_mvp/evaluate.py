@@ -17,7 +17,7 @@ from .dataset import EVAL_SCOPE, SPECIAL_SCOPES, valid_teacher_prediction
 from .model_loading import check_text_qwen, load_qwen, model_revision
 
 
-EXPERIMENTS = ("E0", "E1", "E2", "E3")
+EXPERIMENTS = ("E0", "E1", "E1+", "E1-control", "E1-C", "E2", "E3")
 MAX_NEW_TOKENS = 12
 
 
@@ -263,9 +263,9 @@ def main():
     parser.add_argument("--teacher-ledger", type=Path)
     parser.add_argument("--independent-gold", type=Path)
     parser.add_argument("--predictions", type=Path, help="Score existing JSONL without loading model weights.")
-    parser.add_argument("--model", default="Qwen/Qwen3-8B")
+    parser.add_argument("--model", default="Qwen/Qwen3-4B")
     parser.add_argument("--revision")
-    parser.add_argument("--quantization", choices=("none", "nf4"), default="nf4")
+    parser.add_argument("--quantization", choices=("none", "nf4"), default="none")
     parser.add_argument("--dtype", choices=("bf16", "fp16"), default="bf16")
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
@@ -278,7 +278,13 @@ def main():
             parser.error("E0 uses the base model")
         weights = adapter_weights(args.adapter)
         if args.experiment != "E0" and weights is None:
-            parser.error("E1-E3 require a local adapter with adapter_config.json and nonempty adapter weights")
+            parser.error("adapter evaluation requires adapter_config.json and nonempty adapter weights")
+        if args.experiment in ("E1-control", "E1-C"):
+            receipt = args.adapter / "run_manifest.json"
+            if not receipt.is_file() or not args.teacher_ledger:
+                parser.error("paired evaluation requires run_manifest.json and --teacher-ledger")
+            training = receipt.read_bytes()
+            weights_hash = sha256(weights)
     rows, digest = read_frozen(args.input, args.manifest)
     ledger = list(load_jsonl(args.teacher_ledger)) if args.teacher_ledger else []
     gold = list(load_jsonl(args.independent_gold)) if args.independent_gold else []
@@ -293,6 +299,12 @@ def main():
                          "revision": args.revision, "adapter": str(args.adapter) if args.adapter else None})
         if weights is not None:
             metadata["adapter_sha256"] = sha256(weights)
+        if args.experiment in ("E1-control", "E1-C"):
+            if receipt.read_bytes() != training or weights_hash != metadata["adapter_sha256"]:
+                raise ValueError("adapter changed during evaluation")
+            metadata.update(run_spec=json.loads(training)["run_spec"],
+                            run_manifest_sha256=hashlib.sha256(training).hexdigest(),
+                            system_prompt_sha256=hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest())
     report, traces, diagnostics = evaluate(rows, predictions, ledger, gold)
     report.update({"experiment": args.experiment, "evaluation_sha256": digest,
                    "policy_version": POLICY_VERSION, **metadata})

@@ -70,6 +70,17 @@ class TrainingContractTest(unittest.TestCase):
                 load_tokenized_dataset(dataset, self.tokenizer, 2048)
             self.assertEqual(len(load_tokenized_dataset(dataset, self.tokenizer, 2048, allow_fixture=True)), 1)
 
+    def test_human_reviewed_rows_need_their_provenance(self):
+        reviewed = {**self.sft, "label_state": "human_reviewed",
+                    "human_review": {"annotator": "nayang", "review_batch_id": "divergence-review-20261208"}}
+        with tempfile.TemporaryDirectory() as directory:
+            dataset = Path(directory) / "train.jsonl"
+            write_jsonl(dataset, [reviewed])
+            self.assertEqual(len(load_tokenized_dataset(dataset, self.tokenizer, 2048)), 1)
+            write_jsonl(dataset, [{**reviewed, "human_review": {"review_batch_id": "divergence-review-20261208"}}])
+            with self.assertRaisesRegex(ValueError, "train.jsonl:1:.*requires teacher_pseudo"):
+                load_tokenized_dataset(dataset, self.tokenizer, 2048)
+
 
 class EvaluationContractTest(unittest.TestCase):
     def test_frozen_eval_rejects_file_tampering(self):

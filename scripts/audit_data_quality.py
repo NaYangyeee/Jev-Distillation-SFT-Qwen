@@ -22,8 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "distillation_mvp/tasks/generation-v1/output/claude"
 GPT = ROOT / "distillation_mvp/tasks/generation-v1/output/gpt"
-POOL = ROOT / "distillation_mvp/candidates/validated.jsonl"
-E1 = ROOT / "distillation_mvp/data/E1/train.jsonl"
+import sys
+sys.path.insert(0, str(ROOT))
+from distillation_mvp.p3_guard import train_pool
 
 # ── unified statistic definitions ────────────────────────────────────────────
 # row                : one candidate record
@@ -70,18 +71,6 @@ def strip_text(value):
 
 def rows(path):
     return [json.loads(line) for line in Path(path).read_text(encoding="utf-8-sig").splitlines() if line.strip()]
-
-
-def e1_inputs():
-    output = []
-    for row in rows(E1):
-        try:
-            payload = json.loads(row["messages"][1]["content"])
-        except (KeyError, TypeError, json.JSONDecodeError):
-            continue
-        output.append({"id": row["id"], "user_input": payload.get("user_input", ""),
-                       "history": payload.get("history", [])})
-    return output
 
 
 # ── character n-gram TF-IDF cosine ───────────────────────────────────────────
@@ -208,8 +197,7 @@ def main():
     claude = claude_rows()
     gpt = rows(GPT / "train-v1-part1.jsonl")
     gpt_hold = rows(GPT / "hold/incomplete.jsonl")
-    pool = rows(POOL)
-    e1 = e1_inputs()
+    e1 = train_pool()
     labels = ("triage", "preconsult", "info", "other")
 
     report = {"scope": args.scope, "policy_version": "jev-mvp-f1f6-v1"}
@@ -250,12 +238,11 @@ def main():
     report["stats"] = {
         "claude_tranche": stats(claude, lambda row: row["proposal"]),
         "gpt_tranche": stats(gpt + gpt_hold, lambda row: row["proposal"]),
-        "candidate_pool_1200": stats(pool, lambda row: row["proposal"]),
+        "e1_training_only": stats(e1, lambda row: row["proposal"]),
     }
 
     # ── cross-source duplication ──
     references = (
-        [row["user_input"] for row in pool] +
         [row["user_input"] for row in e1] +
         [row["user_input"] for row in gpt + gpt_hold]
     )
@@ -263,7 +250,7 @@ def main():
     hits = cosine_matrix(targets, references, 0.80)
     report["cross_source_duplication"] = {
         "threshold": 0.80,
-        "compared_against": {"candidate_pool": len(pool), "e1_train": len(e1),
+        "compared_against": {"e1_train": len(e1),
                               "gpt_tranche": len(gpt) + len(gpt_hold)},
         "claude_rows_over_threshold": len(hits),
         "claude_rows_compared": len(targets),

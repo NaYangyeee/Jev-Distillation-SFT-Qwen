@@ -1,0 +1,205 @@
+{
+  "admitted": 144,
+  "audit_basis": "Model identity checked against pinned receipts, not provider attestation.",
+  "challenges_excluded": {
+    "clarify": 3,
+    "high_risk": 3
+  },
+  "classification_pending": 216,
+  "complete_by_id": 216,
+  "exact_input_duplicates": 0,
+  "family_screen": "agent_review",
+  "history_or_context_errors": {},
+  "hold_incomplete": [],
+  "human_approved": 0,
+  "inputs": {
+    "configs/claude_r1_receipt.json": "4712437037fa8875a6cfbc7e7322e26e3cd8735bb00e1f42873a16c5bbc922a0",
+    "configs/claude_r1_review.jsonl": "bee585587c1da2c48cadb65e06405a06860f707ac40e965e1f9f564cbc02b922",
+    "configs/p3_exclusions.json": "81a1a7f6ac34bb7b5536e1c4f1f5dd8f617caa487484f957166d3284a9f51dc8",
+    "configs/p3_family_screen.json": "511ea15833dc3bf6b91821a2bd44f1fa7e74f86ec1401d7d4ed95dab54ff1385",
+    "data/E1/manifest.json": "86a5b05802c36533f014bdd2057594784ae04eb7826eac0798d81ea8c1619285",
+    "eval/manifest.json": "80cf050d41df162eae70980226b52977a33f69959e8e84d1899bc7b88d6b6dfa",
+    "policy.json": "039b500c513aa18ca35f17c85967c1f207fa4359ffa35f8e24e6a3f62c3950a2",
+    "tasks/generation-v1/claude.jsonl": "90caba09415b615e580ce15d273d1608bcc8965e0ddb23e55b348ccf969de401",
+    "tasks/generation-v1/gpt.jsonl": "67de979f861270705c6677c2f05554c498b9543af62440783a3535e3617d4ac3",
+    "tasks/generation-v1/output/claude/clarify.jsonl": "7aabe622f39a3fe6e8a85dd56490fd50e93a0b1e343049b6c9050ee27d0280cc",
+    "tasks/generation-v1/output/claude/high_risk.jsonl": "159d4608b9c4ea8f575ab8073fa83f7420c4a586bd08d90d63805bd82c93e57d",
+    "tasks/generation-v1/output/claude/hold/incomplete.jsonl": "b9f0ed312f194ef2f58dee77f881389c1ca055a743ce4413c6168d7cf99a6009",
+    "tasks/generation-v1/output/claude/quality-part2.json": "c72450f9f580eb7181ee4e41c237a0aa5b705b06e9698e1267180ab0a278de70",
+    "tasks/generation-v1/output/claude/quality.json": "0117a1819b4d871941ba2fedfa61eb0f2b4f0d690781d89eae27abf0b0ab67fa",
+    "tasks/generation-v1/output/claude/review_queue-part2.jsonl": "3884a88fe29117c14f96be1e4fbe26d7141d3e18b7a84a66e3c9c51dd479177f",
+    "tasks/generation-v1/output/claude/review_queue.jsonl": "98658a86e28121095f5553fb627b64de625523d54113957ba8d94a368a54afad",
+    "tasks/generation-v1/output/claude/train-v1-part1.jsonl": "65c6e0dfb922f6834a12d122ea1c5f99b4448b759340d1e76d2898b7714264f5",
+    "tasks/generation-v1/output/claude/train-v1-part2.jsonl": "2ecfab5104f17e3e0165a72694951fea83f378cee02bc2eabecb1c4372d14d61",
+    "tasks/generation-v1/output/gpt/hold/incomplete.jsonl": "e13a7374d2ce7b4a3e49f1f217145d1e158c4fec8412d281ba906e0d1b6b8cff",
+    "tasks/generation-v1/output/gpt/quality.json": "1cf17cab178545c3c2c28cb8763a4546e4f798ba12d8955b1ace8a256b576397",
+    "tasks/generation-v1/output/gpt/review_queue.jsonl": "407f0aaf0b589f860c9bbfbdc89b37ce5bf750da7e9b2303a756364bc5926b61",
+    "tasks/generation-v1/output/gpt/train-v1-part1.jsonl": "25e78a84088cb6931811291cf2c242c1e1e5be6505fefe849ef169265a1fff99",
+    "tasks/generation-v1/policy.json": "57f4035f0134cc8115eebaab080d95c7db1d135dfdf4d1bb80dea25c0d1020de",
+    "tasks/generation-v1/revisions/claude-v2/changes.jsonl": "2de74570a0f92e3d9fb6dc221f025ce76e874b27deeec17532f03c89481d0e06",
+    "tasks/generation-v1/revisions/claude-v2/diff.md": "7b3ab47cb53bb942b58a5e037cb75b3f2effe212727b28773e69e60083fcdcbf",
+    "tasks/generation-v1/revisions/claude-v2/manifest.json": "cab5b02b0d838010bb45493a4e96444ae72eac956bad15f341c1f6ed898da127",
+    "tasks/generation-v1/revisions/claude-v2/provenance.json": "cefefbc1fee300fcb4ded37000c01707b5127de6ecb3dd74d332e70f5ea6f0cb",
+    "tasks/generation-v1/revisions/claude-v2/review_queue.jsonl": "6a3a03d313c77f525216be9cb6a16382fa26230a6a2e15179b14f8a05c3e0d02",
+    "tasks/generation-v1/revisions/claude-v2/revision_log.jsonl": "bfcc706a1e110615d5694f7aee882d941e7fc07ebad4443400d937c448bc99c4",
+    "tasks/generation-v1/revisions/claude-v2/sha256.json": "fcc53dc4c84bd18bac3b4d0adf5c5af17e2891f6362bb8503dfb8c35ec467d05",
+    "tasks/generation-v1/revisions/claude-v2/train-v1.jsonl": "e656d9a4efa9a84347add459695c3ba760a688d1c5a3f8cec82664f34bb72653",
+    "tasks/generation-v1/supplements/gpt/quality-part2.json": "9cc02c6d65ac4fea6c8c3294d4a958c291d7ca36100d5c4b8d5321d2bc83abff",
+    "tasks/generation-v1/supplements/gpt/review_queue-108.jsonl": "a07279b36823f42da76fceeb8e9b82fe27b56c83ec6f2eb25a14e47dd96aa4ed",
+    "tasks/generation-v1/supplements/gpt/review_queue-part2.jsonl": "c3d93f34deaa066ebbae7f4f60964802104872ddc2edea7f19e89eec4a2ae623",
+    "tasks/generation-v1/supplements/gpt/train-v1-part2.jsonl": "da8c9c6e58f33c80479010b499928c4e54464933649a4918a180ccaaadd8c41d"
+  },
+  "jev_offline": 144,
+  "live_calls": 0,
+  "near_algorithm": "NFKC, compact, character bigram set Dice on turn + dialogue",
+  "near_hits": [],
+  "near_threshold": 0.8,
+  "outputs": {
+    "admitted.jsonl": {
+      "rows": 144,
+      "sha256": "e5e658558d38a827bc20ecaf1b3fb536bd01fb0c019518e2160d8937b80b8895"
+    },
+    "clarify.jsonl": {
+      "rows": 3,
+      "sha256": "c3f50193a42fe1c636b80175c92146758cbafe04551239c162968fe88f850b24"
+    },
+    "high_risk.jsonl": {
+      "rows": 3,
+      "sha256": "88c9d5c4ec9b2ad69503811713c516d6060d163649b7556bad298ebf11146cc1"
+    },
+    "pending_review.jsonl": {
+      "rows": 144,
+      "sha256": "e5e658558d38a827bc20ecaf1b3fb536bd01fb0c019518e2160d8937b80b8895"
+    },
+    "quarantine.jsonl": {
+      "rows": 24,
+      "sha256": "bf8b3cdc78f955d90f55b411508b2198a8f067d0deca2e65ae084821d27d1c54"
+    },
+    "quarantined_rows.jsonl": {
+      "rows": 72,
+      "sha256": "a144cb35b36a0b4381dc5ba160008a4e782828a0134ebaee61c7a041d531f7ee"
+    },
+    "reviewable.jsonl": {
+      "rows": 144,
+      "sha256": "e5e658558d38a827bc20ecaf1b3fb536bd01fb0c019518e2160d8937b80b8895"
+    }
+  },
+  "pending_review": 144,
+  "pending_review_basis": "All admitted rows await a new blinded review. No training approval.",
+  "pending_withheld_from_jev": 72,
+  "policy_version": "jev-mvp-f1f6-v1",
+  "quarantine": 72,
+  "quarantined_families": 24,
+  "reason_families": {
+    "clarification_review": 2,
+    "history_context_review": 3,
+    "risk_review": 1,
+    "scenario_drift_review": 6,
+    "tag_review": 1,
+    "unchanged_input_reassigned_model": 20
+  },
+  "repeat_variant1_not_counted": 8,
+  "review_status_pending": 216,
+  "reviewable": 144,
+  "revision": {
+    "changed_fields": {
+      "context": 2,
+      "generator_model": 96,
+      "history": 29,
+      "tags": 37,
+      "user_input": 76
+    },
+    "replacement_rows": 96,
+    "reviewed_families": 32,
+    "source_conflicts": 20,
+    "unresolved_families": 24,
+    "version": "claude-r1"
+  },
+  "schema": "p3-intake-v3",
+  "semantic_uniqueness_proven": false,
+  "sides": {
+    "claude": {
+      "admitted": 36,
+      "candidates": 108,
+      "complete_by_id": 108,
+      "families": 36,
+      "history": {
+        "assistant": 22,
+        "empty": 62,
+        "user assistant": 24
+      },
+      "jev_offline": 36,
+      "models": {
+        "MiniMax-M3": 104,
+        "MiniMax-M3.1-Flash": 4
+      },
+      "pending_review": 36,
+      "proposals": {
+        "info": 27,
+        "other": 27,
+        "preconsult": 27,
+        "triage": 27
+      },
+      "quarantine": 72,
+      "reviewable": 36,
+      "stage_by_proposal": {
+        "absent/info": 15,
+        "absent/other": 27,
+        "absent/triage": 27,
+        "preconsulting/preconsult": 21,
+        "registered/info": 6,
+        "registered/preconsult": 6,
+        "unregistered/info": 6
+      }
+    },
+    "gpt": {
+      "admitted": 108,
+      "candidates": 108,
+      "complete_by_id": 108,
+      "families": 36,
+      "history": {
+        "empty": 8,
+        "user assistant": 90,
+        "user assistant user assistant": 10
+      },
+      "jev_offline": 108,
+      "models": {
+        "GPT-6 (Codex)": 108
+      },
+      "pending_review": 108,
+      "proposals": {
+        "info": 27,
+        "other": 27,
+        "preconsult": 27,
+        "triage": 27
+      },
+      "quarantine": 0,
+      "reviewable": 108,
+      "stage_by_proposal": {
+        "absent/info": 4,
+        "absent/other": 9,
+        "absent/preconsult": 3,
+        "absent/triage": 4,
+        "preconsulting/info": 7,
+        "preconsulting/other": 5,
+        "preconsulting/preconsult": 6,
+        "preconsulting/triage": 5,
+        "registered/info": 7,
+        "registered/other": 4,
+        "registered/preconsult": 9,
+        "registered/triage": 9,
+        "unknown/info": 5,
+        "unknown/other": 5,
+        "unknown/preconsult": 5,
+        "unknown/triage": 4,
+        "unregistered/info": 4,
+        "unregistered/other": 4,
+        "unregistered/preconsult": 4,
+        "unregistered/triage": 5
+      }
+    }
+  },
+  "teacher_pseudo": 0,
+  "trainable": 0,
+  "training_comparison_rows": 999
+}

@@ -67,7 +67,13 @@ def load_tokenized_dataset(path, tokenizer, max_length, *, allow_fixture=False):
             if line.strip():
                 try:
                     row = json.loads(line)
-                    if "messages" in row:
+                    if ("evidence" in row or "teachers" in row
+                            or row.get("teacher_source") in ("p3_three_teacher", "p3_fixture")
+                            or row.get("label_state") in ("teacher_consensus", "human_adjudicated")):
+                        from distillation_mvp.p3_dataset import verify_sft
+
+                        verify_sft(row, allow_fixture=allow_fixture)
+                    elif "messages" in row:
                         label_state = row.get("label_state")
                         source = row.get("teacher_source")
                         is_live = label_state == "teacher_pseudo" and source == "jev_live"
@@ -139,15 +145,15 @@ def tokenizer_report(paths, encoded, tokenizer, max_length):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--model", default="Qwen/Qwen3-8B")
+    p.add_argument("--model", default="Qwen/Qwen3-4B")
     p.add_argument("--revision", default=None)
-    p.add_argument("--quantization", default="nf4", choices=("none", "nf4"))
+    p.add_argument("--quantization", default="none", choices=("none", "nf4"))
     p.add_argument("--dtype", default="bf16", choices=("bf16", "fp16"))
     p.add_argument("--train", required=True)
     p.add_argument("--dev", required=True)
     p.add_argument("--data-manifest", type=Path, help="Verify SHA-256 against a versioned SFT export.")
-    p.add_argument("--output", default="checkpoints/qwen3-8b-intent")
-    p.add_argument("--max-length", type=int, default=1024)
+    p.add_argument("--output", default="checkpoints/qwen3-4b-intent")
+    p.add_argument("--max-length", type=int, default=256)
     p.add_argument("--epochs", type=float, default=2)
     p.add_argument("--max-steps", type=int, default=-1)
     p.add_argument("--eval-steps", type=int, default=None, help="Evaluate every N optimizer steps instead of once per epoch.")
@@ -235,6 +241,8 @@ def main():
     arguments = {key: value for key, value in vars(a).items() if key not in excluded_arguments}
     source_root = Path(__file__).resolve().parent
     source_paths = ("train_qlora.py", "distillation_mvp/model_loading.py", "distillation_mvp/training_runtime.py")
+    source_paths += ("distillation_mvp/p3_consensus.py", "distillation_mvp/p3_dataset.py",
+                     "distillation_mvp/p3_providers.py", "distillation_mvp/contract.py")
     run_spec = {
         "arguments": arguments, "model_commit": resolved_revision,
         "model_config_sha256": hashlib.sha256(config.to_json_string(use_diff=False).encode()).hexdigest(),

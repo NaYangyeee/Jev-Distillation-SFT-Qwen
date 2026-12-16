@@ -1,0 +1,41 @@
+{
+  "policy_version": "jev-mvp-f1f6-v1",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "quantization": "none",
+  "dtype": "bf16",
+  "training": {
+    "max_length": 256,
+    "epochs": 2,
+    "rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "v_proj"],
+    "learning_rate": 0.0001,
+    "micro_batch_size": 1,
+    "gradient_accumulation": 32,
+    "optimizer": "adamw_torch",
+    "seed": 20261118,
+    "logging_steps": 1,
+    "save_steps": 10
+  },
+  "arms": {
+    "E0": null,
+    "E1": "data/E1/train.jsonl",
+    "E1+": "data/E1plus/train.jsonl"
+  },
+  "dev": {
+    "partition": "dev-v2",
+    "per_final_label": 25,
+    "variants_per_family": 1
+  },
+  "sha256": {
+    "reports/project03_20261215/dev_v2_scenario_matrix.json": "a30f1a92cfb576b071e4be4656cc4c075a1fc5069f787fffff517aeaee17cc04",
+    "tasks/generation-v1/output/claude/review_queue-part2.jsonl": "3884a88fe29117c14f96be1e4fbe26d7141d3e18b7a84a66e3c9c51dd479177f",
+    "policy.json": "039b500c513aa18ca35f17c85967c1f207fa4359ffa35f8e24e6a3f62c3950a2",
+    "data/E1/manifest.json": "86a5b05802c36533f014bdd2057594784ae04eb7826eac0798d81ea8c1619285",
+    "eval/manifest.json": "80cf050d41df162eae70980226b52977a33f69959e8e84d1899bc7b88d6b6dfa",
+    "tasks/generation-v1/output/gpt/review_queue.jsonl": "407f0aaf0b589f860c9bbfbdc89b37ce5bf750da7e9b2303a756364bc5926b61",
+    "tasks/generation-v1/output/claude/review_queue.jsonl": "98658a86e28121095f5553fb627b64de625523d54113957ba8d94a368a54afad"
+  }
+}

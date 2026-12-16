@@ -1,0 +1,53 @@
+{
+  "admission_sha256": "e5e658558d38a827bc20ecaf1b3fb536bd01fb0c019518e2160d8937b80b8895",
+  "authorized_attempts": 0,
+  "challenges_excluded": {
+    "clarify": 3,
+    "high_risk": 3
+  },
+  "e1_manifest_sha256": "86a5b05802c36533f014bdd2057594784ae04eb7826eac0798d81ea8c1619285",
+  "e1_train": {
+    "rows": 999,
+    "sha256": "7938fc2e84b7dcedf37d2e3fa3ee6eb7c69c3ced1bf7708c5a3be65c6a695926"
+  },
+  "e1plus_rows_if_all_approved": 1143,
+  "families": 48,
+  "generator_models": {
+    "GPT-6 (Codex)": 108,
+    "MiniMax-M3": 32,
+    "MiniMax-M3.1-Flash": 4
+  },
+  "gpu_runs": 0,
+  "intake_manifest_sha256": "b827dbb044e26b073ca26032502a24fae9b38651cce6a28de68dd952557a786a",
+  "jev_manifest_sha256": "346e2c9cb113f64fe21d529752c5be0efc05044a4e7b4655fe22791ff2a9c85a",
+  "kind": "p3_e1plus_offline_plan",
+  "live_attempts": 0,
+  "outputs": {
+    "budget.json": {
+      "rows": 1,
+      "sha256": "4f1ddd23a34e872672d34b8de4fa3ba263806d74e4f2360819a47b03279632a0"
+    },
+    "experiments.json": {
+      "rows": 1,
+      "sha256": "1c900165940ecf3b2e19893d06e237763a562673fa1a0364c3d8b48f86d2caa2"
+    },
+    "human_evaluation.json": {
+      "rows": 1,
+      "sha256": "10e3cc0c86c53b6cdadbe56e506b51cc13803b0806048498533d37ee4d5fcab1"
+    },
+    "pending.jsonl": {
+      "rows": 144,
+      "sha256": "2e4cbe6def9c2e0b578765d9e75a5a9f3f647189a698c4b0de6172c3a94011e7"
+    }
+  },
+  "pending_jev": 144,
+  "policy_sha256": "039b500c513aa18ca35f17c85967c1f207fa4359ffa35f8e24e6a3f62c3950a2",
+  "policy_version": "jev-mvp-f1f6-v1",
+  "published_dev_sha256": null,
+  "published_train_sha256": null,
+  "quarantined": 72,
+  "status": "plan_only",
+  "system_prompt_sha256": "639e500fa76ff8370f193f1df6fb9bd8390fba2257615a0ba760a7bc1a8620ba",
+  "trainable_additions": 0,
+  "version": "p3-intake-v3-e5e658558d38"
+}

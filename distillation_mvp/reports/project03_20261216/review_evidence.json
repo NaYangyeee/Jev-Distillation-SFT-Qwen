@@ -1,0 +1,68 @@
+{
+  "admission_sha256": "e5e658558d38a827bc20ecaf1b3fb536bd01fb0c019518e2160d8937b80b8895",
+  "training_labels": 0,
+  "independent_human_gold": 0,
+  "legacy_exposed": 100,
+  "legacy_reused_as_blind": 0,
+  "reviewer_identity": "declared_only",
+  "supplementary_prior_admission_sha256": "f8d43beb039f4a43c75f9a6b373534b32cc4c248c8f338d642f593fc7d19aada",
+  "gpt_supplementary": {
+    "rows": 108,
+    "agreed": 108,
+    "disagreements": 0,
+    "dispositions": {
+      "classify": 108
+    },
+    "reviewer_model": "GPT-6 (Codex)",
+    "cross_model": false,
+    "same_model": true,
+    "independent_accuracy": null,
+    "trainable": 0,
+    "policy_version": "jev-mvp-f1f6-v1",
+    "proposal_to_review": {
+      "triage->triage": 27,
+      "info->info": 27,
+      "preconsult->preconsult": 27,
+      "other->other": 27
+    },
+    "review_type": "agent_review",
+    "reviewer_identity": "declared_only",
+    "issue_complete": true,
+    "reviews_sha256": "c65a028985bcb170668fdd857071c81868d90eeb373acd6897c3beea8e63a348",
+    "summary_sha256": "897d401e9a87e714dcafbfa792e61f05ba5a89545649eb97f71e6c5cee678fcf",
+    "matched_by_id_and_input_fingerprint": 108
+  },
+  "claude_cross": {
+    "rows": 36,
+    "agreed": 36,
+    "disagreements": 0,
+    "dispositions": {
+      "classify": 36
+    },
+    "reviewer_model": "GPT-6 (Codex)",
+    "cross_model": true,
+    "same_model": false,
+    "independent_accuracy": null,
+    "trainable": 0,
+    "policy_version": "jev-mvp-f1f6-v1",
+    "proposal_to_review": {
+      "triage->triage": 18,
+      "info->info": 3,
+      "preconsult->preconsult": 12,
+      "other->other": 3
+    },
+    "review_type": "agent_review",
+    "reviewer_identity": "declared_only",
+    "issue_complete": true,
+    "reviews_sha256": "c483ddbdc76eca436b352f1ad1dda8dff8360e4e3a213cf5bdf065a9c478f186",
+    "summary_sha256": "76d8d91db2cc6f1d1f732e2300d8657070a9d6783c47c591f2da4346dd06cf07",
+    "matched_by_id_and_input_fingerprint": 36
+  },
+  "gpt_cross": {
+    "issued": 108,
+    "shards": 3,
+    "intended_reviewer_model": "MiniMax-M3.1-Flash",
+    "returned": 0,
+    "status": "not_sent"
+  }
+}

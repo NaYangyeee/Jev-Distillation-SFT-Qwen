@@ -1,0 +1,1375 @@
+{
+  "scope": "Coverage and shortcut diagnostics only. Proposals are not labels.",
+  "by_subset": {
+    "all": {
+      "total": 216,
+      "families": 72,
+      "proposals": {
+        "info": 54,
+        "preconsult": 54,
+        "other": 54,
+        "triage": 54
+      },
+      "stage": {
+        "absent": {
+          "rows": 89,
+          "by_label": {
+            "info": 19,
+            "triage": 31,
+            "other": 36,
+            "preconsult": 3
+          },
+          "share": {
+            "triage": 0.3483,
+            "preconsult": 0.0337,
+            "info": 0.2135,
+            "other": 0.4045
+          }
+        },
+        "registered": {
+          "rows": 41,
+          "by_label": {
+            "preconsult": 15,
+            "other": 4,
+            "triage": 9,
+            "info": 13
+          },
+          "share": {
+            "triage": 0.2195,
+            "preconsult": 0.3659,
+            "info": 0.3171,
+            "other": 0.0976
+          }
+        },
+        "unregistered": {
+          "rows": 23,
+          "by_label": {
+            "other": 4,
+            "info": 10,
+            "triage": 5,
+            "preconsult": 4
+          },
+          "share": {
+            "triage": 0.2174,
+            "preconsult": 0.1739,
+            "info": 0.4348,
+            "other": 0.1739
+          }
+        },
+        "preconsulting": {
+          "rows": 44,
+          "by_label": {
+            "preconsult": 27,
+            "triage": 5,
+            "other": 5,
+            "info": 7
+          },
+          "share": {
+            "triage": 0.1136,
+            "preconsult": 0.6136,
+            "info": 0.1591,
+            "other": 0.1136
+          }
+        },
+        "unknown": {
+          "rows": 19,
+          "by_label": {
+            "other": 5,
+            "info": 5,
+            "preconsult": 5,
+            "triage": 4
+          },
+          "share": {
+            "triage": 0.2105,
+            "preconsult": 0.2632,
+            "info": 0.2632,
+            "other": 0.2632
+          }
+        }
+      },
+      "history_length": {
+        "2": {
+          "rows": 114,
+          "by_label": {
+            "info": 31,
+            "preconsult": 29,
+            "triage": 29,
+            "other": 25
+          },
+          "share": {
+            "triage": 0.2544,
+            "preconsult": 0.2544,
+            "info": 0.2719,
+            "other": 0.2193
+          }
+        },
+        "4": {
+          "rows": 10,
+          "by_label": {
+            "preconsult": 2,
+            "other": 3,
+            "triage": 2,
+            "info": 3
+          },
+          "share": {
+            "triage": 0.2,
+            "preconsult": 0.2,
+            "info": 0.3,
+            "other": 0.3
+          }
+        },
+        "0": {
+          "rows": 70,
+          "by_label": {
+            "triage": 23,
+            "preconsult": 4,
+            "other": 26,
+            "info": 17
+          },
+          "share": {
+            "triage": 0.3286,
+            "preconsult": 0.0571,
+            "info": 0.2429,
+            "other": 0.3714
+          }
+        },
+        "1": {
+          "rows": 22,
+          "by_label": {
+            "preconsult": 19,
+            "info": 3
+          },
+          "share": {
+            "preconsult": 0.8636,
+            "info": 0.1364
+          }
+        }
+      },
+      "admin_keyword": {
+        "info": {
+          "rows": 54,
+          "with_term": 20,
+          "rate": 0.3704
+        },
+        "other": {
+          "rows": 54,
+          "with_term": 11,
+          "rate": 0.2037
+        },
+        "preconsult": {
+          "rows": 54,
+          "with_term": 1,
+          "rate": 0.0185
+        },
+        "triage": {
+          "rows": 54,
+          "with_term": 4,
+          "rate": 0.0741
+        }
+      },
+      "symptom_keyword": {
+        "info": {
+          "rows": 54,
+          "with_term": 5,
+          "rate": 0.0926
+        },
+        "other": {
+          "rows": 54,
+          "with_term": 1,
+          "rate": 0.0185
+        },
+        "preconsult": {
+          "rows": 54,
+          "with_term": 34,
+          "rate": 0.6296
+        },
+        "triage": {
+          "rows": 54,
+          "with_term": 40,
+          "rate": 0.7407
+        }
+      },
+      "tags": {
+        "colloquial": 105,
+        "asr": 52,
+        "multi_turn": 100,
+        "ellipsis": 59,
+        "negation": 48,
+        "symptom": 61,
+        "correction": 24,
+        "hard_negative": 74,
+        "context_switch": 41,
+        "multi_intent": 31,
+        "typo": 6
+      }
+    },
+    "admitted": {
+      "total": 144,
+      "families": 48,
+      "proposals": {
+        "info": 30,
+        "preconsult": 39,
+        "other": 30,
+        "triage": 45
+      },
+      "stage": {
+        "absent": {
+          "rows": 41,
+          "by_label": {
+            "info": 4,
+            "triage": 22,
+            "other": 12,
+            "preconsult": 3
+          },
+          "share": {
+            "triage": 0.5366,
+            "preconsult": 0.0732,
+            "info": 0.0976,
+            "other": 0.2927
+          }
+        },
+        "registered": {
+          "rows": 35,
+          "by_label": {
+            "preconsult": 12,
+            "other": 4,
+            "triage": 9,
+            "info": 10
+          },
+          "share": {
+            "triage": 0.2571,
+            "preconsult": 0.3429,
+            "info": 0.2857,
+            "other": 0.1143
+          }
+        },
+        "unregistered": {
+          "rows": 17,
+          "by_label": {
+            "other": 4,
+            "info": 4,
+            "triage": 5,
+            "preconsult": 4
+          },
+          "share": {
+            "triage": 0.2941,
+            "preconsult": 0.2353,
+            "info": 0.2353,
+            "other": 0.2353
+          }
+        },
+        "preconsulting": {
+          "rows": 32,
+          "by_label": {
+            "preconsult": 15,
+            "triage": 5,
+            "other": 5,
+            "info": 7
+          },
+          "share": {
+            "triage": 0.1562,
+            "preconsult": 0.4688,
+            "info": 0.2188,
+            "other": 0.1562
+          }
+        },
+        "unknown": {
+          "rows": 19,
+          "by_label": {
+            "other": 5,
+            "info": 5,
+            "preconsult": 5,
+            "triage": 4
+          },
+          "share": {
+            "triage": 0.2105,
+            "preconsult": 0.2632,
+            "info": 0.2632,
+            "other": 0.2632
+          }
+        }
+      },
+      "history_length": {
+        "2": {
+          "rows": 93,
+          "by_label": {
+            "info": 22,
+            "preconsult": 26,
+            "triage": 23,
+            "other": 22
+          },
+          "share": {
+            "triage": 0.2473,
+            "preconsult": 0.2796,
+            "info": 0.2366,
+            "other": 0.2366
+          }
+        },
+        "4": {
+          "rows": 10,
+          "by_label": {
+            "preconsult": 2,
+            "other": 3,
+            "triage": 2,
+            "info": 3
+          },
+          "share": {
+            "triage": 0.2,
+            "preconsult": 0.2,
+            "info": 0.3,
+            "other": 0.3
+          }
+        },
+        "0": {
+          "rows": 32,
+          "by_label": {
+            "triage": 20,
+            "preconsult": 2,
+            "other": 5,
+            "info": 5
+          },
+          "share": {
+            "triage": 0.625,
+            "preconsult": 0.0625,
+            "info": 0.1562,
+            "other": 0.1562
+          }
+        },
+        "1": {
+          "rows": 9,
+          "by_label": {
+            "preconsult": 9
+          },
+          "share": {
+            "preconsult": 1.0
+          }
+        }
+      },
+      "admin_keyword": {
+        "info": {
+          "rows": 30,
+          "with_term": 10,
+          "rate": 0.3333
+        },
+        "other": {
+          "rows": 30,
+          "with_term": 8,
+          "rate": 0.2667
+        },
+        "preconsult": {
+          "rows": 39,
+          "with_term": 1,
+          "rate": 0.0256
+        },
+        "triage": {
+          "rows": 45,
+          "with_term": 2,
+          "rate": 0.0444
+        }
+      },
+      "symptom_keyword": {
+        "info": {
+          "rows": 30,
+          "with_term": 2,
+          "rate": 0.0667
+        },
+        "other": {
+          "rows": 30,
+          "with_term": 1,
+          "rate": 0.0333
+        },
+        "preconsult": {
+          "rows": 39,
+          "with_term": 25,
+          "rate": 0.641
+        },
+        "triage": {
+          "rows": 45,
+          "with_term": 31,
+          "rate": 0.6889
+        }
+      },
+      "tags": {
+        "colloquial": 86,
+        "asr": 40,
+        "multi_turn": 100,
+        "ellipsis": 44,
+        "negation": 40,
+        "symptom": 61,
+        "correction": 24,
+        "hard_negative": 59,
+        "context_switch": 32,
+        "multi_intent": 17,
+        "typo": 6
+      }
+    },
+    "quarantined": {
+      "total": 72,
+      "families": 24,
+      "proposals": {
+        "triage": 9,
+        "preconsult": 15,
+        "info": 24,
+        "other": 24
+      },
+      "stage": {
+        "absent": {
+          "rows": 48,
+          "by_label": {
+            "triage": 9,
+            "info": 15,
+            "other": 24
+          },
+          "share": {
+            "triage": 0.1875,
+            "info": 0.3125,
+            "other": 0.5
+          }
+        },
+        "preconsulting": {
+          "rows": 12,
+          "by_label": {
+            "preconsult": 12
+          },
+          "share": {
+            "preconsult": 1.0
+          }
+        },
+        "registered": {
+          "rows": 6,
+          "by_label": {
+            "preconsult": 3,
+            "info": 3
+          },
+          "share": {
+            "preconsult": 0.5,
+            "info": 0.5
+          }
+        },
+        "unregistered": {
+          "rows": 6,
+          "by_label": {
+            "info": 6
+          },
+          "share": {
+            "info": 1.0
+          }
+        }
+      },
+      "history_length": {
+        "0": {
+          "rows": 38,
+          "by_label": {
+            "triage": 3,
+            "preconsult": 2,
+            "info": 12,
+            "other": 21
+          },
+          "share": {
+            "triage": 0.0789,
+            "preconsult": 0.0526,
+            "info": 0.3158,
+            "other": 0.5526
+          }
+        },
+        "2": {
+          "rows": 21,
+          "by_label": {
+            "triage": 6,
+            "preconsult": 3,
+            "info": 9,
+            "other": 3
+          },
+          "share": {
+            "triage": 0.2857,
+            "preconsult": 0.1429,
+            "info": 0.4286,
+            "other": 0.1429
+          }
+        },
+        "1": {
+          "rows": 13,
+          "by_label": {
+            "preconsult": 10,
+            "info": 3
+          },
+          "share": {
+            "preconsult": 0.7692,
+            "info": 0.2308
+          }
+        }
+      },
+      "admin_keyword": {
+        "info": {
+          "rows": 24,
+          "with_term": 10,
+          "rate": 0.4167
+        },
+        "other": {
+          "rows": 24,
+          "with_term": 3,
+          "rate": 0.125
+        },
+        "preconsult": {
+          "rows": 15,
+          "with_term": 0,
+          "rate": 0.0
+        },
+        "triage": {
+          "rows": 9,
+          "with_term": 2,
+          "rate": 0.2222
+        }
+      },
+      "symptom_keyword": {
+        "info": {
+          "rows": 24,
+          "with_term": 3,
+          "rate": 0.125
+        },
+        "other": {
+          "rows": 24,
+          "with_term": 0,
+          "rate": 0.0
+        },
+        "preconsult": {
+          "rows": 15,
+          "with_term": 9,
+          "rate": 0.6
+        },
+        "triage": {
+          "rows": 9,
+          "with_term": 9,
+          "rate": 1.0
+        }
+      },
+      "tags": {
+        "context_switch": 9,
+        "colloquial": 19,
+        "negation": 8,
+        "ellipsis": 15,
+        "multi_intent": 14,
+        "asr": 12,
+        "hard_negative": 15
+      }
+    }
+  },
+  "by_channel": {
+    "all": {
+      "gpt": {
+        "total": 108,
+        "families": 36,
+        "proposals": {
+          "info": 27,
+          "preconsult": 27,
+          "other": 27,
+          "triage": 27
+        },
+        "stage": {
+          "absent": {
+            "rows": 20,
+            "by_label": {
+              "info": 4,
+              "triage": 4,
+              "other": 9,
+              "preconsult": 3
+            },
+            "share": {
+              "triage": 0.2,
+              "preconsult": 0.15,
+              "info": 0.2,
+              "other": 0.45
+            }
+          },
+          "registered": {
+            "rows": 29,
+            "by_label": {
+              "preconsult": 9,
+              "other": 4,
+              "triage": 9,
+              "info": 7
+            },
+            "share": {
+              "triage": 0.3103,
+              "preconsult": 0.3103,
+              "info": 0.2414,
+              "other": 0.1379
+            }
+          },
+          "unregistered": {
+            "rows": 17,
+            "by_label": {
+              "other": 4,
+              "info": 4,
+              "triage": 5,
+              "preconsult": 4
+            },
+            "share": {
+              "triage": 0.2941,
+              "preconsult": 0.2353,
+              "info": 0.2353,
+              "other": 0.2353
+            }
+          },
+          "preconsulting": {
+            "rows": 23,
+            "by_label": {
+              "preconsult": 6,
+              "triage": 5,
+              "other": 5,
+              "info": 7
+            },
+            "share": {
+              "triage": 0.2174,
+              "preconsult": 0.2609,
+              "info": 0.3043,
+              "other": 0.2174
+            }
+          },
+          "unknown": {
+            "rows": 19,
+            "by_label": {
+              "other": 5,
+              "info": 5,
+              "preconsult": 5,
+              "triage": 4
+            },
+            "share": {
+              "triage": 0.2105,
+              "preconsult": 0.2632,
+              "info": 0.2632,
+              "other": 0.2632
+            }
+          }
+        },
+        "history_length": {
+          "2": {
+            "rows": 90,
+            "by_label": {
+              "info": 22,
+              "preconsult": 23,
+              "triage": 23,
+              "other": 22
+            },
+            "share": {
+              "triage": 0.2556,
+              "preconsult": 0.2556,
+              "info": 0.2444,
+              "other": 0.2444
+            }
+          },
+          "4": {
+            "rows": 10,
+            "by_label": {
+              "preconsult": 2,
+              "other": 3,
+              "triage": 2,
+              "info": 3
+            },
+            "share": {
+              "triage": 0.2,
+              "preconsult": 0.2,
+              "info": 0.3,
+              "other": 0.3
+            }
+          },
+          "0": {
+            "rows": 8,
+            "by_label": {
+              "triage": 2,
+              "preconsult": 2,
+              "other": 2,
+              "info": 2
+            },
+            "share": {
+              "triage": 0.25,
+              "preconsult": 0.25,
+              "info": 0.25,
+              "other": 0.25
+            }
+          }
+        },
+        "admin_keyword": {
+          "info": {
+            "rows": 27,
+            "with_term": 10,
+            "rate": 0.3704
+          },
+          "other": {
+            "rows": 27,
+            "with_term": 5,
+            "rate": 0.1852
+          },
+          "preconsult": {
+            "rows": 27,
+            "with_term": 1,
+            "rate": 0.037
+          },
+          "triage": {
+            "rows": 27,
+            "with_term": 0,
+            "rate": 0.0
+          }
+        },
+        "symptom_keyword": {
+          "info": {
+            "rows": 27,
+            "with_term": 2,
+            "rate": 0.0741
+          },
+          "other": {
+            "rows": 27,
+            "with_term": 1,
+            "rate": 0.037
+          },
+          "preconsult": {
+            "rows": 27,
+            "with_term": 16,
+            "rate": 0.5926
+          },
+          "triage": {
+            "rows": 27,
+            "with_term": 17,
+            "rate": 0.6296
+          }
+        },
+        "tags": {
+          "colloquial": 68,
+          "asr": 33,
+          "multi_turn": 100,
+          "ellipsis": 37,
+          "negation": 37,
+          "symptom": 61,
+          "correction": 24,
+          "hard_negative": 59,
+          "context_switch": 32,
+          "multi_intent": 17,
+          "typo": 6
+        }
+      },
+      "claude": {
+        "total": 108,
+        "families": 36,
+        "proposals": {
+          "triage": 27,
+          "preconsult": 27,
+          "info": 27,
+          "other": 27
+        },
+        "stage": {
+          "absent": {
+            "rows": 69,
+            "by_label": {
+              "triage": 27,
+              "other": 27,
+              "info": 15
+            },
+            "share": {
+              "triage": 0.3913,
+              "info": 0.2174,
+              "other": 0.3913
+            }
+          },
+          "preconsulting": {
+            "rows": 21,
+            "by_label": {
+              "preconsult": 21
+            },
+            "share": {
+              "preconsult": 1.0
+            }
+          },
+          "registered": {
+            "rows": 12,
+            "by_label": {
+              "preconsult": 6,
+              "info": 6
+            },
+            "share": {
+              "preconsult": 0.5,
+              "info": 0.5
+            }
+          },
+          "unregistered": {
+            "rows": 6,
+            "by_label": {
+              "info": 6
+            },
+            "share": {
+              "info": 1.0
+            }
+          }
+        },
+        "history_length": {
+          "0": {
+            "rows": 62,
+            "by_label": {
+              "triage": 21,
+              "info": 15,
+              "other": 24,
+              "preconsult": 2
+            },
+            "share": {
+              "triage": 0.3387,
+              "preconsult": 0.0323,
+              "info": 0.2419,
+              "other": 0.3871
+            }
+          },
+          "1": {
+            "rows": 22,
+            "by_label": {
+              "preconsult": 19,
+              "info": 3
+            },
+            "share": {
+              "preconsult": 0.8636,
+              "info": 0.1364
+            }
+          },
+          "2": {
+            "rows": 24,
+            "by_label": {
+              "preconsult": 6,
+              "triage": 6,
+              "info": 9,
+              "other": 3
+            },
+            "share": {
+              "triage": 0.25,
+              "preconsult": 0.25,
+              "info": 0.375,
+              "other": 0.125
+            }
+          }
+        },
+        "admin_keyword": {
+          "info": {
+            "rows": 27,
+            "with_term": 10,
+            "rate": 0.3704
+          },
+          "other": {
+            "rows": 27,
+            "with_term": 6,
+            "rate": 0.2222
+          },
+          "preconsult": {
+            "rows": 27,
+            "with_term": 0,
+            "rate": 0.0
+          },
+          "triage": {
+            "rows": 27,
+            "with_term": 4,
+            "rate": 0.1481
+          }
+        },
+        "symptom_keyword": {
+          "info": {
+            "rows": 27,
+            "with_term": 3,
+            "rate": 0.1111
+          },
+          "other": {
+            "rows": 27,
+            "with_term": 0,
+            "rate": 0.0
+          },
+          "preconsult": {
+            "rows": 27,
+            "with_term": 18,
+            "rate": 0.6667
+          },
+          "triage": {
+            "rows": 27,
+            "with_term": 23,
+            "rate": 0.8519
+          }
+        },
+        "tags": {
+          "colloquial": 37,
+          "ellipsis": 22,
+          "asr": 19,
+          "negation": 11,
+          "context_switch": 9,
+          "multi_intent": 14,
+          "hard_negative": 15
+        }
+      }
+    },
+    "admitted": {
+      "gpt": {
+        "total": 108,
+        "families": 36,
+        "proposals": {
+          "info": 27,
+          "preconsult": 27,
+          "other": 27,
+          "triage": 27
+        },
+        "stage": {
+          "absent": {
+            "rows": 20,
+            "by_label": {
+              "info": 4,
+              "triage": 4,
+              "other": 9,
+              "preconsult": 3
+            },
+            "share": {
+              "triage": 0.2,
+              "preconsult": 0.15,
+              "info": 0.2,
+              "other": 0.45
+            }
+          },
+          "registered": {
+            "rows": 29,
+            "by_label": {
+              "preconsult": 9,
+              "other": 4,
+              "triage": 9,
+              "info": 7
+            },
+            "share": {
+              "triage": 0.3103,
+              "preconsult": 0.3103,
+              "info": 0.2414,
+              "other": 0.1379
+            }
+          },
+          "unregistered": {
+            "rows": 17,
+            "by_label": {
+              "other": 4,
+              "info": 4,
+              "triage": 5,
+              "preconsult": 4
+            },
+            "share": {
+              "triage": 0.2941,
+              "preconsult": 0.2353,
+              "info": 0.2353,
+              "other": 0.2353
+            }
+          },
+          "preconsulting": {
+            "rows": 23,
+            "by_label": {
+              "preconsult": 6,
+              "triage": 5,
+              "other": 5,
+              "info": 7
+            },
+            "share": {
+              "triage": 0.2174,
+              "preconsult": 0.2609,
+              "info": 0.3043,
+              "other": 0.2174
+            }
+          },
+          "unknown": {
+            "rows": 19,
+            "by_label": {
+              "other": 5,
+              "info": 5,
+              "preconsult": 5,
+              "triage": 4
+            },
+            "share": {
+              "triage": 0.2105,
+              "preconsult": 0.2632,
+              "info": 0.2632,
+              "other": 0.2632
+            }
+          }
+        },
+        "history_length": {
+          "2": {
+            "rows": 90,
+            "by_label": {
+              "info": 22,
+              "preconsult": 23,
+              "triage": 23,
+              "other": 22
+            },
+            "share": {
+              "triage": 0.2556,
+              "preconsult": 0.2556,
+              "info": 0.2444,
+              "other": 0.2444
+            }
+          },
+          "4": {
+            "rows": 10,
+            "by_label": {
+              "preconsult": 2,
+              "other": 3,
+              "triage": 2,
+              "info": 3
+            },
+            "share": {
+              "triage": 0.2,
+              "preconsult": 0.2,
+              "info": 0.3,
+              "other": 0.3
+            }
+          },
+          "0": {
+            "rows": 8,
+            "by_label": {
+              "triage": 2,
+              "preconsult": 2,
+              "other": 2,
+              "info": 2
+            },
+            "share": {
+              "triage": 0.25,
+              "preconsult": 0.25,
+              "info": 0.25,
+              "other": 0.25
+            }
+          }
+        },
+        "admin_keyword": {
+          "info": {
+            "rows": 27,
+            "with_term": 10,
+            "rate": 0.3704
+          },
+          "other": {
+            "rows": 27,
+            "with_term": 5,
+            "rate": 0.1852
+          },
+          "preconsult": {
+            "rows": 27,
+            "with_term": 1,
+            "rate": 0.037
+          },
+          "triage": {
+            "rows": 27,
+            "with_term": 0,
+            "rate": 0.0
+          }
+        },
+        "symptom_keyword": {
+          "info": {
+            "rows": 27,
+            "with_term": 2,
+            "rate": 0.0741
+          },
+          "other": {
+            "rows": 27,
+            "with_term": 1,
+            "rate": 0.037
+          },
+          "preconsult": {
+            "rows": 27,
+            "with_term": 16,
+            "rate": 0.5926
+          },
+          "triage": {
+            "rows": 27,
+            "with_term": 17,
+            "rate": 0.6296
+          }
+        },
+        "tags": {
+          "colloquial": 68,
+          "asr": 33,
+          "multi_turn": 100,
+          "ellipsis": 37,
+          "negation": 37,
+          "symptom": 61,
+          "correction": 24,
+          "hard_negative": 59,
+          "context_switch": 32,
+          "multi_intent": 17,
+          "typo": 6
+        }
+      },
+      "claude": {
+        "total": 36,
+        "families": 12,
+        "proposals": {
+          "triage": 18,
+          "preconsult": 12,
+          "info": 3,
+          "other": 3
+        },
+        "stage": {
+          "absent": {
+            "rows": 21,
+            "by_label": {
+              "triage": 18,
+              "other": 3
+            },
+            "share": {
+              "triage": 0.8571,
+              "other": 0.1429
+            }
+          },
+          "preconsulting": {
+            "rows": 9,
+            "by_label": {
+              "preconsult": 9
+            },
+            "share": {
+              "preconsult": 1.0
+            }
+          },
+          "registered": {
+            "rows": 6,
+            "by_label": {
+              "preconsult": 3,
+              "info": 3
+            },
+            "share": {
+              "preconsult": 0.5,
+              "info": 0.5
+            }
+          }
+        },
+        "history_length": {
+          "0": {
+            "rows": 24,
+            "by_label": {
+              "triage": 18,
+              "info": 3,
+              "other": 3
+            },
+            "share": {
+              "triage": 0.75,
+              "info": 0.125,
+              "other": 0.125
+            }
+          },
+          "1": {
+            "rows": 9,
+            "by_label": {
+              "preconsult": 9
+            },
+            "share": {
+              "preconsult": 1.0
+            }
+          },
+          "2": {
+            "rows": 3,
+            "by_label": {
+              "preconsult": 3
+            },
+            "share": {
+              "preconsult": 1.0
+            }
+          }
+        },
+        "admin_keyword": {
+          "info": {
+            "rows": 3,
+            "with_term": 0,
+            "rate": 0.0
+          },
+          "other": {
+            "rows": 3,
+            "with_term": 3,
+            "rate": 1.0
+          },
+          "preconsult": {
+            "rows": 12,
+            "with_term": 0,
+            "rate": 0.0
+          },
+          "triage": {
+            "rows": 18,
+            "with_term": 2,
+            "rate": 0.1111
+          }
+        },
+        "symptom_keyword": {
+          "info": {
+            "rows": 3,
+            "with_term": 0,
+            "rate": 0.0
+          },
+          "other": {
+            "rows": 3,
+            "with_term": 0,
+            "rate": 0.0
+          },
+          "preconsult": {
+            "rows": 12,
+            "with_term": 9,
+            "rate": 0.75
+          },
+          "triage": {
+            "rows": 18,
+            "with_term": 14,
+            "rate": 0.7778
+          }
+        },
+        "tags": {
+          "colloquial": 18,
+          "ellipsis": 7,
+          "asr": 7,
+          "negation": 3
+        }
+      }
+    },
+    "quarantined": {
+      "claude": {
+        "total": 72,
+        "families": 24,
+        "proposals": {
+          "triage": 9,
+          "preconsult": 15,
+          "info": 24,
+          "other": 24
+        },
+        "stage": {
+          "absent": {
+            "rows": 48,
+            "by_label": {
+              "triage": 9,
+              "info": 15,
+              "other": 24
+            },
+            "share": {
+              "triage": 0.1875,
+              "info": 0.3125,
+              "other": 0.5
+            }
+          },
+          "preconsulting": {
+            "rows": 12,
+            "by_label": {
+              "preconsult": 12
+            },
+            "share": {
+              "preconsult": 1.0
+            }
+          },
+          "registered": {
+            "rows": 6,
+            "by_label": {
+              "preconsult": 3,
+              "info": 3
+            },
+            "share": {
+              "preconsult": 0.5,
+              "info": 0.5
+            }
+          },
+          "unregistered": {
+            "rows": 6,
+            "by_label": {
+              "info": 6
+            },
+            "share": {
+              "info": 1.0
+            }
+          }
+        },
+        "history_length": {
+          "0": {
+            "rows": 38,
+            "by_label": {
+              "triage": 3,
+              "preconsult": 2,
+              "info": 12,
+              "other": 21
+            },
+            "share": {
+              "triage": 0.0789,
+              "preconsult": 0.0526,
+              "info": 0.3158,
+              "other": 0.5526
+            }
+          },
+          "2": {
+            "rows": 21,
+            "by_label": {
+              "triage": 6,
+              "preconsult": 3,
+              "info": 9,
+              "other": 3
+            },
+            "share": {
+              "triage": 0.2857,
+              "preconsult": 0.1429,
+              "info": 0.4286,
+              "other": 0.1429
+            }
+          },
+          "1": {
+            "rows": 13,
+            "by_label": {
+              "preconsult": 10,
+              "info": 3
+            },
+            "share": {
+              "preconsult": 0.7692,
+              "info": 0.2308
+            }
+          }
+        },
+        "admin_keyword": {
+          "info": {
+            "rows": 24,
+            "with_term": 10,
+            "rate": 0.4167
+          },
+          "other": {
+            "rows": 24,
+            "with_term": 3,
+            "rate": 0.125
+          },
+          "preconsult": {
+            "rows": 15,
+            "with_term": 0,
+            "rate": 0.0
+          },
+          "triage": {
+            "rows": 9,
+            "with_term": 2,
+            "rate": 0.2222
+          }
+        },
+        "symptom_keyword": {
+          "info": {
+            "rows": 24,
+            "with_term": 3,
+            "rate": 0.125
+          },
+          "other": {
+            "rows": 24,
+            "with_term": 0,
+            "rate": 0.0
+          },
+          "preconsult": {
+            "rows": 15,
+            "with_term": 9,
+            "rate": 0.6
+          },
+          "triage": {
+            "rows": 9,
+            "with_term": 9,
+            "rate": 1.0
+          }
+        },
+        "tags": {
+          "context_switch": 9,
+          "colloquial": 19,
+          "negation": 8,
+          "ellipsis": 15,
+          "multi_intent": 14,
+          "asr": 12,
+          "hard_negative": 15
+        }
+      }
+    }
+  },
+  "source_status": "receipt_checked_no_provider_attestation",
+  "e1_cosine_2_4gram_080": []
+}
