@@ -1,7 +1,9 @@
 # Dev-v2 开发集场景矩阵设计
 
-日期：2026-12-15 · 状态：**设计方案，未生成数据** · 策略 `jev-mvp-f1f6-v1`
-产出：`dev_v2_scenario_matrix.json`（机器可读）
+日期：2026-12-15（r1）· 2026-12-16 修订为 r2 · 状态：**设计方案，未生成数据** · 策略 `jev-mvp-f1f6-v1`
+产出：`dev_v2_scenario_matrix.json`（机器可读，r2）
+
+> **本文件是 r1（2026-12-15），保持原样。** 它被 `distillation_mvp/p3_dev_v2.py` 以 SHA-256 钉住，改动会让该模块拒绝运行。2026-12-16 的 Claude 侧首批修复证明：一个语义族的三个变体必须是**同一件业务事**的三个说法，r1 只给了族名、没规定变体之间的差异轴，这正是 32 个族漂移的成因。修订版在 [dev_v2_scenario_matrix_r2.json](dev_v2_scenario_matrix_r2.json)，族名、族数、条数、配额与分区方案与 r1 一致。详见 [dev_v2_refinement.md](dev_v2_refinement.md)。
 
 > **本轮只出设计。** 生成 Dev-v2 会引入新的正式数据分区并带来批量扩量，按执行边界需先经 Nayang 批准。方案在第五节给出需要批准的三个决定点。
 

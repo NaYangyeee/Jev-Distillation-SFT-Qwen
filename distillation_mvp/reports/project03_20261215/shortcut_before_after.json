@@ -1,0 +1,397 @@
+{
+  "before": {
+    "rows": 108,
+    "multi_turn_rows": 42,
+    "multi_turn_ratio": 0.3889,
+    "history_depth": {
+      "0": 66,
+      "2": 20,
+      "1": 22
+    },
+    "triage_rows": 27,
+    "triage_stock_phrasing": 23,
+    "triage_stock_ratio": 0.8519,
+    "triage_stock_ids": [
+      "mvp-p3claude01-01-1",
+      "mvp-p3claude01-01-3",
+      "mvp-p3claude05-01-1",
+      "mvp-p3claude07-01-1",
+      "mvp-p3claude07-01-2",
+      "mvp-p3claude07-01-3",
+      "mvp-p3claude09-01-1",
+      "mvp-p3claude09-01-2",
+      "mvp-p3claude09-01-3",
+      "mvp-p3claude12-01-1",
+      "mvp-p3claude12-01-3",
+      "mvp-p3claude15-01-1",
+      "mvp-p3claude15-01-2",
+      "mvp-p3claude15-01-3",
+      "mvp-p3claude06-01-1",
+      "mvp-p3claude06-01-2",
+      "mvp-p3claude06-01-3",
+      "mvp-p3claude14-01-1",
+      "mvp-p3claude14-01-2",
+      "mvp-p3claude14-01-3",
+      "mvp-p3claude25-01-1",
+      "mvp-p3claude25-01-2",
+      "mvp-p3claude25-01-3"
+    ],
+    "other_rows": 27,
+    "other_with_medical_vocabulary": 2,
+    "other_with_medical_ids": [
+      "mvp-p3claude08-02-1",
+      "mvp-p3claude13-02-1"
+    ],
+    "info_with_symptom_vocabulary": 1,
+    "triage_without_symptom_vocabulary": 5,
+    "info_without_admin_vocabulary": 11,
+    "context_keys": {
+      "stage": 39
+    },
+    "label_leak_keys": [],
+    "stage_by_proposal": {
+      "absent/info": 15,
+      "absent/other": 27,
+      "absent/triage": 27,
+      "preconsulting/preconsult": 21,
+      "registered/info": 8,
+      "registered/preconsult": 6,
+      "unregistered/info": 4
+    },
+    "tags": {
+      "colloquial": 42,
+      "hard_negative": 9,
+      "ellipsis": 23,
+      "asr": 19,
+      "negation": 12,
+      "multi_intent": 16,
+      "context_switch": 9
+    },
+    "keyword_symptom": {
+      "info": {
+        "rows": 27,
+        "with_term": 1,
+        "rate": 0.037
+      },
+      "other": {
+        "rows": 27,
+        "with_term": 0,
+        "rate": 0.0
+      },
+      "preconsult": {
+        "rows": 27,
+        "with_term": 19,
+        "rate": 0.7037
+      },
+      "triage": {
+        "rows": 27,
+        "with_term": 22,
+        "rate": 0.8148
+      }
+    },
+    "keyword_admin": {
+      "info": {
+        "rows": 27,
+        "with_term": 16,
+        "rate": 0.5926
+      },
+      "other": {
+        "rows": 27,
+        "with_term": 6,
+        "rate": 0.2222
+      },
+      "preconsult": {
+        "rows": 27,
+        "with_term": 0,
+        "rate": 0.0
+      },
+      "triage": {
+        "rows": 27,
+        "with_term": 1,
+        "rate": 0.037
+      }
+    },
+    "keyword_hospital": {
+      "info": {
+        "rows": 27,
+        "with_term": 6,
+        "rate": 0.2222
+      },
+      "other": {
+        "rows": 27,
+        "with_term": 0,
+        "rate": 0.0
+      },
+      "preconsult": {
+        "rows": 27,
+        "with_term": 1,
+        "rate": 0.037
+      },
+      "triage": {
+        "rows": 27,
+        "with_term": 0,
+        "rate": 0.0
+      }
+    },
+    "template_bias": {
+      "info": {
+        "rows": 27,
+        "repeated_openings": {
+          "先帮我把": 2
+        },
+        "opening_concentration": 0.0741,
+        "phrases_in_3_or_more_rows": []
+      },
+      "other": {
+        "rows": 27,
+        "repeated_openings": {
+          "不好意思": 4,
+          "先帮我写": 2
+        },
+        "opening_concentration": 0.2222,
+        "phrases_in_3_or_more_rows": [
+          "附近有没有",
+          "排队时让我",
+          "陪我妈来复",
+          "我妈来复诊",
+          "陪我妈来复诊"
+        ]
+      },
+      "preconsult": {
+        "rows": 27,
+        "repeated_openings": {},
+        "opening_concentration": 0.0,
+        "phrases_in_3_or_more_rows": []
+      },
+      "triage": {
+        "rows": 27,
+        "repeated_openings": {
+          "知道了。": 2,
+          "我妈上次": 2
+        },
+        "opening_concentration": 0.1481,
+        "phrases_in_3_or_more_rows": [
+          "该挂哪个科",
+          "该看哪个科"
+        ]
+      }
+    }
+  },
+  "after": {
+    "rows": 108,
+    "multi_turn_rows": 46,
+    "multi_turn_ratio": 0.4259,
+    "history_depth": {
+      "0": 62,
+      "1": 22,
+      "2": 24
+    },
+    "triage_rows": 27,
+    "triage_stock_phrasing": 12,
+    "triage_stock_ratio": 0.4444,
+    "triage_stock_ids": [
+      "mvp-p3claude01-01-1",
+      "mvp-p3claude06-01-1",
+      "mvp-p3claude07-01-1",
+      "mvp-p3claude09-01-1",
+      "mvp-p3claude09-01-3",
+      "mvp-p3claude12-01-1",
+      "mvp-p3claude14-01-1",
+      "mvp-p3claude14-01-2",
+      "mvp-p3claude15-01-1",
+      "mvp-p3claude25-01-1",
+      "mvp-p3claude25-01-2",
+      "mvp-p3claude25-01-3"
+    ],
+    "other_rows": 27,
+    "other_with_medical_vocabulary": 6,
+    "other_with_medical_ids": [
+      "mvp-p3claude08-02-1",
+      "mvp-p3claude08-02-2",
+      "mvp-p3claude08-02-3",
+      "mvp-p3claude13-02-1",
+      "mvp-p3claude13-02-2",
+      "mvp-p3claude13-02-3"
+    ],
+    "info_with_symptom_vocabulary": 3,
+    "triage_without_symptom_vocabulary": 4,
+    "info_without_admin_vocabulary": 17,
+    "context_keys": {
+      "stage": 39
+    },
+    "label_leak_keys": [],
+    "stage_by_proposal": {
+      "absent/info": 15,
+      "absent/other": 27,
+      "absent/triage": 27,
+      "preconsulting/preconsult": 21,
+      "registered/info": 6,
+      "registered/preconsult": 6,
+      "unregistered/info": 6
+    },
+    "tags": {
+      "colloquial": 37,
+      "hard_negative": 15,
+      "negation": 11,
+      "ellipsis": 22,
+      "context_switch": 9,
+      "asr": 19,
+      "multi_intent": 14
+    },
+    "keyword_symptom": {
+      "info": {
+        "rows": 27,
+        "with_term": 3,
+        "rate": 0.1111
+      },
+      "other": {
+        "rows": 27,
+        "with_term": 0,
+        "rate": 0.0
+      },
+      "preconsult": {
+        "rows": 27,
+        "with_term": 18,
+        "rate": 0.6667
+      },
+      "triage": {
+        "rows": 27,
+        "with_term": 23,
+        "rate": 0.8519
+      }
+    },
+    "keyword_admin": {
+      "info": {
+        "rows": 27,
+        "with_term": 10,
+        "rate": 0.3704
+      },
+      "other": {
+        "rows": 27,
+        "with_term": 6,
+        "rate": 0.2222
+      },
+      "preconsult": {
+        "rows": 27,
+        "with_term": 0,
+        "rate": 0.0
+      },
+      "triage": {
+        "rows": 27,
+        "with_term": 4,
+        "rate": 0.1481
+      }
+    },
+    "keyword_hospital": {
+      "info": {
+        "rows": 27,
+        "with_term": 3,
+        "rate": 0.1111
+      },
+      "other": {
+        "rows": 27,
+        "with_term": 1,
+        "rate": 0.037
+      },
+      "preconsult": {
+        "rows": 27,
+        "with_term": 0,
+        "rate": 0.0
+      },
+      "triage": {
+        "rows": 27,
+        "with_term": 0,
+        "rate": 0.0
+      }
+    },
+    "template_bias": {
+      "info": {
+        "rows": 27,
+        "repeated_openings": {
+          "消化内科": 2,
+          "先帮我把": 2,
+          "我要办两": 2,
+          "骨科，她": 2,
+          "打票的机": 2
+        },
+        "opening_concentration": 0.3704,
+        "phrases_in_3_or_more_rows": [
+          "下周同一时",
+          "周同一时间",
+          "下周同一时间"
+        ]
+      },
+      "other": {
+        "rows": 27,
+        "repeated_openings": {
+          "不好意思": 4,
+          "帮我把这": 2,
+          "帮我干两": 2,
+          "我陪我爸": 2,
+          "我爸这个": 2
+        },
+        "opening_concentration": 0.4444,
+        "phrases_in_3_or_more_rows": [
+          "附近有没有",
+          "让我顺便问",
+          "高血压平时",
+          "他让我顺便",
+          "你们附近有",
+          "我顺便问问",
+          "让我顺便问问",
+          "排队时让我",
+          "鞋底磨薄了",
+          "底磨薄了想",
+          "平底鞋你们",
+          "有合适的店"
+        ]
+      },
+      "preconsult": {
+        "rows": 27,
+        "repeated_openings": {
+          "这两天他": 2,
+          "腰。昨天": 2,
+          "前天晚上": 2
+        },
+        "opening_concentration": 0.2222,
+        "phrases_in_3_or_more_rows": [
+          "三天前开始",
+          "天前开始胃",
+          "反酸昨天晚",
+          "酸昨天晚上",
+          "昨天晚上疼",
+          "三天前开始胃",
+          "反酸昨天晚上",
+          "酸昨天晚上疼",
+          "反酸昨天晚上疼",
+          "这两天夜里",
+          "两天夜里咳",
+          "天夜里咳得"
+        ]
+      },
+      "triage": {
+        "rows": 27,
+        "repeated_openings": {
+          "他耳朵背": 3,
+          "我陪我妈": 2,
+          "我妈上次": 2
+        },
+        "opening_concentration": 0.2593,
+        "phrases_in_3_or_more_rows": [
+          "该挂哪个科",
+          "该挂哪一科",
+          "我妈这几天",
+          "半个月说话",
+          "个月说话费",
+          "月说话费劲",
+          "半个月说话费",
+          "个月说话费劲",
+          "半个月说话费劲",
+          "头晕站一会",
+          "晕站一会儿",
+          "昨天在超市"
+        ]
+      }
+    }
+  }
+}

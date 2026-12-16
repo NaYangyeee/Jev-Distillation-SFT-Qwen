@@ -1,0 +1,109 @@
+{
+  "revision": "claude-r1",
+  "check_a_p3_revision_inspect": {
+    "status": "awaiting_semantic_review",
+    "review_status": "pending",
+    "admission_changes": 0,
+    "trainable": 0,
+    "live_calls": 0,
+    "families": 32,
+    "file_sha256": {
+      "changes.jsonl": "2de74570a0f92e3d9fb6dc221f025ce76e874b27deeec17532f03c89481d0e06",
+      "manifest.json": "cab5b02b0d838010bb45493a4e96444ae72eac956bad15f341c1f6ed898da127",
+      "provenance.json": "cefefbc1fee300fcb4ded37000c01707b5127de6ecb3dd74d332e70f5ea6f0cb",
+      "review_queue.jsonl": "6a3a03d313c77f525216be9cb6a16382fa26230a6a2e15179b14f8a05c3e0d02",
+      "train-v1.jsonl": "e656d9a4efa9a84347add459695c3ba760a688d1c5a3f8cec82664f34bb72653"
+    },
+    "request_sha256": "9e09ff85d1d659da3c5a0df9dfded477eb4e8cdfe7833ddc031fcf9b86b35717",
+    "provenance": {
+      "author": "Claude-side data quality owner (MiniMax-M3)",
+      "generator_model": "MiniMax-M3",
+      "evidence": "Every variant was rewritten in this revision so the corrected family holds one business situation with one truthful generator model. The original first-tranche text is preserved in the change log and diff. Variant 1 was regenerated for the same reason: p3_revision requires one generator_model per corrected family.",
+      "model_snapshot": null
+    }
+  },
+  "check_b_intake_screen_notes_closed_locally": {
+    "quarantined_families": 0,
+    "admitted_rows": 108,
+    "history_or_context_errors": {},
+    "near_hits": 0,
+    "exact_input_duplicates": 0,
+    "claude_side": {
+      "candidates": 108,
+      "families": 36,
+      "complete_by_id": 108,
+      "reviewable": 108,
+      "jev_offline": 108,
+      "proposals": {
+        "triage": 27,
+        "preconsult": 27,
+        "info": 27,
+        "other": 27
+      },
+      "models": {
+        "MiniMax-M3": 104,
+        "MiniMax-M3.1-Flash": 4
+      },
+      "history": {
+        "empty": 62,
+        "assistant": 22,
+        "user assistant": 24
+      },
+      "stage_by_proposal": {
+        "absent/triage": 27,
+        "preconsulting/preconsult": 21,
+        "unregistered/info": 6,
+        "registered/preconsult": 6,
+        "registered/info": 6,
+        "absent/other": 27,
+        "absent/info": 15
+      }
+    },
+    "gpt_side": {
+      "candidates": 0,
+      "families": 0,
+      "complete_by_id": 0,
+      "reviewable": 0,
+      "jev_offline": 0,
+      "proposals": {},
+      "models": {},
+      "history": {},
+      "stage_by_proposal": {}
+    }
+  },
+  "families_with_closed_notes": [
+    "mvp-p3claude01-01",
+    "mvp-p3claude01-02",
+    "mvp-p3claude02-01",
+    "mvp-p3claude03-01",
+    "mvp-p3claude03-02",
+    "mvp-p3claude04-01",
+    "mvp-p3claude05-01",
+    "mvp-p3claude05-02",
+    "mvp-p3claude06-01",
+    "mvp-p3claude06-02",
+    "mvp-p3claude07-01",
+    "mvp-p3claude07-02",
+    "mvp-p3claude07-03",
+    "mvp-p3claude08-01",
+    "mvp-p3claude08-02",
+    "mvp-p3claude09-01",
+    "mvp-p3claude09-02",
+    "mvp-p3claude09-03",
+    "mvp-p3claude10-01",
+    "mvp-p3claude10-02",
+    "mvp-p3claude11-01",
+    "mvp-p3claude11-02",
+    "mvp-p3claude12-01",
+    "mvp-p3claude12-02",
+    "mvp-p3claude13-01",
+    "mvp-p3claude13-02",
+    "mvp-p3claude14-01",
+    "mvp-p3claude15-01",
+    "mvp-p3claude15-02",
+    "mvp-p3claude16-01",
+    "mvp-p3claude16-02",
+    "mvp-p3claude31-01"
+  ],
+  "note": "The committed configs/p3_family_screen.json was not written. Closing those notes requires a reviewer to read the corrected families first."
+}

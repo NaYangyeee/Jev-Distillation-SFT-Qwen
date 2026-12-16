@@ -1,0 +1,6 @@
+{
+  "author": "Claude-side data quality owner (MiniMax-M3)",
+  "generator_model": "MiniMax-M3",
+  "evidence": "Every variant was rewritten in this revision so the corrected family holds one business situation with one truthful generator model. The original first-tranche text is preserved in the change log and diff. Variant 1 was regenerated for the same reason: p3_revision requires one generator_model per corrected family.",
+  "model_snapshot": null
+}

@@ -1,0 +1,13 @@
+{
+  "version": "claude-r1",
+  "source": "claude_synthetic",
+  "policy_version": "jev-mvp-f1f6-v1",
+  "partition": "train-v1",
+  "request_sha256": "9e09ff85d1d659da3c5a0df9dfded477eb4e8cdfe7833ddc031fcf9b86b35717",
+  "files": {
+    "changes.jsonl": "2de74570a0f92e3d9fb6dc221f025ce76e874b27deeec17532f03c89481d0e06",
+    "provenance.json": "cefefbc1fee300fcb4ded37000c01707b5127de6ecb3dd74d332e70f5ea6f0cb",
+    "review_queue.jsonl": "6a3a03d313c77f525216be9cb6a16382fa26230a6a2e15179b14f8a05c3e0d02",
+    "train-v1.jsonl": "e656d9a4efa9a84347add459695c3ba760a688d1c5a3f8cec82664f34bb72653"
+  }
+}

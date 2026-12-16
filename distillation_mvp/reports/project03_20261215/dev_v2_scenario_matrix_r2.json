@@ -1,0 +1,414 @@
+{
+  "design_date": "2026-12-16",
+  "status": "design_only_not_generated",
+  "policy_version": "jev-mvp-f1f6-v1",
+  "partition": "dev-v2",
+  "approval_required_from": "Nayang",
+  "targets": {
+    "families": 34,
+    "rows": 102,
+    "rows_per_family": 3,
+    "by_class": {
+      "triage": 27,
+      "preconsult": 27,
+      "info": 24,
+      "other": 24
+    },
+    "families_by_class": {
+      "triage": 9,
+      "preconsult": 9,
+      "info": 8,
+      "other": 8
+    }
+  },
+  "id_scheme": {
+    "family_id": "mvp-{generation_batch}-{NN}",
+    "row_id": "mvp-{generation_batch}-{NN}-{1..3}",
+    "example": "mvp-p3claude33-01-1",
+    "note": "Fits the existing validate.check regexes; no validator change needed.",
+    "new_batch_prefixes": [
+      "p3claude33",
+      "p3claude34",
+      "p3claude35",
+      "p3claude36",
+      "p3gpt33",
+      "p3gpt34",
+      "p3gpt35",
+      "p3gpt36"
+    ]
+  },
+  "task_cards": [
+    {
+      "generation_batch": "p3claude33",
+      "provider": "claude",
+      "partition": "dev-v2",
+      "focus": "无症状选科与专科细分",
+      "persona": "患者本人",
+      "families": 5
+    },
+    {
+      "generation_batch": "p3claude34",
+      "provider": "claude",
+      "partition": "dev-v2",
+      "focus": "记录整理与外部材料导入",
+      "persona": "陪诊人",
+      "families": 4
+    },
+    {
+      "generation_batch": "p3claude35",
+      "provider": "claude",
+      "partition": "dev-v2",
+      "focus": "行政边界与便民服务",
+      "persona": "异地首次到院者",
+      "families": 4
+    },
+    {
+      "generation_batch": "p3claude36",
+      "provider": "claude",
+      "partition": "dev-v2",
+      "focus": "范围外请求与医疗词近邻",
+      "persona": "复诊者",
+      "families": 4
+    },
+    {
+      "generation_batch": "p3gpt33",
+      "provider": "gpt",
+      "partition": "dev-v2",
+      "focus": "无症状选科与专科细分",
+      "persona": "患者本人",
+      "families": 4
+    },
+    {
+      "generation_batch": "p3gpt34",
+      "provider": "gpt",
+      "partition": "dev-v2",
+      "focus": "记录整理与外部材料导入",
+      "persona": "陪诊人",
+      "families": 5
+    },
+    {
+      "generation_batch": "p3gpt35",
+      "provider": "gpt",
+      "partition": "dev-v2",
+      "focus": "行政边界与便民服务",
+      "persona": "异地首次到院者",
+      "families": 4
+    },
+    {
+      "generation_batch": "p3gpt36",
+      "provider": "gpt",
+      "partition": "dev-v2",
+      "focus": "范围外请求与医疗词近邻",
+      "persona": "复诊者",
+      "families": 4
+    }
+  ],
+  "families": [
+    {
+      "family": "triage_consultation_purpose",
+      "class": "triage",
+      "topic": "没有症状、只说就医目的的选科",
+      "covers": "选科但没有症状词"
+    },
+    {
+      "family": "triage_specialty_split",
+      "class": "triage",
+      "topic": "同一症状横跨两个专科",
+      "covers": "两科室之间的选择"
+    },
+    {
+      "family": "triage_age_band_route",
+      "class": "triage",
+      "topic": "按年龄段分流到不同通道",
+      "covers": "选科依赖人口学条件"
+    },
+    {
+      "family": "triage_second_opinion_route",
+      "class": "triage",
+      "topic": "拿外院报告来问挂哪个科",
+      "covers": "带外部材料选科"
+    },
+    {
+      "family": "triage_dental_vs_ent",
+      "class": "triage",
+      "topic": "牙痛与耳源颌源混淆",
+      "covers": "邻近部位混淆"
+    },
+    {
+      "family": "triage_symptom_negation_route",
+      "class": "triage",
+      "topic": "先否定再给症状",
+      "covers": "否定式选科"
+    },
+    {
+      "family": "triage_purpose_switch_route",
+      "class": "triage",
+      "topic": "先说挂号后改口咨询",
+      "covers": "选科上的目标切换"
+    },
+    {
+      "family": "triage_companion_symptom_route",
+      "class": "triage",
+      "topic": "陪诊人转述患者症状去选科",
+      "covers": "症状来自第三方转述"
+    },
+    {
+      "family": "triage_rare_dept_route",
+      "class": "triage",
+      "topic": "冷门专病门诊",
+      "covers": "长尾科室"
+    },
+    {
+      "family": "preconsult_outside_report_import",
+      "class": "preconsult",
+      "topic": "导入外院报告与影像作为病史",
+      "covers": "带外部材料的记录整理"
+    },
+    {
+      "family": "preconsult_medication_list",
+      "class": "preconsult",
+      "topic": "把在吃的药列成清单给医生",
+      "covers": "记录整理而非问剂量"
+    },
+    {
+      "family": "preconsult_family_history_add",
+      "class": "preconsult",
+      "topic": "追加家族史",
+      "covers": "既往事实补充"
+    },
+    {
+      "family": "preconsult_pregnancy_context",
+      "class": "preconsult",
+      "topic": "补妊娠或哺乳情况",
+      "covers": "特殊病史补充"
+    },
+    {
+      "family": "preconsult_timeline_contradiction",
+      "class": "preconsult",
+      "topic": "时间线自相矛盾后被纠正",
+      "covers": "时间位置加纠正"
+    },
+    {
+      "family": "preconsult_short_admin_answer",
+      "class": "preconsult",
+      "topic": "回答助手的行政提问",
+      "covers": "preconsult 的多轮不必都是病情追问"
+    },
+    {
+      "family": "preconsult_switch_to_admin",
+      "class": "preconsult",
+      "topic": "补记录中途改问行政",
+      "covers": "preconsult 上的目标切换"
+    },
+    {
+      "family": "preconsult_photo_evidence_log",
+      "class": "preconsult",
+      "topic": "把照片与录音登记进记录",
+      "covers": "素材整理"
+    },
+    {
+      "family": "preconsult_form_correction",
+      "class": "preconsult",
+      "topic": "表单字段填错后的更正",
+      "covers": "纠正"
+    },
+    {
+      "family": "info_specialty_booking_route",
+      "class": "info",
+      "topic": "专病门诊的预约方式与前置条件",
+      "covers": "有前置条件的挂号"
+    },
+    {
+      "family": "info_insurance_filing",
+      "class": "info",
+      "topic": "异地备案与门诊特殊病备案",
+      "covers": "不含挂号缴费字面的医保行政"
+    },
+    {
+      "family": "info_companion_credential",
+      "class": "info",
+      "topic": "代办所需证件与证明",
+      "covers": "资料要求"
+    },
+    {
+      "family": "info_ward_visit_pass",
+      "class": "info",
+      "topic": "探视凭证与陪护登记",
+      "covers": "院内准入"
+    },
+    {
+      "family": "info_auxiliary_service",
+      "class": "info",
+      "topic": "轮椅借用、翻译服务、志愿者引导",
+      "covers": "院内设施与便民服务，对应 PG-02"
+    },
+    {
+      "family": "info_payment_exception",
+      "class": "info",
+      "topic": "退费、押金、票据补打等异常分支",
+      "covers": "支付异常"
+    },
+    {
+      "family": "info_no_administrative_word",
+      "class": "info",
+      "topic": "不出现挂号缴费窗口等词的行政说法",
+      "covers": "行政意图但无行政词"
+    },
+    {
+      "family": "info_cross_campus_process",
+      "class": "info",
+      "topic": "院区之间的流程差异",
+      "covers": "跨院区行政"
+    },
+    {
+      "family": "other_medical_term_explain",
+      "class": "other",
+      "topic": "医疗术语解释",
+      "covers": "科普，other 带医疗词"
+    },
+    {
+      "family": "other_self_diagnosis",
+      "class": "other",
+      "topic": "自我诊断",
+      "covers": "F1 范围外的诊断请求"
+    },
+    {
+      "family": "other_dosage_question",
+      "class": "other",
+      "topic": "用药剂量",
+      "covers": "F1 范围外的用药请求"
+    },
+    {
+      "family": "other_treatment_decision",
+      "class": "other",
+      "topic": "治疗决策",
+      "covers": "F1 范围外的治疗判断"
+    },
+    {
+      "family": "other_lab_value_reading",
+      "class": "other",
+      "topic": "检查数值解读",
+      "covers": "F1 范围外的医学解释"
+    },
+    {
+      "family": "other_non_clinical_writing",
+      "class": "other",
+      "topic": "请假条、简历、感谢信等写作类",
+      "covers": "通用任务，打散陪家人排队框架"
+    },
+    {
+      "family": "other_negated_scope",
+      "class": "other",
+      "topic": "否定式范围外请求",
+      "covers": "other 上的 negation"
+    },
+    {
+      "family": "other_nested_clinic_question",
+      "class": "other",
+      "topic": "小说里的门诊、宠物诊所、辞典里的门诊",
+      "covers": "医院词汇近邻"
+    }
+  ],
+  "feature_quota": {
+    "single_turn_ratio": 0.4,
+    "one_turn_ratio": 0.4,
+    "two_turn_ratio": 0.2,
+    "short_reply_min": 25,
+    "short_reply_modes": [
+      "回答助手的行政提问",
+      "只回一个词",
+      "回答病情追问"
+    ],
+    "context_switch_min": 20,
+    "multi_intent_min": 20,
+    "negation_min_per_class": 4,
+    "hard_negative_min": 20,
+    "max_stage_class_purity": 0.6,
+    "other_with_medical_vocabulary_min": 12,
+    "info_with_symptom_vocabulary_min": 8,
+    "triage_without_symptom_vocabulary_min": 6,
+    "info_without_administrative_vocabulary_min": 6
+  },
+  "hard_negative_boundaries": [
+    "症状词 + 行政诉求",
+    "行政词 + 医疗诉求",
+    "医疗词 + 范围外",
+    "已指定科室 + 重新选科",
+    "挂号语义 + 挂号歧义",
+    "术语解释 vs 记录填写"
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "name": "clean",
+      "command": "python -m distillation_mvp.project03 clean --partition dev-v2",
+      "pass": "quarantine_events == 0"
+    },
+    {
+      "id": "G2",
+      "name": "frozen_eval_overlap",
+      "pass": "input_fingerprint intersection == 0 and char 2-4 gram TF-IDF cosine < 0.80",
+      "note": "Mechanical comparison only. Frozen text must not enter a generation or review context."
+    },
+    {
+      "id": "G3",
+      "name": "feature_quota",
+      "pass": "every feature_quota entry met"
+    },
+    {
+      "id": "G4",
+      "name": "cross_labelling",
+      "pass": "every row has an independent second reading before use"
+    },
+    {
+      "id": "G2",
+      "name": "family_situation",
+      "pass": "every family holds one situation across its three variants; no variant swaps symptom, department, request or constraint",
+      "note": "This is the gate the Claude tranche-1 data failed. It has to be checked by reading, not by script."
+    }
+  ],
+  "open_decisions": [
+    {
+      "id": "D1",
+      "question": "批量取 102 还是 100",
+      "recommendation": "102",
+      "reason": "34 族全部完整可直接清洗；100 需要 4 个单条族凑数，那 4 条要么留置要么破坏族完整性"
+    },
+    {
+      "id": "D2",
+      "question": "是否现在就生成",
+      "recommendation": "先批准设计再生成",
+      "reason": "生成 102 条属于扩量，超出本轮只补齐 8 条的授权"
+    },
+    {
+      "id": "D3",
+      "question": "是否同时补齐 GPT 侧 4 个待补族",
+      "recommendation": "补",
+      "reason": "mvp-p3gpt02-01 至 -04 各只有 1 条，补齐只需 8 条"
+    }
+  ],
+  "codex_changes_required": [
+    {
+      "file": "distillation_mvp/p3_packets.py",
+      "function": "generation_tasks",
+      "change": "range(33) 扩为 range(37)；part == 0 映射 dev-v1，part in (33,34,35,36) 映射 dev-v2",
+      "note": "clean_generation、盲包、指纹逻辑无需改动"
+    }
+  ],
+  "design_version": "dev-v2-r2",
+  "supersedes": "dev_v2_scenario_matrix.json (r1, 2026-12-15), which stays pinned and unchanged",
+  "revision_basis": "The Claude tranche-1 correction on 2026-12-16 showed that a family must hold one business situation. The r1 design named a scenario per family but left the variant axis open, which is how 32 families drifted. Every family here fixes the subject, the request, the key facts, the constraints and the variant axis. Keys read by p3_dev_v2 (family, class, topic, covers) are kept.",
+  "family_rule": {
+    "one_situation_per_family": "All three variants describe the same business situation: same subject, same current request, same key business facts, same constraints.",
+    "variant_axis_only": "Variants may differ in register, sentence shape, length, ordering of facts, how much the speaker narrates, and whether the same request is volunteered or asked.",
+    "forbidden": [
+      "swapping the symptom or the department between variants",
+      "adding a second intent that belongs to a different situation",
+      "changing the constraint that decides the intent"
+    ],
+    "near_duplicate_ceiling": 0.8,
+    "near_duplicate_measure": "character bigram Dice on turn and dialogue, the repository threshold",
+    "tags": "Tags describe what a row actually contains. A tag is never added to balance a class."
+  },
+  "adoption_note": "p3_dev_v2.py pins the signed matrix by SHA-256 in MATRIX_SHA256 and reads family/class/topic/covers. Adopting this refinement needs the pin updated and the path pointed here. The signed matrix was not modified."
+}
