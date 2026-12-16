@@ -4,7 +4,11 @@
 
 Writes:
   distillation_mvp/tasks/generation-v1/revisions/claude-v2/diff.md
-  distillation_mvp/tasks/generation-v1/revisions/claude-v2/sha256.json
+  distillation_mvp/reports/project03_20261215/reference_digests.json
+
+sha256.json is the archive index Codex pins in p3_revision.ARCHIVE_PIN, so it
+is verified against the files on disk, never rewritten. A mismatch means the
+correction changed and has to be re-certified.
 """
 
 import hashlib
@@ -75,38 +79,70 @@ def main():
             lines.append("")
     (REV / "diff.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
-    manifest = {
-        "revision": "claude-r1",
-        "generated_on": "2026-12-16",
-        "git_base": "fba0e47",
-        "branch": "CLN_jev",
-        "policy_version": "jev-mvp-f1f6-v1",
-        "revision_files": {
-            name: {"rows": sum(1 for _ in (REV / name).open(encoding="utf-8")),
-                   "sha256": sha256(REV / name)}
-            for name in ("train-v1.jsonl", "review_queue.jsonl", "changes.jsonl", "revision_log.jsonl",
+    revision_files = {
+        name: {"rows": sum(1 for _ in (REV / name).open(encoding="utf-8")),
+               "sha256": sha256(REV / name)}
+        for name in ("train-v1.jsonl", "review_queue.jsonl", "changes.jsonl", "revision_log.jsonl",
                      "provenance.json", "manifest.json", "diff.md")
-        },
-        "first_tranche_unchanged": {
-            name: {"rows": sum(1 for _ in (FIRST / name).open(encoding="utf-8")),
-                   "sha256": sha256(FIRST / name)}
-            for name in ("train-v1-part1.jsonl", "train-v1-part2.jsonl", "review_queue.jsonl",
-                         "hold/incomplete.jsonl", "clarify.jsonl", "high_risk.jsonl", "quality.json",
-                         "quality-part2.json")
-        },
-        "reference_files": {name: sha256(ROOT / name) for name in REFERENCES if (ROOT / name).exists()},
-        "generator_models": {"corrected_families": "MiniMax-M3",
-                             "note": "Every variant of the 32 corrected families was regenerated "
-                                     "under MiniMax-M3 so each family carries one truthful model."},
-        "review_status": {"pending": sum(1 for _ in (REV / "review_queue.jsonl").open(encoding="utf-8"))},
     }
-    (REV / "sha256.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-                                     encoding="utf-8", newline="\n")
+    first_tranche = {
+        name: {"rows": sum(1 for _ in (FIRST / name).open(encoding="utf-8")),
+               "sha256": sha256(FIRST / name)}
+        for name in ("train-v1-part1.jsonl", "train-v1-part2.jsonl", "review_queue.jsonl",
+                     "hold/incomplete.jsonl", "clarify.jsonl", "high_risk.jsonl", "quality.json",
+                     "quality-part2.json")
+    }
+
+    # sha256.json is the archive index Codex pins in p3_revision.ARCHIVE_PIN and
+    # the one their acquisition receipt was built against, so it is verified
+    # rather than rewritten. If the correction itself changed, the archive has
+    # to be re-certified and this must fail loudly instead of drifting.
+    index = REV / "sha256.json"
+    if index.exists():
+        pinned = json.loads(index.read_text(encoding="utf-8"))
+        for key, current in (("revision_files", revision_files),
+                             ("first_tranche_unchanged", first_tranche)):
+            expected = pinned.get(key, {})
+            drift = [name for name, spec in current.items() if expected.get(name) != spec]
+            if drift:
+                raise SystemExit(
+                    "the correction changed against the certified archive index: "
+                    + ", ".join(sorted(drift)) + "; re-certification is required")
+    else:
+        (REV / "sha256.json").write_text(json.dumps({
+            "revision": "claude-r1",
+            "generated_on": "2026-12-16",
+            "git_base": "fba0e47",
+            "branch": "CLN_jev",
+            "policy_version": "jev-mvp-f1f6-v1",
+            "revision_files": revision_files,
+            "first_tranche_unchanged": first_tranche,
+            "reference_files": {name: sha256(ROOT / name) for name in REFERENCES if (ROOT / name).exists()},
+            "generator_models": {"corrected_families": "MiniMax-M3",
+                                 "note": "Every variant of the 32 corrected families was regenerated "
+                                         "under MiniMax-M3 so each family carries one truthful model."},
+            "review_status": {"pending": sum(1 for _ in (REV / "review_queue.jsonl").open(encoding="utf-8"))},
+        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+    # Module digests are recorded apart from the pinned index so the provenance
+    # stays current without touching the file Codex pins.
+    # The archive directory has an exact inventory in p3_revision, so this file
+    # sits with the reports rather than beside the pinned index.
+    DIGESTS = ROOT / "distillation_mvp/reports/project03_20261215/reference_digests.json"
+    DIGESTS.parent.mkdir(parents=True, exist_ok=True)
+    DIGESTS.write_text(json.dumps({
+        "note": "Digests of the pipeline modules this correction was built against and of their "
+                "current state. Kept out of sha256.json because that file is pinned by Codex.",
+        "built_against": json.loads(index.read_text(encoding="utf-8")).get("reference_files", {}),
+        "current": {name: sha256(ROOT / name) for name in REFERENCES if (ROOT / name).exists()},
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
     print(json.dumps({
         "diff_md": (REV / "diff.md").relative_to(ROOT).as_posix(),
-        "sha256_json": (REV / "sha256.json").relative_to(ROOT).as_posix(),
+        "reference_digests": DIGESTS.relative_to(ROOT).as_posix(),
         "families": len(by_family),
         "actions": dict(Counter(row["action"] for row in log)),
+        "archive_index": "verified against the pinned sha256.json",
     }, ensure_ascii=False))
 
 

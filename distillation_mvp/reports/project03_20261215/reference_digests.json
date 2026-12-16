@@ -1,0 +1,25 @@
+{
+  "note": "Digests of the pipeline modules this correction was built against and of their current state. Kept out of sha256.json because that file is pinned by Codex.",
+  "built_against": {
+    "distillation_mvp/policy.json": "039b500c513aa18ca35f17c85967c1f207fa4359ffa35f8e24e6a3f62c3950a2",
+    "distillation_mvp/scenario_matrix.json": "7445017456d2c01271d574f793040f579674da49bc4f4a5c93c06012ac145289",
+    "distillation_mvp/p3_intake.py": "55320418419e3ebf9b20074b88d5aa0cd5ec1553d7e68a906763bdf3407ecbeb",
+    "distillation_mvp/p3_guard.py": "e35b8e577c176efc483c8911fb22dbaccba5e9fdf7b12326b822a9cf4e653bd6",
+    "distillation_mvp/p3_blind.py": "857d49fe3bbcb0d90c746584f88765848176a130886c9b8428271be4c9ae803b",
+    "distillation_mvp/configs/p3_family_screen.json": "511ea15833dc3bf6b91821a2bd44f1fa7e74f86ec1401d7d4ed95dab54ff1385",
+    "distillation_mvp/configs/p3_exclusions.json": "81a1a7f6ac34bb7b5536e1c4f1f5dd8f617caa487484f957166d3284a9f51dc8",
+    "distillation_mvp/tasks/generation-v1/output/claude/quality.json": "0117a1819b4d871941ba2fedfa61eb0f2b4f0d690781d89eae27abf0b0ab67fa",
+    "distillation_mvp/tasks/generation-v1/output/claude/quality-part2.json": "c72450f9f580eb7181ee4e41c237a0aa5b705b06e9698e1267180ab0a278de70"
+  },
+  "current": {
+    "distillation_mvp/policy.json": "039b500c513aa18ca35f17c85967c1f207fa4359ffa35f8e24e6a3f62c3950a2",
+    "distillation_mvp/scenario_matrix.json": "7445017456d2c01271d574f793040f579674da49bc4f4a5c93c06012ac145289",
+    "distillation_mvp/p3_intake.py": "023c53d6408a1be3e30816874045759a49e4181c9904d67d117518f83e56abac",
+    "distillation_mvp/p3_guard.py": "e35b8e577c176efc483c8911fb22dbaccba5e9fdf7b12326b822a9cf4e653bd6",
+    "distillation_mvp/p3_blind.py": "b9b29f14246b9fa849dd815964d9561e34f121cfa3d34c8f002f8031b378de62",
+    "distillation_mvp/configs/p3_family_screen.json": "511ea15833dc3bf6b91821a2bd44f1fa7e74f86ec1401d7d4ed95dab54ff1385",
+    "distillation_mvp/configs/p3_exclusions.json": "81a1a7f6ac34bb7b5536e1c4f1f5dd8f617caa487484f957166d3284a9f51dc8",
+    "distillation_mvp/tasks/generation-v1/output/claude/quality.json": "0117a1819b4d871941ba2fedfa61eb0f2b4f0d690781d89eae27abf0b0ab67fa",
+    "distillation_mvp/tasks/generation-v1/output/claude/quality-part2.json": "c72450f9f580eb7181ee4e41c237a0aa5b705b06e9698e1267180ab0a278de70"
+  }
+}

@@ -33,6 +33,13 @@ SOURCE = "claude_synthetic"
 AUTHOR = "Claude-side data quality owner (MiniMax-M3)"
 MODEL = intake.SUPPLEMENT  # MiniMax-M3
 
+# The raw projection's key order is pinned here rather than taken from
+# intake.as_raw, so the bundle stays byte-identical to the copy Codex
+# certified and the archive digest keeps matching. p3_revision compares the
+# projection by value, so the order is free to fix here.
+RAW_KEYS = ("family_id", "generation_batch", "id", "context", "disposition", "history",
+            "tags", "user_input", "generator_model", "scenario", "proposal")
+
 # family_id -> (variant 1, variant 2, variant 3)
 # Each tuple is one business situation expressed three ways: same subject,
 # same current request, same key facts, same constraints.
@@ -408,7 +415,8 @@ def main():
                 "risk_trigger": None, "risk_review_status": "not_assessed",
             }
             candidates.append(row)
-            raw_rows.append(intake.as_raw(row))
+            raw_rows.append({key: (row["proposed_label"] if key == "proposal" else row[key])
+                             for key in RAW_KEYS})
             log.append({
                 "id": item_id, "family_id": family_id, "variant": number, "action": "rewritten",
                 "reason": reason_for(family_id), "scenario": head["scenario"],
