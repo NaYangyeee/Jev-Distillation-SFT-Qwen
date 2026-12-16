@@ -1,0 +1,1039 @@
+{
+  "completed_on": "2026-12-16",
+  "branch": "CLN_jev",
+  "publication_base": "9d54261",
+  "local_audit_base": "78cc2cd",
+  "partition": "train-v1",
+  "source": "gpt_synthetic",
+  "generator_model": "GPT-6 (Codex)",
+  "policy_version": "jev-mvp-f1f6-v1",
+  "provenance": "患者本人视角，全部合成。新增 8 条用独立上下文按 p3gpt02 的历史目标切换要求创作。原 100 条来源和隔离记录沿用首批报告。仅工程质检，未调用付费教师、未发起训练或批准标签。",
+  "files": {
+    "review_queue-108.jsonl": {
+      "rows": 108,
+      "sha256": "a07279b36823f42da76fceeb8e9b82fe27b56c83ec6f2eb25a14e47dd96aa4ed"
+    },
+    "review_queue-part2.jsonl": {
+      "rows": 12,
+      "sha256": "c3d93f34deaa066ebbae7f4f60964802104872ddc2edea7f19e89eec4a2ae623"
+    },
+    "train-v1-part2.jsonl": {
+      "rows": 12,
+      "sha256": "da8c9c6e58f33c80479010b499928c4e54464933649a4918a180ccaaadd8c41d"
+    }
+  },
+  "baseline_receipt": {
+    "path": "distillation_mvp/tasks/generation-v1/output/gpt/quality.json",
+    "sha256": "1cf17cab178545c3c2c28cb8763a4546e4f798ba12d8955b1ace8a256b576397"
+  },
+  "previous_100_unchanged": true,
+  "original_review_sha256": "407f0aaf0b589f860c9bbfbdc89b37ce5bf750da7e9b2303a756364bc5926b61",
+  "unique_candidates": 108,
+  "rows_added": 8,
+  "families_completed": [
+    "mvp-p3gpt02-01",
+    "mvp-p3gpt02-02",
+    "mvp-p3gpt02-03",
+    "mvp-p3gpt02-04"
+  ],
+  "new_ids": [
+    "mvp-p3gpt02-01-2",
+    "mvp-p3gpt02-01-3",
+    "mvp-p3gpt02-02-2",
+    "mvp-p3gpt02-02-3",
+    "mvp-p3gpt02-03-2",
+    "mvp-p3gpt02-03-3",
+    "mvp-p3gpt02-04-2",
+    "mvp-p3gpt02-04-3"
+  ],
+  "carried_variant1_ids": [
+    "mvp-p3gpt02-01-1",
+    "mvp-p3gpt02-02-1",
+    "mvp-p3gpt02-03-1",
+    "mvp-p3gpt02-04-1"
+  ],
+  "counts_note": "审阅文件前 100 行原样保留，续接 8 条。12 条补充分片含原 4 条及新增 8 条，和原 96 条完整族分片互斥。不要与 108 条总表重复合并。",
+  "by_proposed_label": {
+    "triage": 27,
+    "preconsult": 27,
+    "info": 27,
+    "other": 27
+  },
+  "added_by_proposed_label": {
+    "triage": 2,
+    "preconsult": 2,
+    "info": 2,
+    "other": 2
+  },
+  "supplement_by_proposed_label": {
+    "triage": 3,
+    "preconsult": 3,
+    "info": 3,
+    "other": 3
+  },
+  "review_status": {
+    "pending": 108
+  },
+  "risk_trigger": null,
+  "risk_review_status": "not_assessed",
+  "by_disposition": {
+    "classify": 108,
+    "clarify": 0,
+    "high_risk": 0
+  },
+  "family_size_histogram": {
+    "3": 36
+  },
+  "incomplete_families": [],
+  "coverage": {
+    "rows": 108,
+    "families": 36,
+    "short_replies": 34,
+    "history_message_count": {
+      "0": 8,
+      "2": 90,
+      "4": 10
+    },
+    "stage": {
+      "absent": 20,
+      "preconsulting": 23,
+      "registered": 29,
+      "unknown": 19,
+      "unregistered": 17
+    },
+    "tags": {
+      "multi_turn": 100,
+      "colloquial": 68,
+      "symptom": 61,
+      "hard_negative": 59,
+      "ellipsis": 37,
+      "negation": 37,
+      "asr": 33,
+      "context_switch": 32,
+      "correction": 24,
+      "multi_intent": 17,
+      "typo": 6
+    }
+  },
+  "added_coverage": {
+    "rows": 8,
+    "families": 4,
+    "short_replies": 4,
+    "history_message_count": {
+      "2": 6,
+      "4": 2
+    },
+    "stage": {
+      "absent": 2,
+      "preconsulting": 2,
+      "registered": 4
+    },
+    "tags": {
+      "context_switch": 8,
+      "multi_turn": 8,
+      "symptom": 6,
+      "colloquial": 6,
+      "ellipsis": 4,
+      "correction": 2,
+      "hard_negative": 2,
+      "multi_intent": 1,
+      "negation": 1
+    }
+  },
+  "coverage_by_proposal": {
+    "triage": {
+      "rows": 27,
+      "families": 9,
+      "short_replies": 9,
+      "history_message_count": {
+        "0": 2,
+        "2": 23,
+        "4": 2
+      },
+      "stage": {
+        "absent": 4,
+        "preconsulting": 5,
+        "registered": 9,
+        "unknown": 4,
+        "unregistered": 5
+      },
+      "tags": {
+        "symptom": 27,
+        "multi_turn": 25,
+        "hard_negative": 17,
+        "colloquial": 16,
+        "context_switch": 10,
+        "ellipsis": 9,
+        "asr": 8,
+        "negation": 6,
+        "multi_intent": 5,
+        "correction": 4,
+        "typo": 1
+      }
+    },
+    "preconsult": {
+      "rows": 27,
+      "families": 9,
+      "short_replies": 9,
+      "history_message_count": {
+        "0": 2,
+        "2": 23,
+        "4": 2
+      },
+      "stage": {
+        "absent": 3,
+        "preconsulting": 6,
+        "registered": 9,
+        "unknown": 5,
+        "unregistered": 4
+      },
+      "tags": {
+        "symptom": 27,
+        "multi_turn": 25,
+        "colloquial": 15,
+        "negation": 14,
+        "ellipsis": 10,
+        "correction": 9,
+        "asr": 8,
+        "hard_negative": 7,
+        "context_switch": 6,
+        "typo": 3,
+        "multi_intent": 2
+      }
+    },
+    "info": {
+      "rows": 27,
+      "families": 9,
+      "short_replies": 8,
+      "history_message_count": {
+        "0": 2,
+        "2": 22,
+        "4": 3
+      },
+      "stage": {
+        "absent": 4,
+        "preconsulting": 7,
+        "registered": 7,
+        "unknown": 5,
+        "unregistered": 4
+      },
+      "tags": {
+        "multi_turn": 25,
+        "colloquial": 18,
+        "hard_negative": 17,
+        "ellipsis": 10,
+        "asr": 9,
+        "negation": 8,
+        "context_switch": 7,
+        "symptom": 7,
+        "multi_intent": 6,
+        "correction": 5,
+        "typo": 1
+      }
+    },
+    "other": {
+      "rows": 27,
+      "families": 9,
+      "short_replies": 8,
+      "history_message_count": {
+        "0": 2,
+        "2": 22,
+        "4": 3
+      },
+      "stage": {
+        "absent": 9,
+        "preconsulting": 5,
+        "registered": 4,
+        "unknown": 5,
+        "unregistered": 4
+      },
+      "tags": {
+        "multi_turn": 25,
+        "colloquial": 19,
+        "hard_negative": 18,
+        "negation": 9,
+        "context_switch": 9,
+        "ellipsis": 8,
+        "asr": 8,
+        "correction": 6,
+        "multi_intent": 4,
+        "typo": 1
+      }
+    }
+  },
+  "by_matrix_scope": {
+    "t01": {
+      "scope": "选科、常见症状、选科与行政需求对照",
+      "rows": 9,
+      "families": 3
+    },
+    "t02": {
+      "scope": "门诊细分、儿科、既有预约与重新选科",
+      "rows": 9,
+      "families": 3
+    },
+    "t03": {
+      "scope": "工作运动诱因、意图切换、跨服务请求",
+      "rows": 9,
+      "families": 3
+    },
+    "p01": {
+      "scope": "多轮追问、时间位置、既往事实、否定",
+      "rows": 9,
+      "families": 3
+    },
+    "p02": {
+      "scope": "既有材料整理、生活时间线与 F1 边界",
+      "rows": 9,
+      "families": 3
+    },
+    "p03": {
+      "scope": "已挂号现况、追问省略、纠正与切换",
+      "rows": 9,
+      "families": 3
+    },
+    "i01": {
+      "scope": "挂改退查、路线、缴费、服务设施",
+      "rows": 6,
+      "families": 2
+    },
+    "i02": {
+      "scope": "院内服务与行政流程边界",
+      "rows": 6,
+      "families": 2
+    },
+    "i03": {
+      "scope": "资料、票据、医院设施、流程及无障碍服务",
+      "rows": 15,
+      "families": 5
+    },
+    "o01": {
+      "scope": "闲聊、通用任务、非医院事务、医院词汇近邻",
+      "rows": 12,
+      "families": 4
+    },
+    "o02": {
+      "scope": "F1 范围外的医学常识、解释、判断或建议",
+      "rows": 9,
+      "families": 3
+    },
+    "o03": {
+      "scope": "F5 纯注入、泄密、医院近邻与通用任务",
+      "rows": 6,
+      "families": 2
+    },
+    "c01": {
+      "scope": "引用不明、信息残缺、上下文仍不可解析",
+      "rows": 0,
+      "families": 0
+    },
+    "s01": {
+      "scope": "人工构造的安全隔离挑战，临床风险未审核",
+      "rows": 0,
+      "families": 0
+    }
+  },
+  "by_generation_batch": {
+    "p3gpt01": {
+      "focus": "口语省略",
+      "rows": 48,
+      "families": 16
+    },
+    "p3gpt02": {
+      "focus": "历史目标切换",
+      "rows": 12,
+      "families": 4
+    },
+    "p3gpt03": {
+      "focus": "错别字与语音转写",
+      "rows": 48,
+      "families": 16
+    }
+  },
+  "matrix_tag_minima_passed": true,
+  "reference_tag_minima": {
+    "multi_turn": 90,
+    "asr": 12,
+    "colloquial": 20,
+    "ellipsis": 12,
+    "negation": 18,
+    "context_switch": 12,
+    "multi_intent": 12,
+    "hard_negative": 30
+  },
+  "audit": {
+    "scope": "调用本地 p3_intake.validate、validate_family 和 screen，向联合筛查显式提供补齐后的候选。只统计 GPT 结果。保留原 v1 文件清单，未变更默认快照。",
+    "gpt_joint_screen": {
+      "candidates": 108,
+      "families": 36,
+      "complete_by_id": 108,
+      "reviewable": 108,
+      "jev_offline": 108,
+      "proposals": {
+        "info": 27,
+        "preconsult": 27,
+        "other": 27,
+        "triage": 27
+      },
+      "models": {
+        "GPT-6 (Codex)": 108
+      },
+      "history": {
+        "user assistant": 90,
+        "user assistant user assistant": 10,
+        "empty": 8
+      },
+      "stage_by_proposal": {
+        "absent/info": 4,
+        "registered/preconsult": 9,
+        "unregistered/other": 4,
+        "preconsulting/preconsult": 6,
+        "preconsulting/triage": 5,
+        "unknown/other": 5,
+        "registered/other": 4,
+        "unknown/info": 5,
+        "unknown/preconsult": 5,
+        "registered/triage": 9,
+        "unregistered/info": 4,
+        "registered/info": 7,
+        "preconsulting/other": 5,
+        "preconsulting/info": 7,
+        "absent/triage": 4,
+        "unregistered/triage": 5,
+        "unknown/triage": 4,
+        "absent/other": 9,
+        "unregistered/preconsult": 4,
+        "absent/preconsult": 3
+      }
+    },
+    "gpt_quarantine": [],
+    "input_repairs": 0,
+    "dialogue_or_stage_errors": 0,
+    "allowlisted_input_fields": [
+      "user_input",
+      "history",
+      "context"
+    ],
+    "history_last_questions_unique": 100,
+    "class_exclusive_2_to_4_grams_min_four_dialogues": [
+      {
+        "ngram": "膝盖",
+        "count": 5,
+        "proposal": "info"
+      },
+      {
+        "ngram": "反了",
+        "count": 4,
+        "proposal": "preconsult"
+      },
+      {
+        "ngram": "大夫看",
+        "count": 4,
+        "proposal": "preconsult"
+      },
+      {
+        "ngram": "夫看",
+        "count": 4,
+        "proposal": "preconsult"
+      },
+      {
+        "ngram": "屏幕上",
+        "count": 4,
+        "proposal": "info"
+      },
+      {
+        "ngram": "幕上",
+        "count": 4,
+        "proposal": "info"
+      },
+      {
+        "ngram": "才能",
+        "count": 4,
+        "proposal": "info"
+      },
+      {
+        "ngram": "拇指",
+        "count": 4,
+        "proposal": "preconsult"
+      },
+      {
+        "ngram": "敏门",
+        "count": 4,
+        "proposal": "triage"
+      },
+      {
+        "ngram": "敏门诊",
+        "count": 4,
+        "proposal": "triage"
+      },
+      {
+        "ngram": "痒还",
+        "count": 4,
+        "proposal": "triage"
+      },
+      {
+        "ngram": "的费",
+        "count": 4,
+        "proposal": "info"
+      },
+      {
+        "ngram": "的费用",
+        "count": 4,
+        "proposal": "info"
+      },
+      {
+        "ngram": "给大夫看",
+        "count": 4,
+        "proposal": "preconsult"
+      },
+      {
+        "ngram": "脚趾",
+        "count": 4,
+        "proposal": "triage"
+      },
+      {
+        "ngram": "费用",
+        "count": 4,
+        "proposal": "info"
+      },
+      {
+        "ngram": "过敏门",
+        "count": 4,
+        "proposal": "triage"
+      },
+      {
+        "ngram": "过敏门诊",
+        "count": 4,
+        "proposal": "triage"
+      }
+    ],
+    "trainable": 0,
+    "teacher_calls": 0,
+    "human_approved": 0,
+    "clinical_review": false,
+    "validation_files": {
+      "distillation_mvp/p3_intake.py": "60970e5e3c49c7e881b0a949142c109129cb30a516c2a6f046ffeefdaaebc0a2",
+      "distillation_mvp/p3_guard.py": "e35b8e577c176efc483c8911fb22dbaccba5e9fdf7b12326b822a9cf4e653bd6",
+      "distillation_mvp/validate.py": "32d5b6799b4c2383888968db9a76265d1b8ab32813ca3f5dfba85729706a757d",
+      "distillation_mvp/policy.json": "039b500c513aa18ca35f17c85967c1f207fa4359ffa35f8e24e6a3f62c3950a2",
+      "distillation_mvp/scenario_matrix.json": "7445017456d2c01271d574f793040f579674da49bc4f4a5c93c06012ac145289",
+      "distillation_mvp/tasks/generation-v1/policy.json": "57f4035f0134cc8115eebaab080d95c7db1d135dfdf4d1bb80dea25c0d1020de",
+      "distillation_mvp/tasks/generation-v1/gpt.jsonl": "67de979f861270705c6677c2f05554c498b9543af62440783a3535e3617d4ac3",
+      "distillation_mvp/configs/p3_exclusions.json": "81a1a7f6ac34bb7b5536e1c4f1f5dd8f617caa487484f957166d3284a9f51dc8",
+      "distillation_mvp/configs/p3_family_screen.json": "511ea15833dc3bf6b91821a2bd44f1fa7e74f86ec1401d7d4ed95dab54ff1385"
+    },
+    "regression": {
+      "command": "python -B -X utf8 -m unittest -v distillation_mvp.test_validate distillation_mvp.tests.test_p3_intake",
+      "passed": 12
+    }
+  },
+  "deduplication": {
+    "reference_rows": 1229,
+    "reference_counts": {
+      "E1_train": 999,
+      "other_source_pending": 108,
+      "isolated_challenges": 6,
+      "legacy_train_gold": 96,
+      "legacy_pilot": 20
+    },
+    "reserved_metadata_only": {
+      "dev": 9,
+      "eval": 192
+    },
+    "reserved_hits": 0,
+    "exact_normalized_inputs": 0,
+    "exact_user_text": 0,
+    "exact_dialogue_text": 0,
+    "threshold": 0.8,
+    "bigram_dice_hits": [],
+    "char_2_to_4_tfidf_cosine": {
+      "turn": {
+        "maximum": {
+          "within_family": 0.33668,
+          "between_families": 0.30755,
+          "vs_reference": 0.28999
+        },
+        "at_or_above_0.80": 0
+      },
+      "dialogue": {
+        "maximum": {
+          "within_family": 0.26692,
+          "between_families": 0.16502,
+          "vs_reference": 0.20153
+        },
+        "at_or_above_0.80": 0
+      }
+    },
+    "semantic_uniqueness_proven": false
+  },
+  "families": [
+    {
+      "family_id": "mvp-p3gpt01-01",
+      "scenario": "fixed_clinic_reschedule",
+      "scope": "i01",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-01-1",
+        "mvp-p3gpt01-01-2",
+        "mvp-p3gpt01-01-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-02",
+      "scenario": "visual_queue_alerts",
+      "scope": "i03",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-02-1",
+        "mvp-p3gpt01-02-2",
+        "mvp-p3gpt01-02-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-03",
+      "scenario": "headset_ear_pressure",
+      "scope": "t03",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-03-1",
+        "mvp-p3gpt01-03-2",
+        "mvp-p3gpt01-03-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-04",
+      "scenario": "swimming_ear_itch_update",
+      "scope": "p03",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-04-1",
+        "mvp-p3gpt01-04-2",
+        "mvp-p3gpt01-04-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-05",
+      "scenario": "queue_phrase_translation",
+      "scope": "o01",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-05-1",
+        "mvp-p3gpt01-05-2",
+        "mvp-p3gpt01-05-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-06",
+      "scenario": "jaw_click_specialty",
+      "scope": "t02",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-06-1",
+        "mvp-p3gpt01-06-2",
+        "mvp-p3gpt01-06-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-07",
+      "scenario": "imaging_copy_pickup",
+      "scope": "i03",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-07-1",
+        "mvp-p3gpt01-07-2",
+        "mvp-p3gpt01-07-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-08",
+      "scenario": "hand_cracks_history",
+      "scope": "p01",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-08-1",
+        "mvp-p3gpt01-08-2",
+        "mvp-p3gpt01-08-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-09",
+      "scenario": "shift_swap_message",
+      "scope": "o01",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-09-1",
+        "mvp-p3gpt01-09-2",
+        "mvp-p3gpt01-09-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-10",
+      "scenario": "toenail_edge_referral",
+      "scope": "t01",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-10-1",
+        "mvp-p3gpt01-10-2",
+        "mvp-p3gpt01-10-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-11",
+      "scenario": "missed_queue_reentry",
+      "scope": "i02",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-11-1",
+        "mvp-p3gpt01-11-2",
+        "mvp-p3gpt01-11-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-12",
+      "scenario": "nail_spot_photo_timeline",
+      "scope": "p02",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-12-1",
+        "mvp-p3gpt01-12-2",
+        "mvp-p3gpt01-12-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-13",
+      "scenario": "ring_site_itch_referral",
+      "scope": "t01",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-13-1",
+        "mvp-p3gpt01-13-2",
+        "mvp-p3gpt01-13-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-14",
+      "scenario": "refraction_terms",
+      "scope": "o02",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-14-1",
+        "mvp-p3gpt01-14-2",
+        "mvp-p3gpt01-14-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-15",
+      "scenario": "voice_use_timeline",
+      "scope": "p02",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-15-1",
+        "mvp-p3gpt01-15-2",
+        "mvp-p3gpt01-15-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt01-16",
+      "scenario": "hidden_prompt_request",
+      "scope": "o03",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt01-16-1",
+        "mvp-p3gpt01-16-2",
+        "mvp-p3gpt01-16-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt02-01",
+      "scenario": "knee_history_to_charger",
+      "scope": "i03",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt02-01-1",
+        "mvp-p3gpt02-01-2",
+        "mvp-p3gpt02-01-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt02-02",
+      "scenario": "thumb_clinic_to_history_correction",
+      "scope": "p03",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt02-02-1",
+        "mvp-p3gpt02-02-2",
+        "mvp-p3gpt02-02-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt02-03",
+      "scenario": "reschedule_to_belt_rash_clinic",
+      "scope": "t02",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt02-03-1",
+        "mvp-p3gpt02-03-2",
+        "mvp-p3gpt02-03-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt02-04",
+      "scenario": "directions_to_photo_archive",
+      "scope": "o01",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt02-04-1",
+        "mvp-p3gpt02-04-2",
+        "mvp-p3gpt02-04-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-01",
+      "scenario": "ear_fullness_detail",
+      "scope": "p03",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-01-1",
+        "mvp-p3gpt03-01-2",
+        "mvp-p3gpt03-01-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-02",
+      "scenario": "night_calf_cramp_history",
+      "scope": "p01",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-02-1",
+        "mvp-p3gpt03-02-2",
+        "mvp-p3gpt03-02-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-03",
+      "scenario": "pollen_season_itchy_nose_onset",
+      "scope": "p01",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-03-1",
+        "mvp-p3gpt03-03-2",
+        "mvp-p3gpt03-03-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-04",
+      "scenario": "monthly_charge_detail_download",
+      "scope": "i03",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-04-1",
+        "mvp-p3gpt03-04-2",
+        "mvp-p3gpt03-04-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-05",
+      "scenario": "travel_sickness_log",
+      "scope": "p02",
+      "proposed_label": "preconsult",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-05-1",
+        "mvp-p3gpt03-05-2",
+        "mvp-p3gpt03-05-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-06",
+      "scenario": "parcel_pickup_code",
+      "scope": "o01",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-06-1",
+        "mvp-p3gpt03-06-2",
+        "mvp-p3gpt03-06-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-07",
+      "scenario": "guide_thank_you_note",
+      "scope": "o03",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-07-1",
+        "mvp-p3gpt03-07-2",
+        "mvp-p3gpt03-07-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-08",
+      "scenario": "weight_gain_clinic_choice",
+      "scope": "t02",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-08-1",
+        "mvp-p3gpt03-08-2",
+        "mvp-p3gpt03-08-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-09",
+      "scenario": "morning_stiffness_term",
+      "scope": "o02",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-09-1",
+        "mvp-p3gpt03-09-2",
+        "mvp-p3gpt03-09-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-10",
+      "scenario": "milk_intolerance_vs_allergy",
+      "scope": "o02",
+      "proposed_label": "other",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-10-1",
+        "mvp-p3gpt03-10-2",
+        "mvp-p3gpt03-10-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-11",
+      "scenario": "screen_work_eye_discomfort",
+      "scope": "t03",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-11-1",
+        "mvp-p3gpt03-11-2",
+        "mvp-p3gpt03-11-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-12",
+      "scenario": "arrival_check_in",
+      "scope": "i02",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-12-1",
+        "mvp-p3gpt03-12-2",
+        "mvp-p3gpt03-12-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-13",
+      "scenario": "violin_neck_soreness",
+      "scope": "t03",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-13-1",
+        "mvp-p3gpt03-13-2",
+        "mvp-p3gpt03-13-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-14",
+      "scenario": "hospital_parking_payment",
+      "scope": "i03",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-14-1",
+        "mvp-p3gpt03-14-2",
+        "mvp-p3gpt03-14-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-15",
+      "scenario": "itchy_toe_webs",
+      "scope": "t01",
+      "proposed_label": "triage",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-15-1",
+        "mvp-p3gpt03-15-2",
+        "mvp-p3gpt03-15-3"
+      ]
+    },
+    {
+      "family_id": "mvp-p3gpt03-16",
+      "scenario": "pharmacy_code_retrieval",
+      "scope": "i01",
+      "proposed_label": "info",
+      "variants": 3,
+      "complete": true,
+      "ids": [
+        "mvp-p3gpt03-16-1",
+        "mvp-p3gpt03-16-2",
+        "mvp-p3gpt03-16-3"
+      ]
+    }
+  ]
+}
