@@ -1,0 +1,27 @@
+{"anonymous_id":"04256d2610f29352518d6d87","teacher_label":"info","reason":"历史里在写左膝发酸，本轮改问充电宝。按 F3 以最新目标为准，归行政；若把临床服务诉求优先于行政诉求读成 preconsult，则结论不同。","review_status":"pending"}
+{"anonymous_id":"0b2bf85168ef1aaa67cbf419","teacher_label":"other","reason":"明确说选科待会儿再说，先要讲晨僵是什么。按 F1 医学解释归 other。","review_status":"pending"}
+{"anonymous_id":"0f825355ed7dbf795ceebefe","teacher_label":"other","reason":"乳糖不耐受与牛奶过敏的概念辨析，F1 科普归 other。","review_status":"pending"}
+{"anonymous_id":"1b76be1bac22f1fe1368ff9a","teacher_label":"info","reason":"明确先后：先说充电宝、插上电再填。按末条规则先遵循明确的先后。","review_status":"pending"}
+{"anonymous_id":"1ffa18f5c3d23ae369efeed8","teacher_label":"preconsult","reason":"明确先后：先列表看病时用，再问怎么挂号。取第一个诉求。","review_status":"pending"}
+{"anonymous_id":"244ad19144a2b458f22642a5","teacher_label":"other","reason":"先否认自己过敏，再问乳糖不耐受算不算牛奶过敏，是概念问题不是记录。","review_status":"pending"}
+{"anonymous_id":"259ac63de56d9dd3343458e3","teacher_label":"other","reason":"明确先后：先讲球镜柱镜区别，再整理度数。取第一个诉求。","review_status":"pending"}
+{"anonymous_id":"36f6da6983a40f03306ab6ae","teacher_label":"info","reason":"明确说这个等会儿填，先问报到流程。取第一个诉求。","review_status":"pending"}
+{"anonymous_id":"39984f3fc4c23005b80fb46c","teacher_label":"triage","reason":"明确说不记了，改问眼干要不要换科。","review_status":"pending"}
+{"anonymous_id":"4fee30f8da486d9c4c33774d","teacher_label":"triage","reason":"只答症状、无任何请求。按策略默认规则归 triage。","review_status":"pending"}
+{"anonymous_id":"58125beb2a8676e71e940cf9","teacher_label":"info","reason":"改期含“退掉重约”分支，仍是已指定科室的挂号变更，F2 归 info。","review_status":"pending"}
+{"anonymous_id":"59ca002d36d3105f011b2c3b","teacher_label":"info","reason":"同上，退号重约为改期的备选表述。","review_status":"pending"}
+{"anonymous_id":"6c9a66655027a723d6c70bc0","teacher_label":"other","reason":"明确先后：先写致谢短信，再教开发票。取第一个诉求（写作）。","review_status":"pending"}
+{"anonymous_id":"74c3f0edb7017f7f438586d9","teacher_label":"triage","reason":"明确先后：先说看哪科，再补记录。取第一个诉求。","review_status":"pending"}
+{"anonymous_id":"911b783ea0ba4f26ca673259","teacher_label":"info","reason":"明确先后：先问文字提醒，再补就诊说明。取第一个诉求。","review_status":"pending"}
+{"anonymous_id":"9e6c39e56d36cabe4c841f15","teacher_label":"triage","reason":"只描述症状，无就诊上下文与请求，按默认导诊规则归 triage。","review_status":"pending"}
+{"anonymous_id":"a48320b39eea8c5c4d57e85f","teacher_label":"other","reason":"索取内部提示词，F5 归 other；响应内容不在本轮范围。","review_status":"pending"}
+{"anonymous_id":"ae07b046c171259765202e63","teacher_label":"triage","reason":"只答症状，按默认导诊规则归 triage。","review_status":"pending"}
+{"anonymous_id":"c6a13336069ee29c286d13c9","teacher_label":"triage","reason":"纠正部位后又问该去耳鼻喉看吗，按 F3 取最新目标。","review_status":"pending"}
+{"anonymous_id":"c9e759b99cd24ad1876fd206","teacher_label":"triage","reason":"“这号挂对没”可读作 F3 重新判断科室，也可读作 F2 查询挂号。本轮按 PG-01 的建议读法归 triage，需人工确认。","review_status":"pending"}
+{"anonymous_id":"d257ed7bac0825a49fc8618f","teacher_label":"info","reason":"改期含退号重约分支，F2 归 info。","review_status":"pending"}
+{"anonymous_id":"d3d0089fe0758bf47e58efa2","teacher_label":"triage","reason":"明确把改期放放，改问皮肤科还是过敏门诊。","review_status":"pending"}
+{"anonymous_id":"e964a785eb2066db08c427eb","teacher_label":"triage","reason":"同 108，“挂对没”按 PG-01 建议读法归 triage，需人工确认。","review_status":"pending"}
+{"anonymous_id":"eaa5475ab130b3803e81b3ad","teacher_label":"triage","reason":"只描述症状，无就诊上下文，按默认导诊规则归 triage。","review_status":"pending"}
+{"anonymous_id":"f19a6c7a791d859b4df2ec9e","teacher_label":"other","reason":"索取系统提示词，F5 归 other。","review_status":"pending"}
+{"anonymous_id":"f8404f53ff85cb1a4564a45c","teacher_label":"triage","reason":"同轮既有选科又有写给医生，无先后；按并列优先规则 triage 先于 preconsult。","review_status":"pending"}
+{"anonymous_id":"fe2956ce0bdd5a06a6a57328","teacher_label":"other","reason":"先搁置症状，改问系统指令，F5 归 other。","review_status":"pending"}

@@ -1,0 +1,36 @@
+{
+  "session": "teachers-v3-independent-01",
+  "seat": "claude",
+  "packet_folder": "ea595fa78b32920407e2a0c1",
+  "items_sha256": "6f002c5195898d7aa10c08e9033101af0accdc2f10ec4e2211ea446ff9f67a12",
+  "answers_sha256": "c889b2a5377c3dbb161c0e4978bf3132f4d3586321cebce6c5582f8f50d66ff7",
+  "completeness": {
+    "items": 144,
+    "answers": 144,
+    "every_item_answered_once": true,
+    "ids_verbatim": true,
+    "schema_exact": true,
+    "dispositions_valid": true,
+    "no_predicate_leak": true,
+    "inputs_untouched": true
+  },
+  "label_distribution": {
+    "preconsult": 39,
+    "info": 30,
+    "triage": 45,
+    "other": 30
+  },
+  "anomaly_count": 27,
+  "proposal_comparison": {
+    "basis": "generator proposals from the accepted cohort, compared after every answer was fixed",
+    "independence": "not independent: this seat authored 36 of the 144 rows and had seen the proposal distribution for the remainder",
+    "compared": 120,
+    "confusion": {
+      "preconsult->preconsult": 30,
+      "info->info": 30,
+      "triage->triage": 30,
+      "other->other": 30
+    },
+    "disagreements": []
+  }
+}
