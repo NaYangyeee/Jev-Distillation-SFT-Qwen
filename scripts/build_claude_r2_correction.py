@@ -219,13 +219,17 @@ def main():
 
             origin = first.get(row_id)
             origin_fp = input_fingerprint(origin) if origin else None
+            # p3_revision compares against the first tranche, not against the
+            # intermediate claude-r1 archive, so the ledger's "before" is the
+            # first-tranche row. The r1 step is kept in the lineage file.
+            baseline = origin if origin else before
             log.append({
                 "id": row_id, "family_id": family_id, "variant": number,
                 "action": "rewritten", "reason": REASONS[family_id],
                 "scenario": new["scenario"], "proposed_label": new["proposed_label"],
-                "before": before["user_input"], "after": new["user_input"],
-                "history_before": before["history"], "history_after": new["history"],
-                "generator_model_before": before["generator_model"],
+                "before": baseline["user_input"], "after": new["user_input"],
+                "history_before": baseline["history"], "history_after": new["history"],
+                "generator_model_before": baseline["generator_model"],
                 "generator_model_after": MODEL,
                 "review_status": "pending",
             })
@@ -269,7 +273,19 @@ def main():
     bundle.mkdir(parents=True)
     write_jsonl(bundle / "review_queue.jsonl", candidates)
     write_jsonl(bundle / "train-v1.jsonl", raw_rows)
-    write_jsonl(bundle / "changes.jsonl", log)
+    # changes.jsonl is the per-family change evidence p3_revision checks:
+    # family_id, the previous input fingerprints, the revised ones and a reason.
+    family_changes = []
+    for family_id in sorted(EDITS):
+        group = [row for row in candidates if row["family_id"] == family_id]
+        family_changes.append({
+            "family_id": family_id,
+            "previous_inputs": {f"{family_id}-{n}": input_fingerprint(first[f"{family_id}-{n}"])
+                               for n in (1, 2, 3)},
+            "revised_inputs": {row["id"]: input_fingerprint(row) for row in group},
+            "reason": REASONS[family_id],
+        })
+    write_jsonl(bundle / "changes.jsonl", family_changes)
     (bundle / "provenance.json").write_text(json.dumps({
         "author": AUTHOR, "generator_model": MODEL,
         "evidence": "Every variant of the 24 quarantined families was rewritten in this pass so the "
@@ -278,10 +294,17 @@ def main():
                     "row-level lineage is in revisions/claude-v3/lineage.jsonl.",
         "model_snapshot": None,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    # The request digest is filled in by verify_claude_r2_contract.py against the
+    # screen state Codex will be in. Carry it across a rebuild so the manifest
+    # is never left with an empty pin.
+    prior_digest = ""
+    prior_manifest = RECORD / "manifest.json"
+    if prior_manifest.exists():
+        prior_digest = json.loads(prior_manifest.read_text(encoding="utf-8")).get("request_sha256", "")
     (bundle / "manifest.json").write_text(json.dumps({
         "version": "claude-r2", "source": SOURCE, "policy_version": POLICY_VERSION,
         "partition": "train-v1",
-        "request_sha256": "",
+        "request_sha256": prior_digest,
         "files": {name: sha256(bundle / name) for name in sorted(PAYLOAD)},
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 

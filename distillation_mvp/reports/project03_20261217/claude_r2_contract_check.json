@@ -1,0 +1,16 @@
+{
+  "revision": "claude-r2",
+  "request_sha256": "c4d569a8795c849a9b8f08437e36c5acf8f5c920902dc430a3ff1aeeefc5976e",
+  "inspect": {
+    "version": "claude-r2",
+    "status": "awaiting_semantic_review",
+    "review_status": "pending",
+    "admission_changes": 0,
+    "trainable": 0,
+    "live_calls": 0
+  },
+  "families_in_request": 24,
+  "rows_in_request": 72,
+  "bundle": "distillation_mvp/runs/project-03/inbox/claude/claude-r2",
+  "note": "The screening notes were closed locally to reproduce the 2026-12-16 joint acceptance state. configs/p3_family_screen.json was not modified."
+}

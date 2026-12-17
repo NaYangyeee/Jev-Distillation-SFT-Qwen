@@ -8,8 +8,8 @@
   "parent": "claude-r1",
   "revision_files": {
     "changes.jsonl": {
-      "rows": 72,
-      "sha256": "14d8ac6f3905a9e308af6e6b8f8518ee5b7a1ac884e5afe99fb616ad62af5948"
+      "rows": 24,
+      "sha256": "6395fedd0f5cb67d83cf04c17a95b2126a782e1e7b6c91c15a18426c02744d3b"
     },
     "provenance.json": {
       "rows": 6,
@@ -24,12 +24,12 @@
       "sha256": "59a51c103f21bdd216c3630d5689d85e2abbefd4c5afff129f7f1259e9282bb5"
     },
     "diff.md": {
-      "rows": 363,
-      "sha256": "f70283313ea6e9a4bf3665a625e8bb3d0726137a010c5dc22c7ba82472861ae8"
+      "rows": 405,
+      "sha256": "adc8ee3dc97a5ff38be13db53a0faeed85837de6dc0c8089da6b844611faac1a"
     },
     "revision_log.jsonl": {
       "rows": 72,
-      "sha256": "14d8ac6f3905a9e308af6e6b8f8518ee5b7a1ac884e5afe99fb616ad62af5948"
+      "sha256": "c7837da0184f7c7452402eb009e60b30621cadd3956305dc5980455fc0cac8a7"
     }
   },
   "lineage_rows": 72,

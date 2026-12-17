@@ -30,22 +30,44 @@ train-v1.jsonl        见 revisions/claude-v3/sha256.json
 review_queue.jsonl    见 revisions/claude-v3/sha256.json
 changes.jsonl         见 revisions/claude-v3/sha256.json
 provenance.json       见 revisions/claude-v3/sha256.json
+request_sha256        c4d569a8795c849a9b8f08437e36c5acf8f5c920902dc430a3ff1aeeefc5976e
 ```
 
 `revisions/claude-v3/sha256.json` 同时记录了 `first_tranche_unchanged`（首批 8 个文件的行数与摘要），可直接核对首批未被改动。
 
+**这个 `request_sha256` 对应的是 r1 验收落地后的筛查状态**（24 族 / 72 行），已写进 `manifest.json`。若筛查状态变化，请重新执行 `python scripts/verify_claude_r2_contract.py` 刷新该值；该脚本会同时用 `p3_revision` 自己的 `receive` 校验整个包。
+
 ## 四、复检结果
 
-用仓库自己的 `distillation_mvp.p3_intake.screen()` 跑两轮（`scripts/verify_claude_r2_correction.py`）：
+### 4.1 入口筛查（`distillation_mvp.p3_intake.screen`）
 
 | 运行 | 隔离族 | 历史结构错误 | 近重复命中 | 精确重复 | 准入行 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | A：语义筛查记录原样 | 32 | 0 | 0 | 0 | 76 |
 | B：本地关闭这 24 条记录 | 8 | 0 | 0 | 0 | **84** |
 
-B 轮剩下的 8 个隔离族是 `mvp-p3claude01-01`、`01-02`、`03-01`、`04-01`、`05-01`、`07-01`、`09-01`、`15-01`——**不在 followup 的 24 族范围内**，它们的筛查记录也不在 `configs/p3_family_screen.json` 的 32 条里之外的处置范围。Codex 自己的 `joint-r1-20261216` 与 `replay-r1-20261216` 用同一份筛查记录跑出的是 24 族隔离、144 条准入，而 `acceptance-20261216` 跑出的是 32 族隔离、120 条准入。**同一份记录、两种结果，说明筛查记录的应用状态存在分歧**，这不是本包能决定的，请 Codex 明确以哪一轮为准。
+B 轮剩下的 8 个隔离族是 `mvp-p3claude01-01`、`01-02`、`03-01`、`04-01`、`05-01`、`07-01`、`09-01`、`15-01`——**不在 followup 的 24 族范围内**。Codex 自己的 `joint-r1-20261216` 与 `replay-r1-20261216` 用同一份筛查记录跑出的是 24 族隔离、144 条准入，`acceptance-20261216` 跑出的是 32 族隔离、120 条准入。**同一份记录、两种结果，说明筛查记录的应用状态存在分歧**，请 Codex 明确以哪一轮为准。
 
-**已提交��� `configs/p3_family_screen.json` 一条都没有改动。** B 轮的关闭只在本地副本上做，用于对照。
+**已提交的 `configs/p3_family_screen.json` 一条都没有改动。** B 轮的关闭只在本地副本上做，用于对照。
+
+### 4.2 更正契约（`distillation_mvp.p3_revision.receive`）
+
+用 Codex 自己的修订入口校验本包（`scripts/verify_claude_r2_contract.py`，在本地模拟 r1 验收后的状态）：
+
+| 字段 | 值 |
+| --- | --- |
+| `version` | `claude-r2` |
+| `status` | `awaiting_semantic_review` |
+| `review_status` | `pending` |
+| 请求覆盖 | 24 族 / 72 行（与本包完全对齐） |
+| `admission_changes` / `trainable` / `live_calls` | 0 / 0 / 0 |
+
+**本包已通过 `p3_revision` 的全部契约检查**：清单结构、请求指纹、四件套摘要、来源声明、候选集合与隔离集合一致、原始投影逐行一致、卡片与提案未变、逐族族校验、修订后指纹必须变化、变更证据逐族齐备且字段精确匹配、场景不复用、重复与近重复筛查。
+
+包内两处基线口径说明（这是我在校验中确认的契约细节）：
+
+- `changes.jsonl` 是**逐族**一条（`family_id` / `previous_inputs` / `revised_inputs` / `reason`），24 条。
+- `revision_log.jsonl` 是**逐行**一条（12 个字段），72 条。两者都以**首批**为 before 基线；claude-r1 这一步单独记在 `reports/project03_20261217/claude_r2_lineage.jsonl` 的三段血缘里。
 
 ## 五、变更统计
 
