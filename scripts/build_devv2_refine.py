@@ -15,7 +15,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SIGNED = ROOT / "distillation_mvp/reports/project03_20261215/dev_v2_scenario_matrix.json"
-OUT = ROOT / "distillation_mvp/reports/project03_20261215/dev_v2_scenario_matrix_r2.json"
+# Codex owns dev_v2_scenario_matrix_r2.json; this refinement writes its own file so
+# the two never collide.
+OUT = ROOT / "distillation_mvp/reports/project03_20261217/dev_v2_scenario_matrix_refined.json"
 PIN = "a30f1a92cfb576b071e4be4656cc4c075a1fc5069f787fffff517aeaee17cc04"
 
 # family -> (subject, request, facts, constraints, variant_axis)
@@ -172,6 +174,7 @@ def main():
 
     refined = {
         **signed,
+        "families": families,
         "design_version": "dev-v2-r2",
         "design_date": "2026-12-16",
         "supersedes": "dev_v2_scenario_matrix.json (r1, 2026-12-15), which stays pinned and unchanged",
@@ -197,8 +200,9 @@ def main():
             "tags": "Tags describe what a row actually contains. A tag is never added to balance a class.",
         },
         "gates": [
+            # the signed matrix already uses G1..G4; the family-situation gate is G5
             *signed.get("gates", []),
-            {"id": "G2", "name": "family_situation",
+            {"id": "G5", "name": "family_situation",
              "pass": "every family holds one situation across its three variants; no variant swaps "
                      "symptom, department, request or constraint",
              "note": "This is the gate the Claude tranche-1 data failed. It has to be checked by "

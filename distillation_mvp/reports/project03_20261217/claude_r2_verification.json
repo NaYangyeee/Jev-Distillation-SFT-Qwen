@@ -1,0 +1,66 @@
+{
+  "revision": "claude-r2",
+  "families_repaired": 24,
+  "rows_in_repair": 72,
+  "delivery_rows": 108,
+  "run_a_notes_open": {
+    "quarantined_families": 32,
+    "reasons": {
+      "scenario_drift_review": 32
+    },
+    "history_or_context_errors": {},
+    "near_hits": 0
+  },
+  "run_b_notes_closed_locally": {
+    "quarantined_families": 8,
+    "history_or_context_errors": {},
+    "near_hits": 0,
+    "exact_input_duplicates": 0,
+    "admitted_rows": 84,
+    "claude_side": {
+      "candidates": 108,
+      "families": 36,
+      "complete_by_id": 108,
+      "reviewable": 108,
+      "jev_offline": 84,
+      "proposals": {
+        "info": 27,
+        "other": 27,
+        "triage": 27,
+        "preconsult": 27
+      },
+      "models": {
+        "MiniMax-M3": 104,
+        "MiniMax-M3.1-Flash": 4
+      },
+      "history": {
+        "user assistant": 24,
+        "assistant": 24,
+        "empty": 60
+      },
+      "stage_by_proposal": {
+        "unregistered/info": 6,
+        "registered/info": 6,
+        "absent/other": 27,
+        "absent/triage": 27,
+        "absent/info": 15,
+        "preconsulting/preconsult": 21,
+        "registered/preconsult": 6
+      }
+    }
+  },
+  "lineage": {
+    "rows": 72,
+    "input_changed_vs_first_tranche": 72,
+    "input_unchanged_vs_first_tranche": 0,
+    "changed_fields": {
+      "user_input": 35,
+      "history": 4,
+      "tags": 2
+    },
+    "generator_models": {
+      "MiniMax-M3": 72
+    }
+  },
+  "near_duplicate_examples": []
+}

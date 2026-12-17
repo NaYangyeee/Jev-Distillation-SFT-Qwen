@@ -1,0 +1,42 @@
+{
+  "issue": "e5c4",
+  "issued": 108,
+  "rows": 108,
+  "agreed": 108,
+  "disagreements": 0,
+  "issue_complete": true,
+  "missing_packets": [],
+  "reviewer_model": "MiniMax-M3.1-Flash",
+  "cross_model": true,
+  "same_model": false,
+  "review_type": "agent_review",
+  "reviewer_identity": "declared_only",
+  "independent_accuracy": null,
+  "human_approved": 0,
+  "teacher_pseudo": 0,
+  "trainable": 0,
+  "receipts": {
+    "4bff387d5a8f580669778cf9": "caa514517debede98c13ab05d765d638e2c018d455e9f95ac6f526b03cf0c2ea",
+    "75aab8ef3a58b500d95f2c56": "bdee2f4c6e65127f89d58f1bafd4c3065647be554dd3bb9786f7b1cc8fa178d4",
+    "bc272cc47454e4d07ea030d9": "8c8c5a8b43e3d10d34fcaed158cfc8bb7ffca7e1cb4a4ed4eacb052a3deaed4e"
+  },
+  "proposal_to_review": {
+    "other->other": 27,
+    "triage->triage": 27,
+    "preconsult->preconsult": 27,
+    "info->info": 27
+  },
+  "identity_verification": {
+    "method": "per-context session transcripts under the subagents directory",
+    "contexts": 3,
+    "model_observed": "MiniMax-M3.1-Flash",
+    "files_touched_per_context": [
+      "rules.json",
+      "items.jsonl"
+    ],
+    "repository_access": "none",
+    "proposals_seen": "none",
+    "family_or_scenario_mapping_seen": "none",
+    "note": "The coordinator session had already seen the GPT proposals and the quality report, so it did not act as the blind reviewer."
+  }
+}

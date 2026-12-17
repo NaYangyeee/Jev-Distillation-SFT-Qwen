@@ -1,0 +1,6 @@
+{
+  "author": "Claude-side data quality owner (MiniMax-M3)",
+  "generator_model": "MiniMax-M3",
+  "evidence": "Every variant of the 24 quarantined families was rewritten in this pass so the input genuinely differs from the first tranche and one true model covers the family. The first tranche and the claude-r1 archive are untouched; the row-level lineage is in revisions/claude-v3/lineage.jsonl.",
+  "model_snapshot": null
+}

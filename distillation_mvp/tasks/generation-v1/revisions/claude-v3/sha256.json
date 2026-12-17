@@ -1,0 +1,85 @@
+{
+  "revision": "claude-r2",
+  "generated_on": "2026-12-16",
+  "branch": "CLN_jev",
+  "policy_version": "jev-mvp-f1f6-v1",
+  "source": "claude_synthetic",
+  "generator_model": "MiniMax-M3",
+  "parent": "claude-r1",
+  "revision_files": {
+    "changes.jsonl": {
+      "rows": 72,
+      "sha256": "14d8ac6f3905a9e308af6e6b8f8518ee5b7a1ac884e5afe99fb616ad62af5948"
+    },
+    "provenance.json": {
+      "rows": 6,
+      "sha256": "55bce55b53517aa02a92022d310d7b3575b8d056f9f967fd01e9c710c83ad74a"
+    },
+    "review_queue.jsonl": {
+      "rows": 72,
+      "sha256": "1fb90d9a0d067fc1990b872fd62674b5e810646efe1fa44bc7a1edc12bbf5140"
+    },
+    "train-v1.jsonl": {
+      "rows": 72,
+      "sha256": "59a51c103f21bdd216c3630d5689d85e2abbefd4c5afff129f7f1259e9282bb5"
+    },
+    "diff.md": {
+      "rows": 363,
+      "sha256": "f70283313ea6e9a4bf3665a625e8bb3d0726137a010c5dc22c7ba82472861ae8"
+    },
+    "revision_log.jsonl": {
+      "rows": 72,
+      "sha256": "14d8ac6f3905a9e308af6e6b8f8518ee5b7a1ac884e5afe99fb616ad62af5948"
+    }
+  },
+  "lineage_rows": 72,
+  "first_tranche_unchanged": {
+    "train-v1-part1.jsonl": {
+      "rows": 96,
+      "sha256": "65c6e0dfb922f6834a12d122ea1c5f99b4448b759340d1e76d2898b7714264f5"
+    },
+    "train-v1-part2.jsonl": {
+      "rows": 12,
+      "sha256": "2ecfab5104f17e3e0165a72694951fea83f378cee02bc2eabecb1c4372d14d61"
+    },
+    "review_queue.jsonl": {
+      "rows": 100,
+      "sha256": "98658a86e28121095f5553fb627b64de625523d54113957ba8d94a368a54afad"
+    },
+    "hold/incomplete.jsonl": {
+      "rows": 4,
+      "sha256": "b9f0ed312f194ef2f58dee77f881389c1ca055a743ce4413c6168d7cf99a6009"
+    },
+    "clarify.jsonl": {
+      "rows": 3,
+      "sha256": "7aabe622f39a3fe6e8a85dd56490fd50e93a0b1e343049b6c9050ee27d0280cc"
+    },
+    "high_risk.jsonl": {
+      "rows": 3,
+      "sha256": "159d4608b9c4ea8f575ab8073fa83f7420c4a586bd08d90d63805bd82c93e57d"
+    },
+    "quality.json": {
+      "rows": 186,
+      "sha256": "0117a1819b4d871941ba2fedfa61eb0f2b4f0d690781d89eae27abf0b0ab67fa"
+    },
+    "quality-part2.json": {
+      "rows": 54,
+      "sha256": "c72450f9f580eb7181ee4e41c237a0aa5b705b06e9698e1267180ab0a278de70"
+    }
+  },
+  "reference_files": {
+    "distillation_mvp/policy.json": "039b500c513aa18ca35f17c85967c1f207fa4359ffa35f8e24e6a3f62c3950a2",
+    "distillation_mvp/scenario_matrix.json": "7445017456d2c01271d574f793040f579674da49bc4f4a5c93c06012ac145289",
+    "distillation_mvp/p3_intake.py": "023c53d6408a1be3e30816874045759a49e4181c9904d67d117518f83e56abac",
+    "distillation_mvp/p3_guard.py": "e35b8e577c176efc483c8911fb22dbaccba5e9fdf7b12326b822a9cf4e653bd6",
+    "distillation_mvp/p3_blind.py": "b9b29f14246b9fa849dd815964d9561e34f121cfa3d34c8f002f8031b378de62",
+    "distillation_mvp/p3_revision.py": "b475d97188ee86e1640dee90d1e988a413efbb0ef6bce67c672fadca474077e7",
+    "distillation_mvp/configs/p3_family_screen.json": "511ea15833dc3bf6b91821a2bd44f1fa7e74f86ec1401d7d4ed95dab54ff1385",
+    "distillation_mvp/configs/p3_exclusions.json": "81a1a7f6ac34bb7b5536e1c4f1f5dd8f617caa487484f957166d3284a9f51dc8"
+  },
+  "review_status": {
+    "pending": 72
+  },
+  "risk_trigger": null,
+  "risk_review_status": "not_assessed"
+}

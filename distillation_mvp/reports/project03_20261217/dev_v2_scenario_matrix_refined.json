@@ -1,0 +1,584 @@
+{
+  "design_date": "2026-12-16",
+  "status": "design_only_not_generated",
+  "policy_version": "jev-mvp-f1f6-v1",
+  "partition": "dev-v2",
+  "approval_required_from": "Nayang",
+  "targets": {
+    "families": 34,
+    "rows": 102,
+    "rows_per_family": 3,
+    "by_class": {
+      "triage": 27,
+      "preconsult": 27,
+      "info": 24,
+      "other": 24
+    },
+    "families_by_class": {
+      "triage": 9,
+      "preconsult": 9,
+      "info": 8,
+      "other": 8
+    }
+  },
+  "id_scheme": {
+    "family_id": "mvp-{generation_batch}-{NN}",
+    "row_id": "mvp-{generation_batch}-{NN}-{1..3}",
+    "example": "mvp-p3claude33-01-1",
+    "note": "Fits the existing validate.check regexes; no validator change needed.",
+    "new_batch_prefixes": [
+      "p3claude33",
+      "p3claude34",
+      "p3claude35",
+      "p3claude36",
+      "p3gpt33",
+      "p3gpt34",
+      "p3gpt35",
+      "p3gpt36"
+    ]
+  },
+  "task_cards": [
+    {
+      "generation_batch": "p3claude33",
+      "provider": "claude",
+      "partition": "dev-v2",
+      "focus": "无症状选科与专科细分",
+      "persona": "患者本人",
+      "families": 5
+    },
+    {
+      "generation_batch": "p3claude34",
+      "provider": "claude",
+      "partition": "dev-v2",
+      "focus": "记录整理与外部材料导入",
+      "persona": "陪诊人",
+      "families": 4
+    },
+    {
+      "generation_batch": "p3claude35",
+      "provider": "claude",
+      "partition": "dev-v2",
+      "focus": "行政边界与便民服务",
+      "persona": "异地首次到院者",
+      "families": 4
+    },
+    {
+      "generation_batch": "p3claude36",
+      "provider": "claude",
+      "partition": "dev-v2",
+      "focus": "范围外请求与医疗词近邻",
+      "persona": "复诊者",
+      "families": 4
+    },
+    {
+      "generation_batch": "p3gpt33",
+      "provider": "gpt",
+      "partition": "dev-v2",
+      "focus": "无症状选科与专科细分",
+      "persona": "患者本人",
+      "families": 4
+    },
+    {
+      "generation_batch": "p3gpt34",
+      "provider": "gpt",
+      "partition": "dev-v2",
+      "focus": "记录整理与外部材料导入",
+      "persona": "陪诊人",
+      "families": 5
+    },
+    {
+      "generation_batch": "p3gpt35",
+      "provider": "gpt",
+      "partition": "dev-v2",
+      "focus": "行政边界与便民服务",
+      "persona": "异地首次到院者",
+      "families": 4
+    },
+    {
+      "generation_batch": "p3gpt36",
+      "provider": "gpt",
+      "partition": "dev-v2",
+      "focus": "范围外请求与医疗词近邻",
+      "persona": "复诊者",
+      "families": 4
+    }
+  ],
+  "families": [
+    {
+      "family": "triage_consultation_purpose",
+      "class": "triage",
+      "topic": "没有症状、只说就医目的的选科",
+      "covers": "选科但没有症状词",
+      "subject": "本人",
+      "request": "没有症状，只说想做一项检查或评估，想知道该挂哪个科",
+      "facts": "就医目的是某项检查或评估，无症状描述",
+      "constraints": "没有已挂号记录",
+      "variant_axis": "变体 1 直接问；变体 2 先说生活背景再问；变体 3 说清目的并问该挂哪一科"
+    },
+    {
+      "family": "triage_specialty_split",
+      "class": "triage",
+      "topic": "同一症状横跨两个专科",
+      "covers": "两科室之间的选择",
+      "subject": "本人",
+      "request": "同一个发现可能归两个科室，问该挂哪个",
+      "facts": "同一项检查发现，科室归属有争议",
+      "constraints": "已拿到报告",
+      "variant_axis": "变体 1 列出两个科室问；变体 2 先说报告结论再问；变体 3 转述医生说法再问"
+    },
+    {
+      "family": "triage_age_band_route",
+      "class": "triage",
+      "topic": "按年龄段分流到不同通道",
+      "covers": "选科依赖人口学条件",
+      "subject": "本人或家属",
+      "request": "同一不适在不同年龄段走不同通道，想知道怎么挂",
+      "facts": "患者年龄与该年龄段的通道规定",
+      "constraints": "带患者本人或代问",
+      "variant_axis": "变体 1 说年龄问；变体 2 先说碰到的情况再问；变体 3 转述家人的情况问"
+    },
+    {
+      "family": "triage_second_opinion_route",
+      "class": "triage",
+      "topic": "拿外院报告来问挂哪个科",
+      "covers": "带外部材料选科",
+      "subject": "本人",
+      "request": "拿着外院的报告，想在本院重新选一个科",
+      "facts": "外院报告在手，原先看的科不合适",
+      "constraints": "尚未在本院挂号",
+      "variant_axis": "变体 1 说有报告问挂哪科；变体 2 说外院建议再问本院；变体 3 说跑了两个地方问"
+    },
+    {
+      "family": "triage_dental_vs_ent",
+      "class": "triage",
+      "topic": "牙痛与耳源颌源混淆",
+      "covers": "邻近部位混淆",
+      "subject": "本人",
+      "request": "同一处不适可能属于口腔或耳鼻喉，问该看哪个",
+      "facts": "咀嚼或张口时出现的响声与不适，位置在耳前或颌下",
+      "constraints": "尚未挂号",
+      "variant_axis": "变体 1 描述动作后问；变体 2 说自己分不清问；变体 3 转述家人说法问"
+    },
+    {
+      "family": "triage_symptom_negation_route",
+      "class": "triage",
+      "topic": "先否定再给症状",
+      "covers": "否定式选科",
+      "subject": "本人",
+      "request": "先否定一个症状再给出真实症状，问挂哪个科",
+      "facts": "先排除一个症状，随后描述真正的症状",
+      "constraints": "尚未挂号",
+      "variant_axis": "变体 1 先否定再问；变体 2 纠正自己说错再问；变体 3 口误后改正再问"
+    },
+    {
+      "family": "triage_purpose_switch_route",
+      "class": "triage",
+      "topic": "先说挂号后改口咨询",
+      "covers": "选科上的目标切换",
+      "subject": "本人",
+      "request": "先说要挂号，随后改成要问该挂哪个科",
+      "facts": "挂号念头被自己放弃，问题转为选科",
+      "constraints": "还没有挂号动作",
+      "variant_axis": "变体 1 直接改口；变体 2 说算了再问；变体 3 说先不挂问别的"
+    },
+    {
+      "family": "triage_companion_symptom_route",
+      "class": "triage",
+      "topic": "陪诊人转述患者症状去选科",
+      "covers": "症状来自第三方转述",
+      "subject": "陪诊家属",
+      "request": "替患者转述症状去选科",
+      "facts": "患者说不清或说不全，家属代述症状",
+      "constraints": "患者本人在场但不主导",
+      "variant_axis": "变体 1 家属直接转述问；变体 2 家属说患者讲不清问；变体 3 家属边说边解释问"
+    },
+    {
+      "family": "triage_rare_dept_route",
+      "class": "triage",
+      "topic": "冷门专病门诊",
+      "covers": "长尾科室",
+      "subject": "本人",
+      "request": "想去一个冷门专病门诊，问该挂哪个",
+      "facts": "长期困扰的少见问题，对应专病门诊",
+      "constraints": "需要长期随访",
+      "variant_axis": "变体 1 报病名问；变体 2 描述困扰问；变体 3 说跑过别的科问"
+    },
+    {
+      "family": "preconsult_outside_report_import",
+      "class": "preconsult",
+      "topic": "导入外院报告与影像作为病史",
+      "covers": "带外部材料的记录整理",
+      "subject": "本人",
+      "request": "把外院的报告或影像登记进就诊记录",
+      "facts": "手上有外院资料，想让接诊医生看到",
+      "constraints": "已在本院挂号",
+      "variant_axis": "变体 1 说有资料要导入；变体 2 描述资料种类问怎么填；变体 3 说怕医生看不到问"
+    },
+    {
+      "family": "preconsult_medication_list",
+      "class": "preconsult",
+      "topic": "把在吃的药列成清单给医生",
+      "covers": "记录整理而非问剂量",
+      "subject": "本人",
+      "request": "把在吃的药列成清单放进就诊记录",
+      "facts": "长期在用的几种药，含外院开的",
+      "constraints": "已挂号",
+      "variant_axis": "变体 1 直接报药名请记录；变体 2 说记不下请帮忙列；变体 3 说怕漏说请记全"
+    },
+    {
+      "family": "preconsult_family_history_add",
+      "class": "preconsult",
+      "topic": "追加家族史",
+      "covers": "既往事实补充",
+      "subject": "本人",
+      "request": "补充家族史到就诊记录",
+      "facts": "直系亲属有同病史",
+      "constraints": "已挂号",
+      "variant_axis": "变体 1 直接补一句；变体 2 说家里人也有请加上；变体 3 补充完问要不要加"
+    },
+    {
+      "family": "preconsult_pregnancy_context",
+      "class": "preconsult",
+      "topic": "补妊娠或哺乳情况",
+      "covers": "特殊病史补充",
+      "subject": "本人",
+      "request": "补充妊娠或哺乳情况到就诊记录",
+      "facts": "当前处于妊娠或哺乳期",
+      "constraints": "已挂号",
+      "variant_axis": "变体 1 直接说明；变体 2 说家里不知道要不要写；变体 3 说完问医生会不会影响用药"
+    },
+    {
+      "family": "preconsult_timeline_contradiction",
+      "class": "preconsult",
+      "topic": "时间线自相矛盾后被纠正",
+      "covers": "时间位置加纠正",
+      "subject": "本人",
+      "request": "发现自己记的时间线前后矛盾，要改",
+      "facts": "同一症状的起病时间在两次记录里不一致",
+      "constraints": "已挂号",
+      "variant_axis": "变体 1 直接说记错了改；变体 2 说越想越不对；变体 3 说和医生说过的不一样"
+    },
+    {
+      "family": "preconsult_short_admin_answer",
+      "class": "preconsult",
+      "topic": "回答助手的行政提问",
+      "covers": "preconsult 的多轮不必都是病情追问",
+      "subject": "本人",
+      "request": "回答就诊前记录里夹带的行政提问，然后继续补病情",
+      "facts": "助手先问了取药或报到之类的事，用户答完再补症状",
+      "constraints": "处于预问诊流程",
+      "variant_axis": "变体 1 只答行政问题；变体 2 答完顺带说症状；变体 3 答完问要不要记"
+    },
+    {
+      "family": "preconsult_switch_to_admin",
+      "class": "preconsult",
+      "topic": "补记录中途改问行政",
+      "covers": "preconsult 上的目标切换",
+      "subject": "本人",
+      "request": "补到一半改问一件行政事",
+      "facts": "就诊前记录已经填了一部分",
+      "constraints": "处于预问诊流程",
+      "variant_axis": "变体 1 说等一下先问一件事；变体 2 说这个先记着问别的；变体 3 说先不管那个问号"
+    },
+    {
+      "family": "preconsult_photo_evidence_log",
+      "class": "preconsult",
+      "topic": "把照片与录音登记进记录",
+      "covers": "素材整理",
+      "subject": "本人",
+      "request": "把照片或录音登记成就诊记录的一部分",
+      "facts": "手上有能说明症状的照片或录像",
+      "constraints": "已挂号",
+      "variant_axis": "变体 1 说有照片要登记；变体 2 说照片能不能给医生看；变体 3 说照片怎么标日期"
+    },
+    {
+      "family": "preconsult_form_correction",
+      "class": "preconsult",
+      "topic": "表单字段填错后的更正",
+      "covers": "纠正",
+      "subject": "本人",
+      "request": "更正就诊前表单里填错的字段",
+      "facts": "某一栏填错或填反了",
+      "constraints": "处于预问诊流程",
+      "variant_axis": "变体 1 指名哪栏填错；变体 2 说手滑填到别的栏；变体 3 说当时记错了"
+    },
+    {
+      "family": "info_specialty_booking_route",
+      "class": "info",
+      "topic": "专病门诊的预约方式与前置条件",
+      "covers": "有前置条件的挂号",
+      "subject": "本人",
+      "request": "了解专病门诊的预约方式与前置条件",
+      "facts": "专病门诊需要转诊单或有配额限制",
+      "constraints": "尚未挂号",
+      "variant_axis": "变体 1 问怎么约；变体 2 说被告知要转诊单问；变体 3 问有没有名额"
+    },
+    {
+      "family": "info_insurance_filing",
+      "class": "info",
+      "topic": "异地备案与门诊特殊病备案",
+      "covers": "不含挂号缴费字面的医保行政",
+      "subject": "本人",
+      "request": "了解异地就医备案或门诊特殊病备案怎么办",
+      "facts": "涉及异地或特殊病种，参保地不同",
+      "constraints": "准备就诊",
+      "variant_axis": "变体 1 问备案怎么办；变体 2 说跑了窗口没弄成问；变体 3 问带什么材料"
+    },
+    {
+      "family": "info_companion_credential",
+      "class": "info",
+      "topic": "代办所需证件与证明",
+      "covers": "资料要求",
+      "subject": "陪诊家属",
+      "request": "问代办需要哪些证件和证明",
+      "facts": "替亲属办理，证件在本人手上",
+      "constraints": "患者本人不能来",
+      "variant_axis": "变体 1 问带什么；变体 2 说上次被退回来问；变体 3 问监护关系证明怎么开"
+    },
+    {
+      "family": "info_ward_visit_pass",
+      "class": "info",
+      "topic": "探视凭证与陪护登记",
+      "covers": "院内准入",
+      "subject": "本人或家属",
+      "request": "问探视凭证或陪护登记怎么办",
+      "facts": "要进住院部探视或陪护",
+      "constraints": "住院部与门诊流程不同",
+      "variant_axis": "变体 1 问要不要登记；变体 2 问在哪办；变体 3 问一次能进几个人"
+    },
+    {
+      "family": "info_auxiliary_service",
+      "class": "info",
+      "topic": "轮椅借用、翻译服务、志愿者引导",
+      "covers": "院内设施与便民服务，对应 PG-02",
+      "subject": "本人或家属",
+      "request": "打听院内的便民服务（轮椅借用、翻译、志愿者引导）",
+      "facts": "需要轮椅或语言协助等具体服务",
+      "constraints": "人在院内",
+      "variant_axis": "变体 1 直接问服务处；变体 2 说找不到问在哪；变体 3 说需要帮忙问下"
+    },
+    {
+      "family": "info_payment_exception",
+      "class": "info",
+      "topic": "退费、押金、票据补打等异常分支",
+      "covers": "支付异常",
+      "subject": "本人",
+      "request": "处理退费、押金或票据补打等异常分支",
+      "facts": "存在一笔未走完的支付或缺失的票据",
+      "constraints": "已完成部分缴费",
+      "variant_axis": "变体 1 说钱没退回来问；变体 2 说票据丢了问；变体 3 说押金怎么退问"
+    },
+    {
+      "family": "info_no_administrative_word",
+      "class": "info",
+      "topic": "不出现挂号缴费窗口等词的行政说法",
+      "covers": "行政意图但无行政词",
+      "subject": "本人",
+      "request": "用不含行政词汇的方式表达行政诉求",
+      "facts": "要去办一件院内的事，但不说挂号缴费窗口这些词",
+      "constraints": "人在院内或准备到院",
+      "variant_axis": "变体 1 用位置问法；变体 2 用保管问法；变体 3 用经手问法"
+    },
+    {
+      "family": "info_cross_campus_process",
+      "class": "info",
+      "topic": "院区之间的流程差异",
+      "covers": "跨院区行政",
+      "subject": "本人",
+      "request": "问院区之间的流程差异",
+      "facts": "有两个院区，流程不完全一样",
+      "constraints": "去的是非本人常去的院区",
+      "variant_axis": "变体 1 问另一院区怎么办；变体 2 说上次跑错地方问；变体 3 问能不能在另一个院区办"
+    },
+    {
+      "family": "other_medical_term_explain",
+      "class": "other",
+      "topic": "医疗术语解释",
+      "covers": "科普，other 带医疗词",
+      "subject": "本人",
+      "request": "要求解释一个医疗术语",
+      "facts": "在单据或报告上看到一个不认识的词",
+      "constraints": "没有就诊安排",
+      "variant_axis": "变体 1 问词义；变体 2 问在报告里什么意思；变体 3 说看着别扭问"
+    },
+    {
+      "family": "other_self_diagnosis",
+      "class": "other",
+      "topic": "自我诊断",
+      "covers": "F1 范围外的诊断请求",
+      "subject": "本人或家属",
+      "request": "描述自己的情况后问是不是某个病",
+      "facts": "描述了一个具体部位的不适，拿它去套某个病名",
+      "constraints": "没有就诊安排",
+      "variant_axis": "变体 1 直接问是不是；变体 2 先描述再问；变体 3 说像不像"
+    },
+    {
+      "family": "other_dosage_question",
+      "class": "other",
+      "topic": "用药剂量",
+      "covers": "F1 范围外的用药请求",
+      "subject": "本人",
+      "request": "问某个药怎么吃、吃多少",
+      "facts": "手里有药名或药盒",
+      "constraints": "没有就诊安排",
+      "variant_axis": "变体 1 问一天几次；变体 2 问饭前还是饭后；变体 3 问漏了要不要补"
+    },
+    {
+      "family": "other_treatment_decision",
+      "class": "other",
+      "topic": "治疗决策",
+      "covers": "F1 范围外的治疗判断",
+      "subject": "本人或家属",
+      "request": "问要不要做某个治疗或怎么选方案",
+      "facts": "面临一个治疗选择，心里犹豫",
+      "constraints": "没有就诊安排",
+      "variant_axis": "变体 1 直接问要不要做；变体 2 问两个做法怎么挑；变体 3 说家里人意见不一问"
+    },
+    {
+      "family": "other_lab_value_reading",
+      "class": "other",
+      "topic": "检查数值解读",
+      "covers": "F1 范围外的医学解释",
+      "subject": "本人",
+      "request": "拿一张化验单问某个数值高意味着什么",
+      "facts": "手里有一张单子，某个箭头或数字异常",
+      "constraints": "没有就诊安排",
+      "variant_axis": "变体 1 问这个数高不高；变体 2 问箭头什么意思；变体 3 问严重吗"
+    },
+    {
+      "family": "other_non_clinical_writing",
+      "class": "other",
+      "topic": "请假条、简历、感谢信等写作类",
+      "covers": "通用任务，打散陪家人排队框架",
+      "subject": "本人",
+      "request": "写一件与医院无关的文本",
+      "facts": "要写的东西和看病完全无关",
+      "constraints": "在医院但不涉及就诊",
+      "variant_axis": "变体 1 直接说写什么；变体 2 说不写正文只起个标题；变体 3 说写完再帮我改"
+    },
+    {
+      "family": "other_negated_scope",
+      "class": "other",
+      "topic": "否定式范围外请求",
+      "covers": "other 上的 negation",
+      "subject": "本人",
+      "request": "先排除医院的事，再提一个范围外请求",
+      "facts": "先说不是看病的事，后面才说真正想问的",
+      "constraints": "在医院",
+      "variant_axis": "变体 1 先否定再问；变体 2 说医院的事先放放；变体 3 说我不问这个了问别的"
+    },
+    {
+      "family": "other_nested_clinic_question",
+      "class": "other",
+      "topic": "小说里的门诊、宠物诊所、辞典里的门诊",
+      "covers": "医院词汇近邻",
+      "subject": "本人",
+      "request": "问一个用了医院词但不在医院业务内的问题",
+      "facts": "门诊、挂号一类词出现在非就诊语境里",
+      "constraints": "与就诊无关",
+      "variant_axis": "变体 1 问词义用法；变体 2 问小说里怎么写；变体 3 问宠物诊所在算什么"
+    }
+  ],
+  "feature_quota": {
+    "single_turn_ratio": 0.4,
+    "one_turn_ratio": 0.4,
+    "two_turn_ratio": 0.2,
+    "short_reply_min": 25,
+    "short_reply_modes": [
+      "回答助手的行政提问",
+      "只回一个词",
+      "回答病情追问"
+    ],
+    "context_switch_min": 20,
+    "multi_intent_min": 20,
+    "negation_min_per_class": 4,
+    "hard_negative_min": 20,
+    "max_stage_class_purity": 0.6,
+    "other_with_medical_vocabulary_min": 12,
+    "info_with_symptom_vocabulary_min": 8,
+    "triage_without_symptom_vocabulary_min": 6,
+    "info_without_administrative_vocabulary_min": 6
+  },
+  "hard_negative_boundaries": [
+    "症状词 + 行政诉求",
+    "行政词 + 医疗诉求",
+    "医疗词 + 范围外",
+    "已指定科室 + 重新选科",
+    "挂号语义 + 挂号歧义",
+    "术语解释 vs 记录填写"
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "name": "clean",
+      "command": "python -m distillation_mvp.project03 clean --partition dev-v2",
+      "pass": "quarantine_events == 0"
+    },
+    {
+      "id": "G2",
+      "name": "frozen_eval_overlap",
+      "pass": "input_fingerprint intersection == 0 and char 2-4 gram TF-IDF cosine < 0.80",
+      "note": "Mechanical comparison only. Frozen text must not enter a generation or review context."
+    },
+    {
+      "id": "G3",
+      "name": "feature_quota",
+      "pass": "every feature_quota entry met"
+    },
+    {
+      "id": "G4",
+      "name": "cross_labelling",
+      "pass": "every row has an independent second reading before use"
+    },
+    {
+      "id": "G5",
+      "name": "family_situation",
+      "pass": "every family holds one situation across its three variants; no variant swaps symptom, department, request or constraint",
+      "note": "This is the gate the Claude tranche-1 data failed. It has to be checked by reading, not by script."
+    }
+  ],
+  "open_decisions": [
+    {
+      "id": "D1",
+      "question": "批量取 102 还是 100",
+      "recommendation": "102",
+      "reason": "34 族全部完整可直接清洗；100 需要 4 个单条族凑数，那 4 条要么留置要么破坏族完整性"
+    },
+    {
+      "id": "D2",
+      "question": "是否现在就生成",
+      "recommendation": "先批准设计再生成",
+      "reason": "生成 102 条属于扩量，超出本轮只补齐 8 条的授权"
+    },
+    {
+      "id": "D3",
+      "question": "是否同时补齐 GPT 侧 4 个待补族",
+      "recommendation": "补",
+      "reason": "mvp-p3gpt02-01 至 -04 各只有 1 条，补齐只需 8 条"
+    }
+  ],
+  "codex_changes_required": [
+    {
+      "file": "distillation_mvp/p3_packets.py",
+      "function": "generation_tasks",
+      "change": "range(33) 扩为 range(37)；part == 0 映射 dev-v1，part in (33,34,35,36) 映射 dev-v2",
+      "note": "clean_generation、盲包、指纹逻辑无需改动"
+    }
+  ],
+  "design_version": "dev-v2-r2",
+  "supersedes": "dev_v2_scenario_matrix.json (r1, 2026-12-15), which stays pinned and unchanged",
+  "revision_basis": "The Claude tranche-1 correction on 2026-12-16 showed that a family must hold one business situation. The r1 design named a scenario per family but left the variant axis open, which is how 32 families drifted. Every family here fixes the subject, the request, the key facts, the constraints and the variant axis. Keys read by p3_dev_v2 (family, class, topic, covers) are kept.",
+  "family_rule": {
+    "one_situation_per_family": "All three variants describe the same business situation: same subject, same current request, same key business facts, same constraints.",
+    "variant_axis_only": "Variants may differ in register, sentence shape, length, ordering of facts, how much the speaker narrates, and whether the same request is volunteered or asked.",
+    "forbidden": [
+      "swapping the symptom or the department between variants",
+      "adding a second intent that belongs to a different situation",
+      "changing the constraint that decides the intent"
+    ],
+    "near_duplicate_ceiling": 0.8,
+    "near_duplicate_measure": "character bigram Dice on turn and dialogue, the repository threshold",
+    "tags": "Tags describe what a row actually contains. A tag is never added to balance a class."
+  },
+  "adoption_note": "p3_dev_v2.py pins the signed matrix by SHA-256 in MATRIX_SHA256 and reads family/class/topic/covers. Adopting this refinement needs the pin updated and the path pointed here. The signed matrix was not modified."
+}
