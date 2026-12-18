@@ -1,0 +1,90 @@
+{
+  "kind": "distill_generator_pseudo",
+  "policy_version": "jev-mvp-f1f6-v1",
+  "system_prompt_sha256": "639e500fa76ff8370f193f1df6fb9bd8390fba2257615a0ba760a7bc1a8620ba",
+  "e1_reused": {
+    "train.jsonl": {
+      "rows": 999,
+      "sha256": "7938fc2e84b7dcedf37d2e3fa3ee6eb7c69c3ced1bf7708c5a3be65c6a695926"
+    },
+    "dev.jsonl": {
+      "rows": 9,
+      "sha256": "3317a85c0403df85e18d11b86e6993f24ee28841743dee1300c3149586720e13"
+    },
+    "clarify.jsonl": {
+      "rows": 60,
+      "sha256": "4c1c539239a540717d3e29794900b3b28fb30e68dec8fc5fc26cdd0c9c8fce80"
+    },
+    "high_risk.jsonl": {
+      "rows": 60,
+      "sha256": "8611a5a2c67f009c366657f591d34c4020bbbfa9d23e1e5a196d4bc08da11cfa"
+    }
+  },
+  "frozen_eval": {
+    "rows": 192,
+    "sha256": "30b057029a9a8395e1a042c402a3dde4100397579e5286b97d8248432d6f847d"
+  },
+  "new_candidates": {
+    "rows": 216,
+    "families": 72,
+    "by_source": {
+      "claude_synthetic": 108,
+      "gpt_synthetic": 108
+    },
+    "revision_sources": {
+      "distillation_mvp/tasks/generation-v1/revisions/claude-v3/review_queue.jsonl": 72,
+      "distillation_mvp/tasks/generation-v1/revisions/claude-v2/review_queue.jsonl": 24,
+      "distillation_mvp/tasks/generation-v1/output/claude/review_queue-part2.jsonl": 12,
+      "distillation_mvp/tasks/generation-v1/supplements/gpt/review_queue-108.jsonl": 108
+    },
+    "label_state": "generator_pseudo",
+    "teacher_source": "generator_proposal"
+  },
+  "label_counts": {
+    "train": {
+      "info": 300,
+      "other": 299,
+      "preconsult": 297,
+      "triage": 301
+    },
+    "dev": {
+      "other": 6,
+      "preconsult": 9,
+      "triage": 3,
+      "info": 9
+    }
+  },
+  "label_states": {
+    "teacher_pseudo": 1008,
+    "generator_pseudo": 216
+  },
+  "dev_family_ratio": 0.1,
+  "seed": "jev-mvp-20261207",
+  "outputs": {
+    "train.jsonl": {
+      "rows": 1197,
+      "sha256": "882a87e0d9537aeaba76271540faaa71e3d0cbe6ac1a2679f5ed597cde5000dd"
+    },
+    "dev.jsonl": {
+      "rows": 27,
+      "sha256": "b47424009e6555dfd53dd995f06c4f161ae6ca13b088ba5c7a007245dd1cbc54"
+    },
+    "clarify.jsonl": {
+      "rows": 60,
+      "sha256": "15a5571677849962d297b92f72795317f6a3dea0eab2b704353efb2e7691512e"
+    },
+    "high_risk.jsonl": {
+      "rows": 60,
+      "sha256": "81eaed7121820c0e267cdddd47869a1e11bd6b2679cf530e6b2f67ab767b024f"
+    },
+    "quarantine.jsonl": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "notes": [
+    "The 999 E1 training rows keep their real JEV live teacher labels and are reused byte-identically, so the Project 02 E1 experiment stays comparable.",
+    "The 216 new rows are trained on generator proposals. They are pseudo-labels, not teacher labels, and are labelled generator_pseudo / generator_proposal so the two provenance kinds can never be confused downstream.",
+    "No row of this dataset, and no three-teacher annotation, is used by this branch."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "dataset": "distill-v1",
+  "train": 1197,
+  "dev": 27,
+  "label_states": {
+    "teacher_pseudo": 1008,
+    "generator_pseudo": 216
+  },
+  "by_label": {
+    "train": {
+      "info": 300,
+      "other": 299,
+      "preconsult": 297,
+      "triage": 301
+    },
+    "dev": {
+      "other": 6,
+      "preconsult": 9,
+      "triage": 3,
+      "info": 9
+    }
+  },
+  "families": 408,
+  "checks": {
+    "e1_train_reused_byte_identical": true,
+    "e1_dev_reused_byte_identical": true,
+    "e1_train_sha256_unchanged": "7938fc2e84b7dcedf37d2e3fa3ee6eb7c69c3ced1bf7708c5a3be65c6a695926",
+    "e1_dev_sha256_unchanged": "3317a85c0403df85e18d11b86e6993f24ee28841743dee1300c3149586720e13",
+    "frozen_eval_untouched": true,
+    "no_row_in_frozen_eval": true,
+    "label_states_separated": true,
+    "no_row_without_provenance": true,
+    "policy_version_uniform": true,
+    "ids_unique": true,
+    "fingerprints_match_inputs": true,
+    "assistant_message_is_the_label": true,
+    "no_three_teacher_rows": true
+  },
+  "all_checks_passed": true,
+  "digests": {
+    "train.jsonl": "882a87e0d9537aeaba76271540faaa71e3d0cbe6ac1a2679f5ed597cde5000dd",
+    "dev.jsonl": "b47424009e6555dfd53dd995f06c4f161ae6ca13b088ba5c7a007245dd1cbc54",
+    "clarify.jsonl": "15a5571677849962d297b92f72795317f6a3dea0eab2b704353efb2e7691512e",
+    "high_risk.jsonl": "81eaed7121820c0e267cdddd47869a1e11bd6b2679cf530e6b2f67ab767b024f",
+    "quarantine.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
