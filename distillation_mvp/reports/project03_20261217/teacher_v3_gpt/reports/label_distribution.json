@@ -1,0 +1,24 @@
+{
+  "policy_version": "jev-mvp-f1f6-v1",
+  "packet_sha256": "24ccd0460c9afeaf560d80a53f2db23735b28f1c823dd49679c0228e0646394a",
+  "answers_sha256": "e75feb9e589f1083c4af33d9ef6c5122b71db2ce525a4f0b9d1286d60d21b832",
+  "total": 144,
+  "dispositions": {
+    "classify": 144,
+    "clarify": 0,
+    "high_risk": 0,
+    "error": 0
+  },
+  "labels": {
+    "triage": 45,
+    "preconsult": 39,
+    "info": 30,
+    "other": 30
+  },
+  "percent_of_classified": {
+    "triage": 31.25,
+    "preconsult": 27.08,
+    "info": 20.83,
+    "other": 20.83
+  }
+}
